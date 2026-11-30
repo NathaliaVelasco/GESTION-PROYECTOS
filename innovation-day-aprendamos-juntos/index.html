@@ -293,8 +293,8 @@ const MOM = {
      kit:"Proteger cada acceso: Tegaderm™ CHG, PICC/CVC, Curos™ y Cavilon™."}
 };
 const ROUTE = ["E","P","C","H"];
-// Cierre del reto: 28 de noviembre de 2026, 11:59 p. m. hora de Bogotá
-const CIERRE = Date.parse("2026-11-29T05:00:00Z");
+// Cierre del reto: 5 de diciembre de 2026, 11:59 p. m. hora de Bogotá
+const CIERRE = Date.parse("2026-12-06T05:00:00Z");
 const cerrado = ()=>Date.now() >= CIERRE;
 const PTS = {pick:25, wrong:10, full:25, pitch:100};
 const correctCount = ROUTE.reduce((a,k)=>a+MOM[k].shelf.filter(id=>P[id].m===k).length,0);
@@ -333,7 +333,7 @@ function renderHud(){
 // ===== Cierre =====
 function closedScreen(){
   S=null; renderHud();
-  view.innerHTML=`<div class="cover closed" role="status"><span>El Reto para distribuidores finalizó el 28 de noviembre de 2026. Gracias por participar.</span></div>`;
+  view.innerHTML=`<div class="cover closed" role="status"><span>El Reto para distribuidores finalizó el 5 de diciembre de 2026. Gracias por participar.</span></div>`;
 }
 // ===== Portada =====
 function cover(){

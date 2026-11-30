@@ -110,7 +110,7 @@ async function rpc(fn,body){
 }
 
 const BKEY = "innovation-day-reto-distribuidores-ranking";
-const CIERRE = Date.parse("2026-11-29T05:00:00Z");
+const CIERRE = Date.parse("2026-12-06T05:00:00Z");
 let finalMode = false;
 let seen = new Set(), online = null;
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -139,7 +139,7 @@ async function render(){
 function showClosed(){
   if(document.getElementById("closedBox")) return;
   document.getElementById("list").innerHTML = `<div class="empty" id="closedBox">
-    <p style="margin:0 0 10px;color:var(--ink);font-size:22px">El Reto para distribuidores finalizó el 28 de noviembre de 2026. Gracias por participar.</p>
+    <p style="margin:0 0 10px;color:var(--ink);font-size:22px">El Reto para distribuidores finalizó el 5 de diciembre de 2026. Gracias por participar.</p>
     <form id="fform" autocomplete="off" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:16px">
       <label for="fclave">Ranking final (solo Simoné)</label>
       <input id="fclave" type="password" autocapitalize="characters" autocomplete="off" maxlength="12" style="font:inherit;font-size:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:160px">
