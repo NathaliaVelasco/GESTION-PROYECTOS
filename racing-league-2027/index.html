@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parrilla Racing League 2027</title>
+<meta name="description" content="Solventum Racing League 2027: inscripción de pilotos y parrilla de salida de las escuderías Scuderia Veloce, Écurie Horizon y Vortex Racing.">
+<meta property="og:title" content="Racing League 2027 · Parrilla de salida">
+<meta property="og:description" content="Inscríbete en tu escudería y entra a la parrilla.">
+<meta property="og:image" content="https://www.experienciasimone.com/racing-league-2027/thumb.png">
+<meta property="og:url" content="https://www.experienciasimone.com/racing-league-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energía de parrilla de salida, orgullosa y clara; habla al piloto.
+   IDEA: la parrilla oficial de un Gran Premio, con semáforo de largada.
+   PICTURE: semáforo de 5 luces que se enciende con las inscripciones + parrilla escalonada con fotos.
+   COLOUR and TYPE: verde oscuro Solventum de asfalto, cada escudería un color de marca, rojo solo en las luces; Titillium Web.
+   LAYOUT: título y semáforo arriba, inscripción en una columna, luego las 4 parrillas por escudería. */
+:root{color-scheme:dark;--bg:#01332B;--deep:#00231d;--line:rgba(191,253,227,.16);--ink:#f2fff9;--soft:#a9d8c8;--red:#ff2b2b;--g:#05DD4D}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:radial-gradient(120% 90% at 80% 0%,#06493d 0%,var(--bg) 55%,var(--deep) 100%);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#fff 0 18px,#0b0b0b 18px 36px) 6}
+.kicker{color:var(--g);font-weight:700;font-size:15px}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;font-style:italic;margin:.15em 0 .3em}
+.lead{color:var(--soft);max-width:60ch;margin:0}
+.gantry{margin-top:28px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.lights{display:flex;gap:clamp(6px,1.2vw,14px);background:#0c0f0e;padding:14px clamp(10px,1.6vw,18px);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.pod{display:grid;gap:8px;background:#1a1d1c;padding:8px;border-radius:8px}
+.lamp{width:clamp(26px,4.4vw,46px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a1414,#1a0606 70%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.6);transition:background .5s,box-shadow .5s}
+.lamp.on{background:radial-gradient(circle at 35% 30%,#ffb3a8,var(--red) 45%,#a80c0c 100%);box-shadow:0 0 22px rgba(255,43,43,.75)}
+.lamp.go{background:radial-gradient(circle at 35% 30%,#d8ffe4,var(--g) 45%,#028a2f 100%);box-shadow:0 0 22px rgba(5,221,77,.75)}
+.count{font-size:clamp(40px,7vw,72px);font-weight:900;font-style:italic;line-height:1}
+.count small{font-size:.4em;color:var(--soft);font-style:normal;font-weight:600}
+.status{color:var(--soft);margin:.3em 0 0}
+.bars{display:grid;gap:6px;margin-top:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--c);transition:width .6s}
+.bar span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.logo{height:clamp(38px,5vw,52px);width:auto;display:block;margin-left:-6px}
+.brand .kicker{padding-left:16px;border-left:1.5px solid var(--line)}
+.up{position:relative;font-size:14px;color:var(--soft);border:1.5px dashed var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.start{margin-top:14px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.role{position:relative;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+.role input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.role:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,var(--deep))}
+.role:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.slot .rl{display:inline-block;font-size:12px;font-weight:700;color:#01332B;background:var(--c);border-radius:4px;padding:0 6px;margin-top:2px}
+.ph,.slot .pic{background-color:#fff}
+.ph.wk{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.5}}
+.entrada{background:#00211b;padding:clamp(12px,3vw,40px) max(4vw,12px) clamp(20px,4vw,48px);display:grid;place-items:center}
+.frame{position:relative;width:100%;max-width:1200px;display:grid;justify-items:center}
+.frame img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.cta{margin-top:clamp(18px,3vw,28px);display:inline-flex;align-items:center;min-height:52px;padding:12px 30px;border-radius:999px;background:#05DD4D;color:#01332B;font-weight:900;font-style:italic;font-size:clamp(17px,2vw,22px);text-decoration:none;box-shadow:0 8px 24px rgba(5,221,77,.35);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.cta{width:100%;justify-content:center}}
+/* form */
+.reg{background:var(--bg)}
+.reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;font-style:italic}
+form{display:grid;gap:18px;max-width:560px}
+label.f{display:grid;gap:6px;font-weight:600}
+input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+input[type=text]:focus,button:focus-visible,.team:focus-within,.photo:focus-within{outline:3px solid var(--g);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;margin-bottom:8px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.team{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--deep);cursor:pointer;min-height:64px}
+.team input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.team svg{width:22px;height:52px;color:var(--c);justify-self:center}
+.team b{display:block;line-height:1.15}
+.team small{color:var(--soft);font-size:13px}
+.team:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--deep))}
+.team.full{opacity:.45}
+.leadsel{display:none}
+.leadsel.show{display:grid}
+.leadsel .teams{grid-template-columns:repeat(3,minmax(0,1fr))}
+.leadsel .team{grid-template-columns:1fr;min-height:48px;text-align:center}
+.photo{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1.5px dashed var(--line);border-radius:12px;position:relative}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph{width:96px;height:96px;border-radius:14px;background:var(--deep) center/cover;display:grid;place-items:center;color:var(--soft);border:2px solid var(--line)}
+.ph svg{width:44px;height:44px;opacity:.6}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:12px 22px;min-height:48px;cursor:pointer}
+.go{background:var(--g);color:#01332B}
+.go:disabled{opacity:.5;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.msg{min-height:1.5em;margin:0;font-weight:600}
+.msg.err{color:#ff8a80}.msg.ok{color:var(--g)}
+.how{color:var(--soft);display:grid;gap:14px}
+.how ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.how .car-row{display:flex;gap:18px;align-items:flex-end;justify-content:center;padding:18px 0 6px}
+.how .car-row svg{width:46px;height:108px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.how .car-row svg:nth-child(2),.how .car-row svg:nth-child(3){transform:translateY(-22px)}
+/* grid */
+.grid{background:var(--deep)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.tabs a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.squad{margin-top:34px;padding:22px clamp(14px,2.4vw,28px) 28px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#0a201b),#0a1c18 60%);border-top:4px solid var(--c);scroll-margin-top:16px}
+.sqh{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.sqh .nm{display:flex;gap:14px;align-items:center}
+.sqh svg{width:26px;height:62px;color:var(--c)}
+.sqh h3{font-size:clamp(24px,3vw,32px);font-weight:900;font-style:italic}
+.sqh p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.chiefs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.chiefs img,.chiefs span.e{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#123}
+.chiefs span.e{display:inline-block;border-style:dashed;opacity:.5}
+.slots{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,4vw,64px);row-gap:12px;max-width:900px;position:relative}
+.slots::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.12)}
+.slot{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:12px;background:rgba(0,0,0,.28);border-left:4px solid var(--c);min-height:86px}
+.slot:nth-child(even){transform:translateY(46px)}
+.slot::after{content:"";position:absolute;left:10px;right:10px;bottom:-6px;height:3px;background:#fff;opacity:.25;border-radius:2px}
+.slot .pic{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#0b1513;border:2px solid var(--c)}
+.slot .pos{font-weight:900;font-style:italic;color:var(--c);font-size:15px;line-height:1}
+.slot .who{font-weight:700;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.slot .sub{font-size:13px;color:var(--soft)}
+.slot.empty{background:transparent;border:1.5px dashed rgba(255,255,255,.14);border-left:4px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.slot.empty .pic{border-style:dashed;opacity:.35}
+.slot.empty .who{color:var(--soft);font-weight:600}
+.slot .act{display:flex;gap:4px;margin-top:4px}
+.slot .act button{font-size:13px;padding:4px 10px;min-height:32px;background:rgba(255,255,255,.08);color:var(--ink)}
+.slots.end{margin-bottom:46px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;color:var(--soft);font-size:14px}
+.lnk{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;padding:4px;min-height:0;font-weight:400}
+#orgf{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#orgf[hidden]{display:none}#orgf input{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--deep);color:var(--ink)}
+footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;background:var(--deep)}
+@media(max-width:820px){.reg .wrap{grid-template-columns:minmax(0,1fr)}.how{order:-1}}
+@media(max-width:600px){.gantry{grid-template-columns:minmax(0,1fr);justify-items:start}.teams{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:34px minmax(0,1fr)}
+.slots{grid-template-columns:minmax(0,1fr)}.slots::before{display:none}.slot:nth-child(even){transform:none;margin-left:24px}.slots.end{margin-bottom:0}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.2em}.how .car-row svg{width:34px;height:80px}}
+@media(prefers-reduced-motion:reduce){.lamp,.bar i b{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="car" viewBox="0 0 60 140">
+  <rect x="4" y="6" width="52" height="9" rx="2" fill="currentColor"/><rect x="4" y="12" width="52" height="3" fill="#000" opacity=".35"/>
+  <rect x="1" y="22" width="12" height="22" rx="3" fill="#111"/><rect x="47" y="22" width="12" height="22" rx="3" fill="#111"/>
+  <rect x="0" y="96" width="14" height="26" rx="3" fill="#111"/><rect x="46" y="96" width="14" height="26" rx="3" fill="#111"/>
+  <path d="M26 14h8l3 40h-14z" fill="currentColor"/>
+  <path d="M18 56c0-6 6-10 12-10s12 4 12 10l6 36c1 10-6 22-18 22S11 102 12 92z" fill="currentColor"/>
+  <path d="M30 50c-4 0-7 3-7 7v14h14V57c0-4-3-7-7-7z" fill="#0b0b0b"/><circle cx="30" cy="62" r="4.5" fill="#fff"/>
+  <path d="M22 76h16l-2 22h-12z" fill="#000" opacity=".25"/><path d="M19 58l3 30" stroke="#fff" stroke-width="1.6" opacity=".55"/>
+  <rect x="8" y="122" width="44" height="11" rx="2" fill="#0b0b0b"/><rect x="10" y="124" width="40" height="3" fill="currentColor"/>
+ </symbol>
+ <symbol id="face" viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 44c2-9 8-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+
+<section class="entrada" id="entrada">
+ <div class="frame"><img src="thumb.png" alt="Solventum Racing League 2027: parrilla de salida de 3 escuderías" width="1200" height="630">
+ <a class="cta" href="#inscripcion">Quiero ser parte…</a></div>
+</section>
+<header class="band">
+ <div class="wrap">
+  <div class="brand"><img class="logo" src="logo-blanco.png" alt="Solventum" width="650" height="195"><span class="kicker">Racing League 2027</span></div>
+  <h1>Parrilla de salida: inscribe a tu piloto</h1>
+  <p class="lead">Cada participante deja su nombre completo, su rol en el equipo y una foto de su rostro. Con cada inscripción se enciende el semáforo; las escuderías no necesitan llenar sus 17 cupos para salir a pista.</p>
+  <div class="gantry">
+   <div class="lights" id="lights" role="img" aria-label="Semáforo de largada"></div>
+   <div>
+    <div class="count"><span id="cnt">0</span><small> / <span id="tot">46</span> inscritos</small></div>
+    <p class="status" id="status">Conectando con la parrilla…</p>
+    <div class="bars" id="bars"></div>
+    <button class="go start" id="start" type="button" hidden>Dar la largada</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band reg" id="inscripcion">
+ <div class="wrap">
+  <form id="f" novalidate>
+   <h2 id="ftitle">Inscripción de piloto</h2>
+   <label class="f">Nombre completo
+    <input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Nombre y apellidos" required>
+   </label>
+   <fieldset><legend>Escudería</legend><div class="teams" id="teamsel"></div></fieldset>
+   <fieldset><legend>Rol en el equipo</legend><div class="roles" id="rolesel"></div></fieldset>
+   <div class="photo">
+    <div class="ph" id="ph"><svg><use href="#face"/></svg></div>
+    <div><b>Foto del rostro</b><br><span style="color:var(--soft);font-size:15px" id="phnote">De frente y con buena luz. El fondo se cambia a blanco automáticamente.</span></div>
+    <input type="file" id="file" accept="image/*" aria-label="Subir foto del rostro">
+   </div>
+   <p class="msg" id="msg" role="status"></p>
+   <div class="btns"><button class="go" id="save" type="submit">ESCUDERÍAS</button><button class="ghost" id="cancel" type="button" hidden>Cancelar edición</button></div>
+  </form>
+  <aside class="how">
+   <div class="car-row" id="carrow"></div>
+   <h3 style="font-size:22px;color:var(--ink)">Cómo funciona</h3>
+   <ol>
+    <li>Elige tu escudería: Centro, Cali o Costa. Cada una tiene 17 cupos.</li>
+    <li>Indica tu rol: Director de Equipo, Director Técnico, Ingeniero de Pista o Piloto. Los gerentes se inscriben en su escudería como directores.</li>
+    <li>La parrilla se ordena por rol y luego por orden de llegada.</li>
+    <li>Puedes editar o retirar tu propia inscripción desde tu tarjeta.</li>
+   </ol>
+  </aside>
+ </div>
+</section>
+
+<section class="band grid" id="parrilla">
+ <div class="wrap">
+  <h2>Escuderías</h2>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="squads"></div>
+  <div class="tools"><button class="ghost" id="copy" type="button">Copiar lista de pilotos</button><span id="copymsg"></span></div>
+ </div>
+</section>
+<footer>Racing League 2027 · Programa de desarrollo para distribuidores Solventum · Diseño Simoné · <button class="lnk" id="orgbtn" type="button">Organización</button>
+<form id="orgf" hidden><label>Clave de organización <input type="password" id="orgkey" autocomplete="off"></label> <button class="ghost" type="submit">Entrar</button> <span id="orgmsg"></span></form></footer>
+
+<script>
+{
+const TEAMS=[
+ {id:'centro',name:'Scuderia Veloce',region:'Escudería Centro',exp:14,c:'#05DD4D'},
+ {id:'cali',name:'Écurie Horizon',region:'Escudería Cali',exp:17,c:'#19A591'},
+ {id:'costa',name:'Vortex Racing',region:'Escudería Costa',exp:15,c:'#BFFDE3'}
+];
+const CAP=17, EXPECTED=TEAMS.reduce((s,t)=>s+t.exp,0);
+const ROLES=[{id:'dir_equipo',n:'Director de Equipo'},{id:'dir_tecnico',n:'Director Técnico'},{id:'ingeniero',n:'Ingeniero de Pista'},{id:'piloto',n:'Piloto'}];
+const rank=r=>{const i=ROLES.findIndex(x=>x.id===r);return i<0?9:i};
+const roleName=r=>(ROLES.find(x=>x.id===r)||ROLES[3]).n;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const carSvg=c=>`<svg style="color:${c}" aria-hidden="true"><use href="#car"/></svg>`;
+const API={url:'https://tovzbcwwdxueejgidoze.supabase.co/rest/v1/rpc/',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvdnpiY3d3ZHh1ZWVqZ2lkb3plIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MDA0NzAsImV4cCI6MjEwODI3NjQ3MH0.dHKHFpeYk00g93FEEF4BW5xzzHgXXQgg69ejzW0rWak'};
+async function rpc(fn,body){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch(API.url+fn,{method:'POST',signal:ctl.signal,headers:{apikey:API.key,Authorization:'Bearer '+API.key,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}const e=new Error(m||('http '+r.status));e.code=m;throw e}
+  return await r.json()}finally{clearTimeout(t)}
+}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let tokens=store.get('rl27-tokens')||{}, clave=(()=>{try{return sessionStorage.getItem('rl27-clave')}catch(e){return null}})();
+let db=true,owner=false,pilots=[],race={started:false},photo=null,editing=null,busy=false;
+
+$('tot').textContent=EXPECTED;
+$('lights').innerHTML=Array.from({length:5},()=>'<div class="pod"><div class="lamp"></div><div class="lamp"></div></div>').join('');
+$('teamsel').innerHTML=TEAMS.map((t,i)=>`<label class="team" style="--c:${t.c}" data-t="${t.id}"><input type="radio" name="team" value="${t.id}"${i?'':' checked'}>${carSvg(t.c)}<span><b>${t.name}</b><small>${t.region.replace('Escudería ','')} · <span class="left"></span></small></span></label>`).join('');
+$('rolesel').innerHTML=ROLES.map(r=>`<label class="role"><input type="radio" name="role" value="${r.id}"${r.id==='piloto'?' checked':''}>${r.n}</label>`).join('');
+$('carrow').innerHTML=TEAMS.map(t=>carSvg(t.c)).join('');
+$('tabs').innerHTML=TEAMS.map(t=>`<a href="#${t.id}" style="--c:${t.c}"><i></i>${t.name}</a>`).join('');
+const sel=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+
+const byTeam=id=>pilots.filter(p=>p.team===id).sort((a,b)=>rank(a.role)-rank(b.role)||a.createdAt-b.createdAt);
+function render(){
+ const n=pilots.length, go=race.started;
+ $('cnt').textContent=n;
+ const lit=Math.min(5,Math.floor(n/EXPECTED*5+1e-9));
+ document.querySelectorAll('.pod').forEach((p,i)=>p.querySelectorAll('.lamp').forEach(l=>{l.classList.toggle('on',!go&&i<lit);l.classList.toggle('go',go)}));
+ $('bars').innerHTML=TEAMS.map(t=>{const k=byTeam(t.id).length;return `<div class="bar" style="--c:${t.c}"><span>${t.name}</span><i><b style="width:${Math.min(100,k/t.exp*100)}%"></b></i><span>${k}/${t.exp}</span></div>`}).join('');
+ if(db) $('status').textContent=go?'¡Luces fuera! Las escuderías están en pista.':n?`${TEAMS.filter(t=>byTeam(t.id).length).length} de 3 escuderías ya tienen integrantes.`:'Aún no hay inscritos. ¡Sé el primero en la parrilla!';
+ $('start').hidden=!owner; $('start').textContent=go?'Volver a luces rojas':'Dar la largada';
+ document.querySelectorAll('#teamsel .team').forEach(l=>{const left=CAP-byTeam(l.dataset.t).length;l.querySelector('.left').textContent=left>0?`${left} cupos`:'completa';l.classList.toggle('full',left<=0)});
+ $('squads').innerHTML=TEAMS.map(t=>{
+  const list=byTeam(t.id);
+  const slots=Array.from({length:Math.max(CAP,list.length)},(_,i)=>{
+   const p=list[i];
+   if(!p) return `<div class="slot empty"><div class="pic"></div><div><div class="pos">P${i+1}</div><div class="who">Cupo libre</div></div></div>`;
+   const mine=!!tokens[p.id]||owner;
+   return `<div class="slot"><img class="pic" src="${okImg(p.photo)?p.photo:''}" alt="Foto de ${esc(p.name)}"><div><div class="pos">P${i+1}</div><div class="who">${esc(p.name)}</div><span class="rl">${esc(roleName(p.role))}</span>${mine?`<div class="act"><button type="button" data-ed="${esc(p.id)}">Editar</button><button type="button" data-rm="${esc(p.id)}">Retirar</button></div>`:''}</div></div>`;
+  }).join('');
+  return `<article class="squad" id="${t.id}" style="--c:${t.c}"><div class="sqh"><div class="nm">${carSvg(t.c)}<div><h3>${t.name}</h3><p>${t.region} · ${list.length} de ${CAP} cupos${list.length?' · en pista':''}</p></div></div></div><div class="slots end">${slots}</div></article>`;
+ }).join('');
+}
+render();
+
+// white background: MediaPipe selfie segmentation, loaded on first photo
+let segP=null;
+function loadSeg(){
+ if(segP) return segP;
+ segP=new Promise((res,rej)=>{
+  const base='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+  const sc=document.createElement('script');sc.src=base+'selfie_segmentation.js';sc.crossOrigin='anonymous';
+  sc.onload=()=>{try{const sg=new SelfieSegmentation({locateFile:f=>base+f});sg.setOptions({modelSelection:0});res(sg)}catch(e){rej(e)}};
+  sc.onerror=rej;document.head.appendChild(sc);
+  setTimeout(()=>rej(new Error('timeout')),20000);
+ });
+ segP.catch(()=>{});
+ return segP;
+}
+function whiteBg(cv){
+ return loadSeg().then(sg=>new Promise((res,rej)=>{
+  const t=setTimeout(()=>rej(new Error('timeout')),15000);
+  sg.onResults(r=>{clearTimeout(t);
+   const o=document.createElement('canvas');o.width=o.height=320;const x=o.getContext('2d');
+   x.drawImage(r.segmentationMask,0,0,320,320);
+   x.globalCompositeOperation='source-in';x.drawImage(r.image,0,0,320,320);
+   x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,320,320);
+   res(o)});
+  sg.send({image:cv}).catch(rej);
+ }));
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0]; if(!f) return;
+ let cv;
+ try{
+  const bmp=await createImageBitmap(f);
+  const s=Math.min(bmp.width,bmp.height);cv=document.createElement('canvas');cv.width=cv.height=320;
+  const sx=(bmp.width-s)/2, sy=Math.min(Math.max(0,(bmp.height-s)/2-s*0.08),bmp.height-s);
+  const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,320,320);x.drawImage(bmp,sx,sy,s,s,0,0,320,320);
+ }catch(err){return say('No pudimos leer esa imagen. Prueba con una foto JPG o PNG.','err')}
+ photo=cv.toDataURL('image/jpeg',0.82);
+ $('ph').style.backgroundImage=`url(${photo})`;$('ph').innerHTML='';$('ph').classList.add('wk');
+ $('save').disabled=true;say('Poniendo fondo blanco…');
+ try{const o=await whiteBg(cv);photo=o.toDataURL('image/jpeg',0.85);$('ph').style.backgroundImage=`url(${photo})`;say('')}
+ catch(err){say('No se pudo quitar el fondo; usaremos la foto tal cual. Una pared clara ayuda.')}
+ finally{$('ph').classList.remove('wk');$('save').disabled=false}
+});
+
+function say(t,k){$('msg').textContent=t;$('msg').className='msg'+(k?' '+k:'')}
+function resetForm(){editing=null;photo=null;$('f').reset();$('ph').style.backgroundImage='';$('ph').innerHTML='<svg><use href="#face"/></svg>';$('ftitle').textContent='Inscripción de piloto';$('save').textContent='ESCUDERÍAS';$('cancel').hidden=true}
+$('cancel').addEventListener('click',()=>{resetForm();say('')});
+
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault(); if(busy) return;
+ const name=$('name').value.trim().replace(/\s+/g,' '), team=sel('team'), role=sel('role');
+ if(!db) return say('La parrilla aún no está conectada. Espera unos segundos e inténtalo de nuevo.','err');
+ if(name.split(' ').length<2) return say('Escribe tu nombre completo (nombre y apellido).','err');
+ if(!role) return say('Elige tu rol en el equipo.','err');
+ const prev=editing&&pilots.find(p=>p.id===editing);
+ if(!photo&&!(prev&&okImg(prev.photo))) return say('Sube la foto de tu rostro para la parrilla.','err');
+ const t=TEAMS.find(x=>x.id===team);
+ if(byTeam(team).filter(p=>p.id!==editing).length>=CAP) return say(`${t.name} ya tiene sus ${CAP} cupos ocupados.`,'err');
+ if(!editing&&pilots.some(p=>p.name.toLowerCase()===name.toLowerCase())) return say('Ese nombre ya está en la parrilla. Si es tuyo, usa Editar en tu tarjeta.','err');
+ busy=true;$('save').disabled=true;say('Guardando…');
+ try{
+  if(editing) await rpc('rl27_editar',{p_id:editing,p_token:tokens[editing]||null,p_nombre:name,p_equipo:team,p_rol:role,p_foto:photo||null,p_clave:owner?clave:null});
+  else{const r=await rpc('rl27_inscribir',{p_nombre:name,p_equipo:team,p_rol:role,p_foto:photo});tokens[r.id]=r.token;store.set('rl27-tokens',tokens)}
+  say(editing?'Inscripción actualizada.':`¡Listo, ${name.split(' ')[0]}! Ya estás en ${t.name}.`,'ok');
+  resetForm(); await refresh(true); document.getElementById(team)?.scrollIntoView({block:'start'});
+ }catch(err){
+  const c=String(err.code||err.message||'');
+  say(c.includes('equipo_lleno')?`${t.name} ya tiene sus ${CAP} cupos ocupados.`:c.includes('nombre_repetido')?'Ese nombre ya está en la parrilla.':c.includes('sin_permiso')?'Solo puedes editar tu inscripción desde el dispositivo donde te registraste.':c.includes('check')||c.includes('violates')?'La foto es demasiado pesada o el nombre no es válido. Prueba con otra foto.':'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.','err');
+ }finally{busy=false;$('save').disabled=false}
+});
+
+$('squads').addEventListener('click',async e=>{
+ const ed=e.target.dataset.ed, rm=e.target.dataset.rm;
+ if(ed){const p=pilots.find(x=>x.id===ed);if(!p)return;editing=ed;photo=null;$('name').value=p.name;
+  const tm=document.querySelector(`input[name=team][value=${p.team}]`);if(tm)tm.checked=true;
+  const rl=document.querySelector(`input[name=role][value=${p.role}]`);if(rl)rl.checked=true;
+  $('ph').style.backgroundImage=okImg(p.photo)?`url(${p.photo})`:'';$('ph').innerHTML='';
+  $('ftitle').textContent='Editar inscripción';$('save').textContent='Guardar cambios';$('cancel').hidden=false;say('');
+  $('inscripcion').scrollIntoView({behavior:'smooth'})}
+ if(rm){
+  const b=e.target;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Seguro? Toca de nuevo';return}
+  try{await rpc('rl27_retirar',{p_id:rm,p_token:tokens[rm]||null,p_clave:owner?clave:null});delete tokens[rm];store.set('rl27-tokens',tokens);await refresh(true)}catch(err){say('No se pudo retirar la inscripción.','err')}
+ }
+});
+
+$('start').addEventListener('click',async()=>{try{await rpc('rl27_largada',{p_clave:clave,p_largada:!race.started});await refresh(true)}catch(e){$('status').textContent='No se pudo cambiar el semáforo.'}});
+
+let stamp=null,failing=false;
+async function refresh(force){
+ try{
+  const e=await rpc('rl27_estado');race={started:!!e.largada};
+  if(force||e.stamp!==stamp){const list=await rpc('rl27_listar');stamp=e.stamp;
+   pilots=(Array.isArray(list)?list:[]).map(x=>({id:String(x.id),name:String(x.name||'').slice(0,60),team:String(x.team||''),role:ROLES.some(r=>r.id===x.role)?x.role:'piloto',photo:x.photo,createdAt:+x.createdAt||0})).filter(p=>p.name&&TEAMS.some(t=>t.id===p.team));}
+  failing=false;render();
+ }catch(err){failing=true;$('status').textContent='No hay conexión con la parrilla; reintentando…'}
+}
+async function setOwner(k){
+ try{if(await rpc('rl27_admin',{p_clave:k})){clave=k;owner=true;try{sessionStorage.setItem('rl27-clave',k)}catch(e){}render();return true}}catch(e){}
+ return false;
+}
+$('orgbtn').addEventListener('click',()=>{$('orgf').hidden=!$('orgf').hidden;if(!$('orgf').hidden)$('orgkey').focus()});
+$('orgf').addEventListener('submit',async e=>{e.preventDefault();$('orgmsg').textContent=(await setOwner($('orgkey').value.trim()))?'Modo organización activo.':'Clave incorrecta.'});
+if(clave) setOwner(clave);
+refresh(true);
+setInterval(()=>{if(!document.hidden)refresh(false)},12000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});
+}
+</script>
+</body>
+</html>
