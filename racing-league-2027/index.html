@@ -66,6 +66,7 @@ h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;font-style:italic;margin:.15
 .cta{margin-top:clamp(18px,3vw,28px);display:inline-flex;align-items:center;min-height:52px;padding:12px 30px;border-radius:999px;background:#05DD4D;color:#01332B;font-weight:900;font-style:italic;font-size:clamp(17px,2vw,22px);text-decoration:none;box-shadow:0 8px 24px rgba(5,221,77,.35);transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:600px){.cta{width:100%;justify-content:center}}
+.lh{display:block;width:clamp(200px,32vw,300px);height:auto;margin-bottom:6px}
 /* form */
 .reg{background:var(--bg)}
 .reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -217,6 +218,7 @@ footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;backgrou
 <section class="band reg" id="inscripcion">
  <div class="wrap">
   <form id="f" novalidate>
+   <img class="lh" src="letsheal.png" alt="Let's heal by Solventum" width="800" height="184">
    <h2 id="ftitle">Inscripción de piloto</h2>
    <label class="f">Nombre completo
     <input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Nombre y apellidos" required>
