@@ -252,7 +252,7 @@ footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;backgrou
   <div class="tools"><button class="ghost" id="copy" type="button">Copiar lista de pilotos</button><span id="copymsg"></span></div>
  </div>
 </section>
-<footer>Racing League 2027 · Programa de desarrollo para distribuidores Solventum · Diseño Simoné · <button class="lnk" id="orgbtn" type="button">Organización</button>
+<footer>Racing League 2027 · <span id="fprog" hidden>Programa de desarrollo para distribuidores </span>Solventum · Diseño Simoné · <button class="lnk" id="orgbtn" type="button">Organización</button>
 <form id="orgf" hidden><label>Clave de organización <input type="password" id="orgkey" autocomplete="off"></label> <button class="ghost" type="submit">Entrar</button> <span id="orgmsg"></span></form></footer>
 
 <script>
@@ -282,7 +282,7 @@ let tokens=store.get('rl27-tokens')||{}, clave=(()=>{try{return sessionStorage.g
 let db=true,owner=false,pilots=[],race={started:false},photo=null,editing=null,busy=false;
 
 // 2026: prácticas libres · desde el 1 de enero de 2027 (hora Colombia): carrera oficial
-if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){const h=$('hero');h.src='thumb.png';h.alt='Solventum Racing League 2027: parrilla de salida de 3 escuderías'}
+if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){const h=$('hero');h.src='thumb.png';h.alt='Solventum Racing League 2027: parrilla de salida de 3 escuderías';$('fprog').hidden=false}
 $('tot').textContent=EXPECTED;
 $('lights').innerHTML=Array.from({length:5},()=>'<div class="pod"><div class="lamp"></div><div class="lamp"></div></div>').join('');
 $('teamsel').innerHTML=TEAMS.map((t,i)=>`<label class="team" style="--c:${t.c}" data-t="${t.id}"><input type="radio" name="team" value="${t.id}"${i?'':' checked'}>${carSvg(t.c)}<span><b>${t.name}</b><small>${t.region.replace('Escudería ','')} · <span class="left"></span></small></span></label>`).join('');
