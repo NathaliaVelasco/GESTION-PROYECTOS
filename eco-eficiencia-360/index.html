@@ -262,7 +262,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px}
 <div class="gate" id="gate" hidden>
   <form class="box" id="gform" novalidate>
     <h2>Regístrate para empezar</h2>
-    <p>Puedes sumar hasta 100 puntos: 8 por cada respuesta correcta (solo cuenta tu primer intento) y 28 por tu asistencia al taller. Las 20 personas con más puntos ganan el taller de bienestar. El ranking cierra el 30 de noviembre y solo participan quienes asistan a una de las sesiones del 20, 27 o 30 de noviembre.</p>
+    <p>Puedes sumar hasta 100 puntos: 8 por cada respuesta correcta (solo cuenta tu primer intento) y 28 por tu asistencia al taller. Las 20 personas con más puntos ganan el taller de bienestar. El ranking cierra el 4 de diciembre y solo participan quienes asistan a una de las sesiones del 20, 27 o 30 de noviembre.</p>
     <label for="gnombre">Nombre completo</label>
     <input id="gnombre" name="nombre" autocomplete="name" maxlength="120" placeholder="Nombres y apellidos">
     <label for="ggrupo">Grupo de trabajo</label>
@@ -533,7 +533,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px}
         </div>
         <div id="fin-pend" class="pend"></div>
         <div id="asis-box"></div>
-        <p class="doc" style="margin-top:14px">Las 20 personas con más puntos ganan el taller de bienestar. Solo participan quienes asistan a una de las sesiones del 20, 27 o 30 de noviembre y registren su asistencia con el mediador. El ranking cierra el 30 de noviembre a las 11:59 p. m. Si hay empate, gana quien completó primero sus respuestas y su asistencia.</p>
+        <p class="doc" style="margin-top:14px">Las 20 personas con más puntos ganan el taller de bienestar. Solo participan quienes asistan a una de las sesiones del 20, 27 o 30 de noviembre y registren su asistencia con el mediador. El ranking cierra el 4 de diciembre a las 11:59 p. m. Si hay empate, gana quien completó primero sus respuestas y su asistencia.</p>
       </div>
       <div class="fig" id="fig-asistencia"></div>
     </div>
@@ -594,7 +594,7 @@ const GRUPOS = [
 ];
 const state = {politica:{}, energia:{}, respel:{}};
 let me = null, asis = 0;
-const CIERRE = new Date('2026-12-01T00:00:00-05:00'), FIN_CONSULTA = new Date('2026-12-21T00:00:00-05:00');
+const CIERRE = new Date('2026-12-05T00:00:00-05:00'), FIN_CONSULTA = new Date('2026-12-05T00:00:00-05:00'), ASIS_CIERRE = new Date('2026-12-01T00:00:00-05:00');
 const CERRADO = Date.now() >= CIERRE.getTime(), FINALIZADO = Date.now() >= FIN_CONSULTA.getTime();
 const PREVIEW = CERRADO || /(^|[?&])vista(=|&|$)/.test(location.search.slice(1));
 async function rpc(fn, body){
@@ -606,7 +606,7 @@ function load(){ try{ me = JSON.parse(localStorage.getItem("eco360_me")||"null")
 function saveMe(){ try{ me ? localStorage.setItem("eco360_me", JSON.stringify(me)) : localStorage.removeItem("eco360_me"); }catch(e){} }
 function showWho(){
   const w = document.getElementById('who');
-  if(PREVIEW){ w.innerHTML=(CERRADO ? '<b style="color:var(--bad)">Ranking cerrado</b> · el ranking cerró el 30 de noviembre. Consulta disponible hasta el 20 de diciembre.' : '<b style="color:var(--bad)">Sin registro</b> · tus respuestas no suman puntos · <a href="./" style="color:var(--teal);font-weight:700">Registrarme</a>'); return; }
+  if(PREVIEW){ w.innerHTML=(CERRADO ? '<b style="color:var(--bad)">Ranking cerrado</b> · el ranking cerró el 4 de diciembre.' : '<b style="color:var(--bad)">Sin registro</b> · tus respuestas no suman puntos · <a href="./" style="color:var(--teal);font-weight:700">Registrarme</a>'); return; }
   w.innerHTML = me ? me.nombre+' · '+me.grupo+' · <a href="#" id="salir">No soy yo</a>' : '';
   if(me) document.getElementById('salir').addEventListener('click',e=>{ e.preventDefault(); me=null; asis=0; saveMe(); for(const k in state) state[k]={}; refreshAll(); openGate(); });
 }
@@ -694,7 +694,7 @@ function total(){
   const falt = Object.keys(QUIZ).filter(k=>Object.keys(state[k]).length<3);
   document.getElementById('fin-pend').innerHTML = falt.length ? '<b>Aún puedes sumar puntos:</b> te faltan preguntas en '+falt.map(k=>'<a href="#'+k+'">'+names[k]+'</a>').join(', ')+'.' : '';
   const box = document.getElementById('asis-box');
-  if(CERRADO){ box.innerHTML = '<div class="asis-ok" style="background:#fbe4e1">El registro de asistencia cerró el 30 de noviembre. Los 28 puntos de asistencia solo los sumaron quienes participaron en las sesiones del 20, 27 o 30 de noviembre.</div>'; }
+  if(Date.now() >= ASIS_CIERRE.getTime()){ box.innerHTML = '<div class="asis-ok" style="background:#fbe4e1">El registro de asistencia cerró el 30 de noviembre. Los 28 puntos de asistencia solo los sumaron quienes participaron en las sesiones del 20, 27 o 30 de noviembre.</div>'; }
   else if(asis>0){ box.innerHTML = '<div class="asis-ok">✓ Asistencia registrada: +28 puntos.</div>'; }
   else if(!box.querySelector('form')){
     box.innerHTML = '<form class="asis-form" id="aform" novalidate><label for="aclave">Clave del mediador</label><div class="row"><input id="aclave" type="password" autocomplete="off" placeholder="Solo la escribe el mediador"><button class="btn solid" type="submit" id="abtn">Registrar asistencia</button></div><div class="err" id="aerr" role="alert" style="color:var(--bad);min-height:22px;margin-top:8px"></div></form>';
@@ -707,7 +707,7 @@ function total(){
 async function asistir(e){
   e.preventDefault();
   const inp = document.getElementById('aclave'), err = document.getElementById('aerr'), b = document.getElementById('abtn');
-  if(PREVIEW){ err.textContent = CERRADO ? 'El ranking cerró el 30 de noviembre: ya no se registran asistencias.' : 'Sin registro no se suman puntos de asistencia. Si quieres participar por el taller de bienestar, regístrate.'; return; }
+  if(PREVIEW){ err.textContent = CERRADO ? 'El ranking cerró el 4 de diciembre: ya no se registran asistencias.' : 'Sin registro no se suman puntos de asistencia. Si quieres participar por el taller de bienestar, regístrate.'; return; }
   if(!me){ openGate(); return; }
   if(!inp.value.trim()){ err.textContent='El mediador debe escribir la clave.'; return; }
   b.disabled=true; err.textContent='';
@@ -739,14 +739,15 @@ document.getElementById('gform').addEventListener('submit', async e=>{
     me = {id, nombre, grupo}; saveMe();
     document.getElementById('gate').hidden=true;
     showWho(); await syncAnswers();
-  }catch(x){ err.textContent = /cerrado/i.test(x.message||'') ? 'El ranking cerró el 30 de noviembre. Puedes consultar todo el contenido sin registrarte.' : 'No pudimos registrarte. Revisa tu conexión a internet e intenta de nuevo.'; }
+  }catch(x){ err.textContent = /cerrado/i.test(x.message||'') ? 'El ranking cerró el 4 de diciembre.' : 'No pudimos registrarte. Revisa tu conexión a internet e intenta de nuevo.'; }
   btn.disabled=false; btn.textContent='Empezar';
 });
-if(FINALIZADO){ document.body.insertAdjacentHTML('afterbegin','<div class="gate" style="z-index:99"><div class="box" style="text-align:center"><h2>La consulta finalizó</h2><p>ECO EFICIENCIA 360 estuvo disponible como canal de consulta hasta el 20 de diciembre de 2026. Gracias por ser parte de la jornada de formación ambiental de la Imprenta Nacional de Colombia.</p></div></div>'); }
+if(FINALIZADO){ document.body.insertAdjacentHTML('afterbegin','<div class="gate" style="z-index:99"><div class="box" style="text-align:center"><h2>La consulta finalizó</h2><p>ECO EFICIENCIA 360 estuvo disponible hasta el 4 de diciembre de 2026. Gracias por ser parte de la jornada de formación ambiental de la Imprenta Nacional de Colombia.</p></div></div>'); }
+try{ if(!PREVIEW || CERRADO) fetch(SB+'eco360_visita',{method:'POST',headers:{'apikey':SBKEY,'Authorization':'Bearer '+SBKEY,'Content-Type':'application/json'},body:JSON.stringify({p_pagina:'jornada'})}).catch(()=>{}); }catch(e){}
 load();
 Object.keys(QUIZ).forEach(renderQuiz);
 total(); route(); showWho();
-if(PREVIEW){ document.getElementById('who').innerHTML=(CERRADO ? '<b style="color:var(--bad)">Ranking cerrado</b> · el ranking cerró el 30 de noviembre. Consulta disponible hasta el 20 de diciembre.' : '<b style="color:var(--bad)">Sin registro</b> · tus respuestas no suman puntos · <a href="./" style="color:var(--teal);font-weight:700">Registrarme</a>'); } else if(me) syncAnswers(); else openGate();
+if(PREVIEW){ document.getElementById('who').innerHTML=(CERRADO ? '<b style="color:var(--bad)">Ranking cerrado</b> · el ranking cerró el 4 de diciembre.' : '<b style="color:var(--bad)">Sin registro</b> · tus respuestas no suman puntos · <a href="./" style="color:var(--teal);font-weight:700">Registrarme</a>'); } else if(me) syncAnswers(); else openGate();
 window.addEventListener('hashchange', ()=>{ route(); document.querySelector('nav.menu').scrollIntoView({block:'start'}); });
 </script>
 </body>

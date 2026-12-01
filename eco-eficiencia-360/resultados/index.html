@@ -134,7 +134,7 @@ tr:last-child td{border-bottom:0}
         <strong>Top 20 · ganan el taller de bienestar</strong>
         <div class="row"><button class="btn alt" type="button" id="actualizar">Actualizar</button><button class="btn alt" type="button" id="verinf">Ver informe para el cliente</button><button class="btn" type="button" id="excel">Descargar Excel</button></div>
       </div>
-      <p class="note">Puntaje: 8 puntos por cada respuesta correcta (72) más 28 de asistencia, para un total de 100. Solo participan en el Top 20 quienes registraron asistencia en una sesión (20, 27 o 30 de noviembre). El ranking cierra el 30 de noviembre a las 11:59 p. m. En caso de empate, gana quien completó primero sus respuestas y su asistencia. Las personas que aún no han terminado aparecen con la etiqueta "En curso".</p>
+      <p class="note">Puntaje: 8 puntos por cada respuesta correcta (72) más 28 de asistencia, para un total de 100. Solo participan en el Top 20 quienes registraron asistencia en una sesión (20, 27 o 30 de noviembre). El ranking cierra el 4 de diciembre a las 11:59 p. m. En caso de empate, gana quien completó primero sus respuestas y su asistencia. Las personas que aún no han terminado aparecen con la etiqueta "En curso".</p>
     </div>
     <div class="card">
       <div class="row" style="justify-content:space-between"><strong>Antes y después · Puerta de Entrada vs. preguntas de la jornada</strong><a class="btn alt" href="../puerta-de-entrada/" target="_blank" rel="noopener">Ver Puerta de Entrada</a></div>
@@ -458,7 +458,7 @@ function informe(){
   const top = ps.filter(p=>p.asistencia>0).slice(0,20);
   h += '<h3 class="pb">6. Ganadores del taller de bienestar (Top 20)</h3><div class="tbl"><table><thead><tr><th class="n">#</th><th>Nombre completo</th><th>Grupo de trabajo</th><th class="n">Preguntas</th><th class="n">Asistencia</th><th class="n">Total</th></tr></thead><tbody>'+
     (top.length ? top.map((p,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+esc(p.nombre)+'</td><td>'+esc(p.grupo)+'</td><td class="n">'+p.preguntas+'</td><td class="n">'+p.asistencia+'</td><td class="n"><b>'+p.total+'</b></td></tr>').join('') : '<tr><td colspan="6">Sin registros.</td></tr>')+'</tbody></table></div>';
-  h += '<p style="font-size:14px;color:var(--muted)">Criterio: mayor puntaje total (8 puntos por respuesta correcta, máximo 72, más 28 por asistencia). Solo participan quienes asistieron a una de las sesiones del 20, 27 o 30 de noviembre; el ranking cerró el 30 de noviembre. En caso de empate, gana quien completó primero sus respuestas y su asistencia.</p>';
+  h += '<p style="font-size:14px;color:var(--muted)">Criterio: mayor puntaje total (8 puntos por respuesta correcta, máximo 72, más 28 por asistencia). Solo participan quienes asistieron a una de las sesiones del 20, 27 o 30 de noviembre; el ranking cerró el 4 de diciembre. En caso de empate, gana quien completó primero sus respuestas y su asistencia.</p>';
   h += '<div class="foot">Datos recolectados en ECO EFICIENCIA 360 con autorización de los participantes (Ley 1581 de 2012), únicamente para la evaluación de la jornada. Informe preparado por Simoné para la Imprenta Nacional de Colombia.</div>';
   document.getElementById('rep').innerHTML = h;
 }
