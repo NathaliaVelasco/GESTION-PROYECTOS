@@ -67,6 +67,11 @@ h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;font-style:italic;margin:.15
 .cta:hover{transform:translateY(-2px)}.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:600px){.cta{width:100%;justify-content:center}}
 .lh{display:block;width:clamp(200px,32vw,300px);height:auto;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;max-width:min(92vw,520px);padding:12px 18px;border-radius:12px;background:#0b0f0e;color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);border-left:5px solid var(--g)}
+.toast.err{border-left-color:#ff5a4f}.toast[hidden]{display:none}
+.orgbar{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#05DD4D;color:#01332B;font-weight:700;font-size:15px}
+.orgbar[hidden]{display:none}.orgbar button{min-height:36px;padding:6px 14px;font-size:14px;background:#01332B;color:#fff}
+.slot .act button.sure{background:#ff5a4f;color:#fff}
 /* form */
 .reg{background:var(--bg)}
 .reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -194,6 +199,8 @@ footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;backgrou
  <symbol id="face" viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 44c2-9 8-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
 </svg>
 
+<div class="orgbar" id="orgbar" hidden>Modo organización activo: puedes editar o retirar a cualquier inscrito. <button type="button" id="orgout">Salir</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
 <section class="entrada" id="entrada">
  <div class="frame"><img id="hero" src="thumb-practicas.png" alt="Solventum Racing League 2027, prácticas libres: parrilla de salida de 3 escuderías" width="1200" height="630">
  <a class="cta" href="#inscripcion">Quiero ser parte…</a></div>
@@ -281,6 +288,8 @@ async function rpc(fn,body){
 }
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tokens=store.get('rl27-tokens')||{}, clave=(()=>{try{return sessionStorage.getItem('rl27-clave')}catch(e){return null}})();
+let confirmRm=null,confirmT=null,toastT=null;
+function toast(t,bad){const el=$('toast');el.textContent=t;el.className='toast'+(bad?' err':'');el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},5000)}
 let db=true,owner=false,pilots=[],race={started:false},photo=null,editing=null,busy=false;
 
 // 2026: prácticas libres · desde el 1 de enero de 2027 (hora Colombia): carrera oficial
@@ -309,7 +318,7 @@ function render(){
    const p=list[i];
    if(!p) return `<div class="slot empty"><div class="pic"></div><div><div class="pos">P${i+1}</div><div class="who">Cupo libre</div></div></div>`;
    const mine=!!tokens[p.id]||owner;
-   return `<div class="slot"><img class="pic" src="${okImg(p.photo)?p.photo:''}" alt="Foto de ${esc(p.name)}"><div><div class="pos">P${i+1}</div><div class="who">${esc(p.name)}</div><span class="rl">${esc(roleName(p.role))}</span>${mine?`<div class="act"><button type="button" data-ed="${esc(p.id)}">Editar</button><button type="button" data-rm="${esc(p.id)}">Retirar</button></div>`:''}</div></div>`;
+   return `<div class="slot"><img class="pic" src="${okImg(p.photo)?p.photo:''}" alt="Foto de ${esc(p.name)}"><div><div class="pos">P${i+1}</div><div class="who">${esc(p.name)}</div><span class="rl">${esc(roleName(p.role))}</span>${mine?`<div class="act"><button type="button" data-ed="${esc(p.id)}">Editar</button><button type="button" data-rm="${esc(p.id)}"${confirmRm===p.id?' class="sure"':''}>${confirmRm===p.id?'¿Seguro? Toca de nuevo':'Retirar'}</button></div>`:''}</div></div>`;
   }).join('');
   return `<article class="squad" id="${t.id}" style="--c:${t.c}"><div class="sqh"><div class="nm">${carSvg(t.c)}<div><h3>${t.name}</h3><p>${t.region} · ${list.length} de ${CAP} cupos${list.length?' · en pista':''}</p></div></div></div><div class="slots end">${slots}</div></article>`;
  }).join('');
@@ -365,28 +374,30 @@ $('squads').addEventListener('click',async e=>{
   $('ftitle').textContent='Editar inscripción';$('save').textContent='Guardar cambios';$('cancel').hidden=false;say('');
   $('inscripcion').scrollIntoView({behavior:'smooth'})}
  if(rm){
-  const b=e.target;
-  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Seguro? Toca de nuevo';return}
-  try{await rpc('rl27_retirar',{p_id:rm,p_token:tokens[rm]||null,p_clave:owner?clave:null});delete tokens[rm];store.set('rl27-tokens',tokens);await refresh(true)}catch(err){say('No se pudo retirar la inscripción.','err')}
+  if(confirmRm!==rm){confirmRm=rm;clearTimeout(confirmT);confirmT=setTimeout(()=>{confirmRm=null;render()},20000);render();return}
+  confirmRm=null;clearTimeout(confirmT);
+  const who=(pilots.find(x=>x.id===rm)||{}).name||'La inscripción';
+  try{await rpc('rl27_retirar',{p_id:rm,p_token:tokens[rm]||null,p_clave:owner?clave:null});delete tokens[rm];store.set('rl27-tokens',tokens);await refresh(true);toast(who+' fue retirado de la parrilla.')}catch(err){render();toast(String(err.code||err.message||'').includes('sin_permiso')?'No tienes permiso para retirar esta inscripción. Entra en Organización con la clave.':'No se pudo retirar. Revisa tu conexión e inténtalo de nuevo.',true)}
  }
 });
 
 $('start').addEventListener('click',async()=>{try{await rpc('rl27_largada',{p_clave:clave,p_largada:!race.started});await refresh(true)}catch(e){$('status').textContent='No se pudo cambiar el semáforo.'}});
 
-let stamp=null,failing=false;
+let stamp=null,failing=false,lastSig='';
 async function refresh(force){
  try{
   const e=await rpc('rl27_estado');race={started:!!e.largada};
   if(force||e.stamp!==stamp){const list=await rpc('rl27_listar');stamp=e.stamp;
    pilots=(Array.isArray(list)?list:[]).map(x=>({id:String(x.id),name:String(x.name||'').slice(0,60),team:String(x.team||''),role:ROLES.some(r=>r.id===x.role)?x.role:'piloto',photo:x.photo,createdAt:+x.createdAt||0})).filter(p=>p.name&&TEAMS.some(t=>t.id===p.team));}
-  failing=false;render();
+  const sig=stamp+'|'+race.started;if(force||sig!==lastSig||failing){lastSig=sig;render()}failing=false;
  }catch(err){failing=true;$('status').textContent='No hay conexión con la parrilla; reintentando…'}
 }
 async function setOwner(k){
- try{if(await rpc('rl27_admin',{p_clave:k})){clave=k;owner=true;try{sessionStorage.setItem('rl27-clave',k)}catch(e){}render();return true}}catch(e){}
+ try{if(await rpc('rl27_admin',{p_clave:k})){clave=k;owner=true;try{sessionStorage.setItem('rl27-clave',k)}catch(e){}$('orgbar').hidden=false;render();return true}}catch(e){}
  return false;
 }
 $('orgbtn').addEventListener('click',()=>{$('orgf').hidden=!$('orgf').hidden;if(!$('orgf').hidden)$('orgkey').focus()});
+$('orgout').addEventListener('click',()=>{owner=false;clave=null;try{sessionStorage.removeItem('rl27-clave')}catch(e){}$('orgbar').hidden=true;$('orgmsg').textContent='';render()});
 $('orgf').addEventListener('submit',async e=>{e.preventDefault();$('orgmsg').textContent=(await setOwner($('orgkey').value.trim()))?'Modo organización activo.':'Clave incorrecta.'});
 if(clave) setOwner(clave);
 refresh(true);
