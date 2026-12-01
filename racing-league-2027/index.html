@@ -190,7 +190,7 @@ footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;backgrou
    <fieldset><legend>Rol en el equipo</legend><div class="roles" id="rolesel"></div></fieldset>
    <div class="photo">
     <div class="ph" id="ph"><svg><use href="#face"/></svg></div>
-    <div><b>Foto del rostro</b><br><span style="color:var(--soft);font-size:15px" id="phnote">De frente y con buena luz. El fondo se cambia a blanco automáticamente.</span></div>
+    <div><b>Foto del rostro</b><br><span style="color:var(--soft);font-size:15px" id="phnote">De frente, con buena luz y sin elementos al fondo preferiblemente.</span></div>
     <input type="file" id="file" accept="image/*" aria-label="Subir foto del rostro">
    </div>
    <p class="msg" id="msg" role="status"></p>
@@ -277,32 +277,6 @@ function render(){
 }
 render();
 
-// white background: MediaPipe selfie segmentation, loaded on first photo
-let segP=null;
-function loadSeg(){
- if(segP) return segP;
- segP=new Promise((res,rej)=>{
-  const base='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
-  const sc=document.createElement('script');sc.src=base+'selfie_segmentation.js';sc.crossOrigin='anonymous';
-  sc.onload=()=>{try{const sg=new SelfieSegmentation({locateFile:f=>base+f});sg.setOptions({modelSelection:0});res(sg)}catch(e){rej(e)}};
-  sc.onerror=rej;document.head.appendChild(sc);
-  setTimeout(()=>rej(new Error('timeout')),20000);
- });
- segP.catch(()=>{});
- return segP;
-}
-function whiteBg(cv){
- return loadSeg().then(sg=>new Promise((res,rej)=>{
-  const t=setTimeout(()=>rej(new Error('timeout')),15000);
-  sg.onResults(r=>{clearTimeout(t);
-   const o=document.createElement('canvas');o.width=o.height=320;const x=o.getContext('2d');
-   x.drawImage(r.segmentationMask,0,0,320,320);
-   x.globalCompositeOperation='source-in';x.drawImage(r.image,0,0,320,320);
-   x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,320,320);
-   res(o)});
-  sg.send({image:cv}).catch(rej);
- }));
-}
 $('file').addEventListener('change',async e=>{
  const f=e.target.files[0]; if(!f) return;
  let cv;
@@ -312,12 +286,8 @@ $('file').addEventListener('change',async e=>{
   const sx=(bmp.width-s)/2, sy=Math.min(Math.max(0,(bmp.height-s)/2-s*0.08),bmp.height-s);
   const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,320,320);x.drawImage(bmp,sx,sy,s,s,0,0,320,320);
  }catch(err){return say('No pudimos leer esa imagen. Prueba con una foto JPG o PNG.','err')}
- photo=cv.toDataURL('image/jpeg',0.82);
- $('ph').style.backgroundImage=`url(${photo})`;$('ph').innerHTML='';$('ph').classList.add('wk');
- $('save').disabled=true;say('Poniendo fondo blanco…');
- try{const o=await whiteBg(cv);photo=o.toDataURL('image/jpeg',0.85);$('ph').style.backgroundImage=`url(${photo})`;say('')}
- catch(err){say('No se pudo quitar el fondo; usaremos la foto tal cual. Una pared clara ayuda.')}
- finally{$('ph').classList.remove('wk');$('save').disabled=false}
+ photo=cv.toDataURL('image/jpeg',0.85);
+ $('ph').style.backgroundImage=`url(${photo})`;$('ph').innerHTML='';say('');
 });
 
 function say(t,k){$('msg').textContent=t;$('msg').className='msg'+(k?' '+k:'')}
