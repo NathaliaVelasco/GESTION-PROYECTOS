@@ -148,6 +148,30 @@ footer{padding:20px max(5vw,16px) 34px;color:var(--soft);font-size:14px;backgrou
 @media(max-width:600px){.gantry{grid-template-columns:minmax(0,1fr);justify-items:start}.teams{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:34px minmax(0,1fr)}
 .slots{grid-template-columns:minmax(0,1fr)}.slots::before{display:none}.slot:nth-child(even){transform:none;margin-left:24px}.slots.end{margin-bottom:0}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.2em}.how .car-row svg{width:64px}}
 @media(prefers-reduced-motion:reduce){.lamp,.bar i b{transition:none}}
+
+/* lectura en celular: parrillas más grandes */
+.sqh p{font-size:17px}
+.slot{grid-template-columns:auto minmax(0,1fr);gap:14px;min-height:100px}
+.slot .pic{width:78px;height:78px}
+.slot .pos{font-size:18px}
+.slot .who{font-size:19px;line-height:1.2}
+.slot .rl{font-size:14px;padding:2px 8px;margin-top:4px}
+.slot .act button{font-size:15px;min-height:40px;padding:6px 14px}
+.slot.empty .who{font-size:17px}
+@media(max-width:600px){
+ .squad{padding:20px 14px 24px}
+ .sqh h3{font-size:30px}.sqh p{font-size:17px}
+ .slots{row-gap:14px}
+ .slot{padding:12px 14px 12px 12px;gap:14px}
+ .slot:nth-child(even){margin-left:0}
+ .slot .pic{width:92px;height:92px;border-radius:12px}
+ .slot .pos{font-size:20px}
+ .slot .who{font-size:22px}
+ .slot .rl{font-size:16px;padding:3px 10px}
+ .slot .act button{font-size:16px;min-height:44px;padding:8px 16px}
+ .slot.empty{min-height:80px}.slot.empty .pic{width:60px;height:60px}.slot.empty .who{font-size:18px}
+ .tabs a{font-size:16px;min-height:44px}
+}
 </style>
 </head>
 <body>
