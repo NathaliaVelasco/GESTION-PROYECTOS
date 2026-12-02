@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manual de marca · Entorno y Compañía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y cálido, como una IPS rigurosa y cercana; aire, pocas tintas.
+   IDEA: un manual de marca impreso que se hojea: bandas de color de la propia marca.
+   PICTURE: el planeta (símbolo) en blanco sobre el degradado azul-verde, en la portada.
+   COLOUR and TYPE: Azul Entorno domina, Verde Compañía acento, Gris Pizarra texto; todo en Lato.
+   LAYOUT: portada a sangre, índice en fila, secciones con láminas a ancho completo y fichas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f27);--soft:light-dark(#F2F6F5,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#0D627B,#5fb3cc);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lato,Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--az);margin-bottom:12px}
+h3{font-size:22px;font-weight:700;color:var(--ve);margin:34px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(120deg,#0D627A 0%,#1C7E4C 55%,#22B345 100%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(48px,8vw,110px)}
+.hero .planet{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:min(56vw,620px);opacity:.16;filter:brightness(0) invert(1)}
+.hero .logo{width:min(520px,80vw);display:block;margin-bottom:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;opacity:.95;margin-top:14px}
+.hero .meta{font-size:14px;opacity:.85;margin-top:22px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--az);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:22px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.lead{font-size:20px;color:var(--mut);max-width:62ch}
+.plate{margin:18px 0 6px;background:#fff;border-radius:16px;padding:clamp(10px,2vw,22px);border:1px solid var(--line)}
+.plate img{display:block;width:100%;height:auto;border-radius:8px}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .card{background:var(--bg)}
+.card b{display:block;color:var(--az);font-size:18px;margin-bottom:4px}
+.quote{font-size:clamp(22px,3vw,30px);font-weight:300;color:var(--az);border-left:6px solid var(--ve);padding-left:20px;margin:10px 0 22px;max-width:40ch}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
+th{background:#0D627B;color:#fff;text-align:start;padding:10px 12px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.sw{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
+.chip{border-radius:16px;color:#fff;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.chip strong{font-size:22px}.chip span{font-size:14px;opacity:.95;display:block}
+.chip button{align-self:flex-start;margin-top:10px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:8px 14px;font:700 14px Lato,sans-serif;min-height:40px;cursor:pointer}
+.grad{height:90px;border-radius:16px;background:linear-gradient(90deg,#0D627A,#1C7E4C,#22B345);margin-top:16px}
+.type{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.spec{background:var(--soft);border-radius:16px;padding:24px}
+.spec .big{font-size:clamp(48px,7vw,72px);line-height:1;color:var(--az)}
+.spec .abc{font-size:28px;margin:10px 0}
+.ok,.no{list-style:none;padding:0;margin:0}
+.ok li,.no li{padding:6px 0 6px 28px;position:relative}
+.ok li::before{content:"✓";position:absolute;left:0;color:var(--ve);font-weight:900}
+.no li::before{content:"✕";position:absolute;left:0;color:#c62828;font-weight:900}
+.levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}
+.lv{border-radius:16px;padding:22px;color:#fff}
+.lv h4{margin:0 0 6px;font-size:24px;font-weight:900}
+.dl{background:linear-gradient(120deg,#0D627A,#1C7E4C 60%,#22B345);color:#fff}
+.dl h2{color:#fff}.dl p{color:#fff}
+.lock{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:24px;max-width:620px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.lock input{flex:1 1 220px;font:16px Lato,sans-serif;padding:12px 14px;border-radius:12px;border:0;min-height:46px;color:#0b1f27;background:#fff}
+.btn{font:900 16px Lato,sans-serif;padding:12px 20px;border-radius:12px;border:0;min-height:46px;cursor:pointer;background:#fff;color:#0D627B}
+.btn:focus-visible,.lock input:focus-visible,.chip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.files{display:none;gap:14px;flex-wrap:wrap;margin-top:18px}
+.files.on{display:flex}
+.msg{min-height:24px;margin-top:10px;font-weight:700}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--az)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero .planet{animation:spin 120s linear infinite}@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band hero">
+  <img class="planet" src="img/simbolo.webp" alt="">
+  <div class="wrap" style="position:relative">
+    <img class="logo" src="img/logo_h_blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas">
+    <h1>Manual de marca</h1>
+    <p>Cómo se ve, cómo se escribe y cómo suena Entorno y Compañía, para que cada pieza, de una cotización a un estado de WhatsApp, sea reconocible y clara.</p>
+    <div class="meta">Versión 2 · diciembre de 2026 · Simoné Consultoría</div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#adn">ADN</a><a href="#nombre">Nombre</a><a href="#logo">Logo</a><a href="#minimos">Tamaños mínimos</a><a href="#incorrectos">Usos incorrectos</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#graficos">Elementos gráficos</a><a href="#fotografia">Fotografía</a><a href="#tono">Tono</a><a href="#personalidad">Personalidad</a><a href="#eslogan">Eslogan</a><a href="#descargas">Descargas</a>
+</nav>
+
+<section class="band" id="adn"><div class="wrap">
+  <h2>1. ADN de marca</h2>
+  <p class="quote">Cuidar la salud de las personas que trabajan, llevando la prevención de la norma al autocuidado.</p>
+  <p>Entorno y Compañía nació en 1997 como IPS de salud laboral. En 29 años pasó del cumplimiento en Seguridad y Salud en el Trabajo (SST) a la medicina de estilo de vida, base del programa premium Huoli.</p>
+  <div class="grid">
+    <div class="card"><b>Misión</b>Acompañamos a las empresas y a sus trabajadores a cuidar la salud. Cumplimos la norma de Seguridad y Salud en el Trabajo con rigor técnico y llevamos la prevención hasta el autocuidado con la medicina de estilo de vida, con un equipo cercano, en Bogotá y en una red nacional de 68 ciudades y municipios.</div>
+    <div class="card"><b>Visión 2030</b>Ser la IPS de referencia en Colombia en salud laboral integral: la que une el cumplimiento en SST con la medicina de estilo de vida, y la que las empresas eligen porque sus trabajadores viven más sanos dentro y fuera del trabajo.</div>
+  </div>
+  <h3>Valores</h3>
+  <table class="stack"><thead><tr><th>Valor</th><th>Cómo se refleja en la marca</th></tr></thead><tbody>
+    <tr><td>Ética y transparencia</td><td>Mensajes verificables, sin promesas que no podamos cumplir</td></tr>
+    <tr><td>Respeto por cada persona y cada rol</td><td>Imágenes y textos que muestran a todo el equipo, no solo a los médicos</td></tr>
+    <tr><td>Compromiso con la prevención</td><td>Comunicación que anticipa qué hacer antes de que aparezca el riesgo</td></tr>
+    <tr><td>Calidad con calidez</td><td>Rigor técnico explicado en palabras sencillas</td></tr>
+    <tr><td>Coherencia: vivimos lo que promovemos</td><td>Hábitos saludables reales, también los del equipo</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band alt" id="nombre"><div class="wrap">
+  <h2>2. Nuestra identidad</h2>
+  <h3>2.1 Nombre</h3>
+  <p>El nombre oficial es <strong>Entorno y Compañía</strong>, en mayúsculas cuando va como título: ENTORNO Y COMPAÑÍA. Es un solo nombre para todos los servicios y canales.</p>
+  <p class="quote">Lo que se debe cuidar es el entorno laboral. Como asesores de entornos, la empresa acompaña a las empresas.</p>
+  <div class="grid">
+    <div class="card"><b>Entorno</b>El entorno laboral es un factor protector de la salud. Es lo que cuidamos.</div>
+    <div class="card"><b>Compañía</b>La empresa está en compañía de sus clientes: acompaña sus procesos de salud y promueve el autocuidado.</div>
+  </div>
+  <table class="stack"><thead><tr><th>Situación</th><th>Así sí</th><th>Así no</th></tr></thead><tbody>
+    <tr><td>Textos, documentos y correos</td><td>Entorno y Compañía · ENTORNO Y COMPAÑÍA</td><td>Entorno &amp; Cía · EyC · Entorno IPS · Entorno</td></tr>
+    <tr><td>Dentro del logo</td><td>ENTORNO &amp; COMPAÑÍA (el «&amp;» es parte del dibujo)</td><td>Reescribir el logo con otra letra</td></tr>
+    <tr><td>Web y redes</td><td>entornoycia.co solo como dirección</td><td>«entornoycia» como nombre de marca</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band" id="logo"><div class="wrap">
+  <h3 style="margin-top:0">2.2 Logo</h3>
+  <p><strong>El símbolo es un planeta.</strong> Representa el entorno laboral como factor protector que rodea a las personas. Dentro, la «e» de Entorno y la «c» de Compañía se entrelazan: la empresa acompaña los procesos de salud de sus clientes. El degradado del azul al verde expresa el paso del cuidado técnico al autocuidado.</p>
+  <div class="plate"><img src="img/logotipos.webp" alt="Logo vertical, símbolo, logo horizontal y logotipo con descriptor" loading="lazy"></div>
+  <h3>Estructura</h3>
+  <p>La construcción usa un módulo <strong>x</strong>, igual a la altura de la letra E del logotipo. Vertical: símbolo de 6x, separación de 1x, logotipo de 15,6x de ancho. Horizontal: símbolo de 3,6x de alto y 0,65x de separación.</p>
+  <div class="plate"><img src="img/estructura.webp" alt="Retícula de construcción del logo vertical" loading="lazy"></div>
+  <div class="plate"><img src="img/estructura_h.webp" alt="Proporciones del logo horizontal" loading="lazy"></div>
+  <h3>Variaciones</h3>
+  <table class="stack"><thead><tr><th>Variación</th><th>Cuándo usarla</th></tr></thead><tbody>
+    <tr><td>Vertical (principal)</td><td>Portadas, piezas cuadradas o verticales, avisos, uniformes</td></tr>
+    <tr><td>Horizontal</td><td>Encabezados, firmas de correo, web, cotizaciones, banners</td></tr>
+    <tr><td>Símbolo</td><td>Foto de perfil, favicon, sellos, marca de agua</td></tr>
+    <tr><td>Logotipo con descriptor</td><td>Espacios muy horizontales: bordes y pies de página</td></tr>
+  </tbody></table>
+  <h3>Versiones</h3>
+  <p>La versión a color sobre blanco es la preferida. El negativo va sobre Azul Entorno, el degradado, Carbón o fotos oscuras; el monocromo, en sellos, bordados y fotocopias.</p>
+  <div class="plate"><img src="img/versiones.webp" alt="Versiones del logo: color, negativo, monocromo y escala de grises" loading="lazy"></div>
+  <div class="plate"><img src="img/sellos.webp" alt="Sellos del símbolo" loading="lazy"></div>
+  <h3>Área de reserva</h3>
+  <p>Alrededor del logo se deja libre un espacio igual a 1x por cada lado. Ahí no entra texto, borde, imagen ni otro logo.</p>
+  <div class="plate"><img src="img/reserva.webp" alt="Área de reserva del logo horizontal" loading="lazy"></div>
+</div></section>
+
+<section class="band alt" id="minimos"><div class="wrap">
+  <h3 style="margin-top:0">Tamaños mínimos en WhatsApp y redes</h3>
+  <p>La marca vive sobre todo en pantallas pequeñas. Los mínimos están pensados sobre lienzos de 1080 px de ancho; por debajo, el descriptor deja de leerse.</p>
+  <div class="plate"><img src="img/minimos.webp" alt="Ejemplos de foto de perfil, post e historia con el logo en tamaño mínimo" loading="lazy"></div>
+  <table class="stack"><thead><tr><th>Uso</th><th>Versión</th><th>Medida mínima</th></tr></thead><tbody>
+    <tr><td>Foto de perfil (WhatsApp Business, Instagram, Facebook, LinkedIn)</td><td>Sello del símbolo, sin texto</td><td>Archivo de 1080 × 1080 px; símbolo al 70 % del círculo</td></tr>
+    <tr><td>Imágenes por WhatsApp y posts (1080 × 1080 o 1080 × 1350 px)</td><td>Horizontal o vertical</td><td>Horizontal 300 px de ancho · vertical 220 px</td></tr>
+    <tr><td>Historias y estados (1080 × 1920 px)</td><td>Horizontal, de preferencia en negativo</td><td>360 px de ancho, fuera de las franjas de 250 px arriba y abajo</td></tr>
+    <tr><td>Marca de agua o esquina de video</td><td>Símbolo solo</td><td>64 px</td></tr>
+  </tbody></table>
+  <p>En foto de perfil nunca se usa el logo con texto: el círculo de la aplicación lo recorta.</p>
+</div></section>
+
+<section class="band" id="incorrectos"><div class="wrap">
+  <h3 style="margin-top:0">Usos incorrectos</h3>
+  <p>El logo se usa siempre desde los archivos originales.</p>
+  <div class="plate"><img src="img/incorrectos.webp" alt="Ocho usos incorrectos del logo" loading="lazy"></div>
+  <ul class="no">
+    <li>Deformar, estirar, rotar o reorganizar los elementos</li>
+    <li>Cambiar los colores o aplicar el degradado al logotipo</li>
+    <li>Agregar sombras, contornos, brillos o efectos</li>
+    <li>Usarlo sobre fondos sin contraste o fotos recargadas</li>
+    <li>Reescribir el nombre con otra tipografía o encerrarlo en marcos</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="colores"><div class="wrap">
+  <h3 style="margin-top:0">Colores corporativos</h3>
+  <p>El Azul Entorno transmite rigor técnico y confianza clínica; el Verde Compañía, vida y autocuidado; el Gris Pizarra da sobriedad a los textos.</p>
+  <div class="sw" id="sw"></div>
+  <div class="grad" role="img" aria-label="Degradado Autocuidado de azul a verde"></div>
+  <p class="cap">Degradado Autocuidado: #0D627A → #1C7E4C → #22B345. Solo en el símbolo y en fondos grandes.</p>
+  <p class="cap">CMYK de referencia (FOGRA39). Pendiente: prueba de color y Pantone con la imprenta, y confirmar los tonos del archivo CorelDRAW (#066980, #0B8473, #0C9C69).</p>
+</div></section>
+
+<section class="band" id="tipografia"><div class="wrap">
+  <h2>3. Elementos de expresión</h2>
+  <h3>3.1 Tipografía</h3>
+  <div class="type">
+    <div class="spec"><div class="cap">Principal · textos, documentos y web</div><div class="big" style="font-weight:700">Lato</div><div class="abc">Aa Bb Cc Ññ Áá 0123</div><p style="font-weight:300">Light · descriptor y citas</p><p>Regular · textos</p><p style="font-weight:700">Bold · subtítulos</p><p style="font-weight:900;margin:0">Black · cifras y títulos de documento</p></div>
+    <div class="spec" style="font-family:Montserrat,Arial,sans-serif"><div class="cap" style="font-family:Lato,sans-serif">Alterna · titulares de piezas y redes</div><div class="big" style="font-weight:700">Montserrat</div><div class="abc" style="font-weight:500">Aa Bb Cc Ññ Áá 0123</div><p style="font-weight:500">Medium · apoyos</p><p style="font-weight:700">Bold · titulares</p><p style="font-weight:800;margin:0">ExtraBold · portadas</p></div>
+  </div>
+  <p class="cap">Los documentos de la marca se escriben en Lato. Sin Lato disponible (correo, sistemas de terceros), use Arial.</p>
+</div></section>
+
+<section class="band alt" id="graficos"><div class="wrap">
+  <h3 style="margin-top:0">3.2 Elementos gráficos</h3>
+  <p>Los recursos gráficos se derivan del planeta. Uno por pieza es suficiente: arco de entorno como marco, marca de agua al 10–15 % y trazo de camino para unir etapas.</p>
+  <div class="plate"><img src="img/elementos.webp" alt="Arco de entorno, marca de agua y trazo de camino" loading="lazy"></div>
+  <p>Iconos lineales de trazo grueso y redondeado sobre círculo Bruma. El primer set representa los 6 pilares de la medicina de estilo de vida (boceto de estilo; el set final lo dibuja el diseñador).</p>
+  <div class="plate"><img src="img/iconos.webp" alt="Iconos de los 6 pilares" loading="lazy"></div>
+</div></section>
+
+<section class="band" id="fotografia"><div class="wrap">
+  <h3 style="margin-top:0">Fotografía y audiovisuales</h3>
+  <p>Salud que se vive: personas reales, en su trabajo y en su vida, con luz natural. El paciente nunca es expuesto.</p>
+  <div class="plate"><img src="img/fotografia.webp" alt="Fotografía propia: laboratorio, consulta, capacitación y bienestar" loading="lazy"></div>
+  <p class="cap">Fotografía propia de la marca, referencia de estilo para nuevas producciones.</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><b>Así sí</b><ul class="ok"><li>Equipo y clientes reales, con autorización firmada</li><li>Luz natural, azules y verdes limpios</li><li>Trabajo, movimiento, pausas, conversación</li><li>Uniforme completo e identificación visible</li></ul></div>
+    <div class="card"><b>Así no</b><ul class="no"><li>Banco de imágenes obvio o de otros países</li><li>Agujas, sangre o dolor como protagonista</li><li>Filtros saturados o dramáticos</li><li>Datos de pacientes en documentos o pantallas</li></ul></div>
+  </div>
+  <p style="margin-top:16px"><strong>Video:</strong> 9:16 para reels y estados (15–45 s), 1:1 o 4:5 para el feed, 16:9 para web y LinkedIn. Subtítulos siempre en Lato Bold; cierre de 2–3 s con el logo horizontal en negativo. Toda persona que aparezca firma autorización de uso de imagen (Ley 1581 de 2012).</p>
+</div></section>
+
+<section class="band alt" id="tono"><div class="wrap">
+  <h3 style="margin-top:0">Tono de comunicación</h3>
+  <p class="quote">Riguroso, cercano y claro.</p>
+  <table class="stack"><thead><tr><th>Atributo</th><th>Así sí</th><th>Así no</th></tr></thead><tbody>
+    <tr><td>Riguroso</td><td>«Cumplimos la Resolución 3100 de 2019»</td><td>«Los mejores del país en todo»</td></tr>
+    <tr><td>Cercano</td><td>«Le explicamos cada examen en palabras sencillas»</td><td>«Según el protocolo, el usuario debe…»</td></tr>
+    <tr><td>Claro</td><td>«Exámenes ocupacionales en 68 ciudades y municipios»</td><td>«Soluciones integrales de valor agregado»</td></tr>
+  </tbody></table>
+  <p>Tratamos de «usted», una idea por frase, sin tecnicismos innecesarios y sin miedo como argumento de venta.</p>
+</div></section>
+
+<section class="band" id="personalidad"><div class="wrap">
+  <h3 style="margin-top:0">3.3 Personalidad de marca</h3>
+  <p>Si Entorno y Compañía fuera una persona, sería <strong>una profesional de la salud rigurosa y cercana</strong>: dice la verdad con claridad, trata igual al gerente y al paciente, y practica lo que recomienda.</p>
+  <div class="grid">
+    <div class="card"><b>Arquetipo: el Cuidador</b>Protege y acompaña. Con rasgos del <strong>Sabio</strong>: lo hace desde el conocimiento técnico.</div>
+    <div class="card"><b>Es</b>Experta, confiable, cercana, respetuosa, preventiva, coherente y clara.</div>
+    <div class="card"><b>No es</b>Fría, complaciente, alarmista, moralista ni técnica en exceso.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="eslogan"><div class="wrap">
+  <h3 style="margin-top:0">3.4 Eslogan y propuesta de valor</h3>
+  <p class="quote">La IPS de las Buenas Empresas</p>
+  <p>Eslogan actual. Forma parte del logo como descriptor y puede cerrar piezas y firmas de correo. Frase de marca para el equipo: «Calidad técnica y calidez humana».</p>
+  <p><strong>Propuesta de valor:</strong> Entorno y Compañía cuida el entorno laboral como factor protector y acompaña a las empresas en los procesos de salud de su gente: asegura el cumplimiento en SST con rigor técnico y promueve el autocuidado con la medicina de estilo de vida, con un equipo cercano en 68 ciudades y municipios.</p>
+  <div class="levels">
+    <div class="lv" style="background:#0D627B"><h4>Cumplir</h4>Exámenes ocupacionales y laboratorio clínico. Tranquilidad jurídica y decisiones seguras.</div>
+    <div class="lv" style="background:#117a70"><h4>Gestionar</h4>Asesoría y capacitación del SG-SST. Un sistema que funciona y previene.</div>
+    <div class="lv" style="background:#129365"><h4>Transformar</h4>Huoli, medicina de estilo de vida. Trabajadores más sanos y cultura de autocuidado.</div>
+  </div>
+  <div class="plate" style="max-width:420px;margin-top:24px"><img src="img/aplicacion_post.webp" alt="Ejemplo de pieza para redes" loading="lazy"></div>
+  <p class="cap">Ejemplo de aplicación: degradado, marca de agua, titular en Montserrat y texto en Lato.</p>
+</div></section>
+
+<section class="band dl" id="descargas"><div class="wrap">
+  <h2>Descargas del logo</h2>
+  <p>Los archivos originales en alta resolución (PNG con fondo transparente) son de uso restringido. Ingrese el código de acceso que le entregó Entorno y Compañía.</p>
+  <div class="lock">
+    <form id="f" autocomplete="off">
+      <label for="code" style="flex-basis:100%;font-weight:700">Código de acceso</label>
+      <input id="code" type="password" required aria-describedby="msg">
+      <button class="btn" type="submit">Desbloquear</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="files" id="files">
+      <button class="btn" data-k="vertical">Logo vertical · PNG</button>
+      <button class="btn" data-k="horizontal">Logo horizontal · PNG</button>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Manual de marca de Entorno y Compañía · versión 2 · diciembre de 2026. Elaborado por Simoné Consultoría. Pendientes: valores de color para impresión y set final de iconos.</div></footer>
+
+<script>
+{
+const colors=[
+ ['Azul Entorno','#0D627B','13 · 98 · 123','88 · 36 · 26 · 38','Color principal: títulos, fondos institucionales'],
+ ['Verde Compañía','#129365','18 · 147 · 101','82 · 5 · 72 · 16','Acentos, botones, cifras, Huoli'],
+ ['Gris Pizarra','#2C4B5B','44 · 75 · 91','85 · 49 · 35 · 51','Textos largos y descriptor'],
+ ['Carbón','#373435','55 · 52 · 53','73 · 69 · 60 · 68','Fondos oscuros, una tinta'],
+];
+const sw=document.getElementById('sw');
+sw.innerHTML=colors.map(c=>`<div class="chip" style="background:${c[1]}"><div><strong>${c[0]}</strong><span>${c[4]}</span></div><div><span>HEX ${c[1]}</span><span>RGB ${c[2]}</span><span>CMYK ${c[3]}</span><button type="button" data-hex="${c[1]}">Copiar HEX</button></div></div>`).join('')
+ +`<div class="chip" style="background:#F2F6F5;color:#2C4B5B;border:1px solid #d5dedc"><div><strong>Bruma</strong><span>Fondos suaves y recuadros</span></div><div><span>HEX #F2F6F5</span><span>RGB 242 · 246 · 245</span><button type="button" data-hex="#F2F6F5" style="color:#2C4B5B;border-color:#2C4B5B">Copiar HEX</button></div></div>`;
+sw.addEventListener('click',async e=>{const b=e.target.closest('button[data-hex]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);b.textContent='Copiado';}catch(_){b.textContent=b.dataset.hex;}setTimeout(()=>b.textContent='Copiar HEX',1600);});
+
+const names={vertical:'Entorno_y_Compania_logo_vertical.png',horizontal:'Entorno_y_Compania_logo_horizontal.png'};
+const files={};let dl=null;
+const msg=document.getElementById('msg'),box=document.getElementById('files');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(k,code){
+  const r=await fetch(`enc/${k}.json`);const j=await r.json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct))],{type:'image/png'});
+}
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();const code=document.getElementById('code').value.trim();
+  msg.textContent='Verificando…';
+  try{
+    for(const k of ['vertical','horizontal'])files[k]=await decrypt(k,code);
+    msg.textContent='Código correcto. Elija el archivo.';box.classList.add('on');
+  }catch(_){msg.textContent='El código no es válido. Revíselo e intente de nuevo.';box.classList.remove('on');}
+});
+box.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-k]');if(!b||!files[b.dataset.k])return;
+  if(!dl){const u=URL.createObjectURL(files[b.dataset.k]);const a=document.createElement('a');a.href=u;a.download=names[b.dataset.k];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Descarga iniciada.';return;}
+  try{await dl.save({filename:names[b.dataset.k],data:files[b.dataset.k]});msg.textContent='Archivo enviado a su equipo.';}
+  catch(err){const c=err&&err.code;msg.textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espere un momento e intente de nuevo.':c==='host_unavailable'?'Abra el manual en un navegador o computador para descargar.':'La descarga no está disponible en esta vista.';}
+});
+(async()=>{try{dl=window.claude?await window.claude.use('downloads'):null;}catch(_){dl=null;}})();
+}
+</script>
+</body>
+</html>

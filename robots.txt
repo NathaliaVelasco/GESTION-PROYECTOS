@@ -7,4 +7,5 @@ Disallow: /gestion-comercial/
 Disallow: /el-expreso-de-la-salud/
 Disallow: /megalabs-circuito-del-reconocimiento/
 Disallow: /megalabs-ruta-de-experiencia/
+Disallow: /entorno-y-compania/
 Sitemap: https://www.experienciasimone.com/sitemap.xml
