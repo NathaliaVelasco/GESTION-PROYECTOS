@@ -8,6 +8,17 @@ window.ARBOL = {
   meta: 85,
   minimoGrupo: 5,
   grupos: ["Líderes de área", "Administrativos", "Operativos", "Fuerza comercial"],
+  // Rangos amplios a propósito: permiten leer generaciones y permanencia sin identificar a nadie.
+  generaciones: [
+    { v: "Antes de 1965", g: "Baby Boomers" }, { v: "1965 a 1980", g: "Generación X" },
+    { v: "1981 a 1996", g: "Millennials" }, { v: "1997 o después", g: "Generación Z" }],
+  antiguedades: ["Menos de 1 año", "1 a 3 años", "3 a 5 años", "5 a 10 años", "Más de 10 años"],
+  // Índices: % de respuestas 4 o 5. Zonas: menos de 60 prioridad · 60 a 74 atención · 75 o más fortaleza.
+  zonas: { atencion: 60, fortaleza: 75 },
+  indices: [
+    { id: "aguila", nombre: "Índice Águila", sub: "Liderazgo y cercanía" },
+    { id: "savia", nombre: "Índice Savia", sub: "Carga laboral y bienestar" },
+    { id: "frutos", nombre: "Índice Frutos", sub: "Pertenencia, sentido y futuro" }],
   mediciones: { "base": "Línea de base · vivencial", "6m": "Seguimiento a 6 meses", "13m": "Seguimiento a 13 meses" },
   partes: [
     { id: "tronco", nombre: "El tronco", sub: "La historia, lo que somos y lo que sentimos", preguntas: [
@@ -48,13 +59,57 @@ window.ARBOL = {
         "Vigilancia estricta (cámaras, reportes)", "Sanciones disciplinarias", "Despidos continuos y poco justificados"],
         neg: ["Vigilancia estricta (cámaras, reportes)", "Despidos continuos y poco justificados"] }
     ]},
-    { id: "identidad", nombre: "Los habitantes", sub: "Cómo somos y cómo me siento en el equipo", preguntas: [
-      { id: "animales", titulo: "Representación animal", texto: "Elige el animal con el que te sientes representado en las actitudes y comportamientos de tu equipo.", max: 1,
-        imagenes: ["aguila", "hormiga", "buho", "camaleon", "oso", "ardilla", "abeja", "zorro"], opciones: [
-        "Águila · visión estratégica", "Hormiga · persistencia y fuerza", "Búho · observación y análisis", "Camaleón · adaptación rápida",
-        "Oso · protección y liderazgo fuerte", "Ardilla · planificación de recursos", "Abeja · jerarquía y disciplina", "Zorro · astucia e inteligencia"] },
-      { id: "escucha", titulo: "Pertenencia", texto: "¿Con qué frecuencia sientes que tu opinión es escuchada y que encajas de verdad con los valores y las personas de este grupo?", escala: 5, extremos: ["Nunca", "Siempre"] },
-      { id: "valorado", titulo: "Reconocimiento", texto: "¿Sientes que tu trabajo diario es valorado y que formas parte importante de los logros de tu equipo?", escala: 10, extremos: ["Nada", "Totalmente"] }
+    { id: "aguila", nombre: "El águila", sub: "Liderazgo y cercanía. Piensa en tu jefe directo e indica qué tan de acuerdo estás con cada afirmación.", preguntas: [
+      { id: "ag1", titulo: "Mi líder directo me brinda retroalimentación clara y oportuna sobre mi desempeño.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag2", titulo: "Puedo expresar mis ideas o desacuerdos a mi líder sin temor a represalias.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag3", titulo: "Mi líder se preocupa genuinamente por mi bienestar y mi desarrollo profesional.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag4", titulo: "Mi líder comunica con claridad las prioridades y lo que espera de mí.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag5", titulo: "Mi líder reconoce mi trabajo cuando lo hago bien.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag6", titulo: "Mi líder es coherente: lo que dice coincide con lo que hace.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "ag7", titulo: "Mi líder trata a todas las personas del equipo con justicia, sin favoritismos.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "vuelo", titulo: "¿Cómo vuela el águila de tu equipo?", texto: "Elige la imagen que mejor describe a tu líder la mayor parte del tiempo.", max: 1, opciones: [
+        "Águila que guía · tiene visión, marca el rumbo y explica el porqué", "Oso que protege · cuida al equipo y da la cara por él",
+        "Búho que acompaña · escucha, analiza y decide con calma", "Halcón que vigila · controla de cerca y se enfoca en los errores",
+        "Avestruz que se esconde · evita los conflictos y las decisiones difíciles", "Pavo real que brilla solo · cuida su imagen y se queda con el crédito",
+        "Pájaro de paso · casi no está presente en el día a día"],
+        neg: ["Halcón que vigila · controla de cerca y se enfoca en los errores", "Avestruz que se esconde · evita los conflictos y las decisiones difíciles",
+          "Pavo real que brilla solo · cuida su imagen y se queda con el crédito", "Pájaro de paso · casi no está presente en el día a día"] }
+    ]},
+    { id: "savia", nombre: "La savia", sub: "Carga laboral y bienestar. La savia recorre el árbol y lo mantiene vivo: ¿tu ritmo de trabajo te nutre o te desgasta?", preguntas: [
+      { id: "sv1", titulo: "Mi carga de trabajo es manejable dentro de mi jornada laboral.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv2", titulo: "La empresa respeta mis espacios de descanso y mi equilibrio entre vida personal y laboral.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv3", titulo: "En mi día a día cuento con un ambiente seguro para hablar si me siento sobrepasado o agotado.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv4", titulo: "Cuento con las herramientas y los recursos necesarios para hacer bien mi trabajo.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv5", titulo: "Las metas que me asignan son realistas para el tiempo y los recursos disponibles.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv6", titulo: "Puedo cumplir con mi trabajo sin extender mi jornada ni usar mis días de descanso.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "sv7", titulo: "Al terminar la semana me queda energía para mi vida personal.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "agotamiento", titulo: "Agotamiento", texto: "En el último mes, ¿con qué frecuencia te has sentido agotado por el trabajo?", max: 1, orden: true,
+        opciones: ["Nunca", "Rara vez", "Algunas veces", "Con frecuencia", "Siempre"], neg: ["Con frecuencia", "Siempre"] }
+    ]},
+    { id: "identidad", nombre: "Los habitantes", sub: "Cómo me veo yo dentro del árbol. No pienses en el equipo: piensa en ti, hoy.", preguntas: [
+      { id: "animales", titulo: "Mi animal", texto: "¿Qué habitante del árbol eres tú en tu trabajo? Elige 1.", max: 1,
+        imagenes: ["aguila", "buho", "colibri", "tucan", "guacamaya", "carpintero", "ardilla", "abeja", "hormiga", "mono", "perezoso", "camaleon", "oso", "mariposa", "arana", "zorro"], opciones: [
+        "Águila · miro lejos y marco el rumbo", "Búho · observo, analizo y decido con calma", "Colibrí · llevo energía e ideas de un lado a otro",
+        "Tucán · comunico, conecto y animo", "Guacamaya · soy expresivo y trabajo mejor en grupo", "Carpintero · persisto hasta que el trabajo queda hecho",
+        "Ardilla · planifico y guardo recursos", "Abeja · trabajo con disciplina para el colectivo", "Hormiga · sostengo el día a día sin hacer ruido",
+        "Mono · soy ágil y encuentro salidas creativas", "Perezoso · voy a mi ritmo y cuido mi energía", "Camaleón · me adapto rápido a los cambios",
+        "Oso · protejo a los míos y doy la cara", "Mariposa · estoy en un momento de cambio", "Araña · tejo redes y sé cómo funciona todo",
+        "Zorro · resuelvo con astucia e ingenio"] },
+      { id: "color", titulo: "Mi color", texto: "¿Qué color te representa hoy en tu trabajo? Elige 1.", max: 1,
+        colores: ["#D7263D", "#F26B21", "#F5C400", "#2E9E4F", "#1E88E5", "#283593", "#7B3FA0", "#F28CB1", "#B8892D"], opciones: [
+        "Rojo · energía, acción e independencia", "Naranja · entusiasmo y contacto humano", "Amarillo · curiosidad y retos para la mente",
+        "Verde · equilibrio, calma y espacio propio", "Azul · comunicación y ser escuchado", "Índigo · intuición y profundidad",
+        "Violeta · creatividad e ideas nuevas", "Rosa · calidez y optimismo", "Dorado · guiar, lograr y ser reconocido"] }
+    ]},
+    { id: "frutos", nombre: "Los frutos", sub: "Pertenencia, sentido y futuro. Los frutos son lo que el árbol entrega cuando está sano.", preguntas: [
+      { id: "fr1", titulo: "Sé cómo mi trabajo contribuye a los objetivos de la empresa.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "fr2", titulo: "Los valores que la empresa dice tener se viven en el día a día.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "fr3", titulo: "La comunicación entre áreas fluye y la información me llega a tiempo.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "fr4", titulo: "Mi trabajo es reconocido cuando aporto resultados.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "fr5", titulo: "Tengo oportunidades reales de aprender y crecer aquí.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "fr6", titulo: "Me veo trabajando en esta empresa dentro de un año.", escala: 5, likert: true, extremos: ["Totalmente en desacuerdo", "Totalmente de acuerdo"] },
+      { id: "recomienda", titulo: "Recomendación", texto: "Del 0 al 10, ¿qué tan probable es que recomiendes esta empresa a un amigo o familiar como lugar para trabajar?", escala: 10, desde: 0, extremos: ["Nada probable", "Muy probable"] },
+      { id: "cambio", titulo: "Una sola cosa", texto: "Si pudieras cambiar una sola cosa para que este árbol crezca más sano, ¿cuál sería? Es opcional; por favor no escribas nombres de personas.", texto_libre: true, opcional: true }
     ]}
   ]
 };
@@ -100,14 +155,35 @@ window.ARBOL.arquetipos = {
     control: { "Evaluación de desempeño formal": "roble", "Seguimiento diario de tareas": "guayacan", "Retroalimentación 360°": "ceiba",
       "Vigilancia estricta (cámaras, reportes)": "roble", "Sanciones disciplinarias": "palma", "Despidos continuos y poco justificados": "palma" }
   },
+  // Lectura del animal más elegido. La pregunta es de autopercepción: así se ve cada persona dentro del árbol.
   animales: {
-    "Águila · visión estratégica": "El equipo se ve a sí mismo mirando lejos: planea, anticipa y piensa en el largo plazo. Vale la pena preguntar si esa visión baja hasta el día a día.",
-    "Hormiga · persistencia y fuerza": "El equipo se reconoce en el trabajo constante y silencioso. Sostiene la operación, pero puede sentir que su esfuerzo no se ve.",
-    "Búho · observación y análisis": "El equipo se mueve con cautela: observa, analiza y decide con datos. Aporta criterio, aunque a veces le cuesta actuar rápido.",
-    "Camaleón · adaptación rápida": "El equipo sobrevive cambiando de color: se adapta a todo. Es una fortaleza, y también una señal de que el entorno cambia más de lo que el equipo puede asimilar.",
-    "Oso · protección y liderazgo fuerte": "El equipo busca o encarna un liderazgo que protege. Hay cuidado, y también el riesgo de depender de una sola figura fuerte.",
-    "Ardilla · planificación de recursos": "El equipo administra con prudencia el tiempo y los recursos. Hay orden, aunque puede aparecer la sensación de escasez.",
-    "Abeja · jerarquía y disciplina": "El equipo funciona con roles claros y disciplina. La estructura da seguridad; el reto es que no apague la iniciativa propia.",
-    "Zorro · astucia e inteligencia": "El equipo resuelve con ingenio y lectura rápida de las situaciones. Vale la pena mirar si esa astucia nace de la confianza o de la necesidad de protegerse."
+    "Águila · miro lejos y marco el rumbo": "Muchas personas se ven mirando lejos y marcando el rumbo. Hay visión; vale la pena preguntar si esa visión baja hasta el día a día.",
+    "Búho · observo, analizo y decido con calma": "El grupo se ve observando y analizando antes de actuar. Aporta criterio, aunque puede costarle moverse rápido.",
+    "Colibrí · llevo energía e ideas de un lado a otro": "El grupo se ve en movimiento constante, llevando ideas entre áreas. Hay energía; el riesgo es el desgaste de no detenerse nunca.",
+    "Tucán · comunico, conecto y animo": "El grupo se ve como quien conecta y anima. Hay una fuerza comunicativa que puede aprovecharse para cerrar brechas entre áreas.",
+    "Guacamaya · soy expresivo y trabajo mejor en grupo": "El grupo se reconoce expresivo y colectivo. Necesita espacios donde su voz se escuche; sin ellos, la energía se dispersa.",
+    "Carpintero · persisto hasta que el trabajo queda hecho": "El grupo se ve persistente y metódico. Sostiene la calidad; conviene mirar si esa insistencia se reconoce o se da por sentada.",
+    "Ardilla · planifico y guardo recursos": "El grupo se ve administrando con prudencia el tiempo y los recursos. Hay orden, aunque puede aparecer la sensación de escasez.",
+    "Abeja · trabajo con disciplina para el colectivo": "El grupo se ve disciplinado y al servicio del colectivo. La estructura da seguridad; el reto es que no apague la iniciativa propia.",
+    "Hormiga · sostengo el día a día sin hacer ruido": "El grupo se ve sosteniendo la operación en silencio. Es el soporte del árbol, y puede sentir que su esfuerzo no se ve.",
+    "Mono · soy ágil y encuentro salidas creativas": "El grupo se ve ágil y recursivo. Hay creatividad para resolver; vale la pena mirar si nace del juego o de tener que improvisar siempre.",
+    "Perezoso · voy a mi ritmo y cuido mi energía": "El grupo se ve cuidando su energía y su ritmo. Puede ser una sana defensa frente a la presión, o una señal de cansancio acumulado.",
+    "Camaleón · me adapto rápido a los cambios": "El grupo se ve adaptándose a todo. Es una fortaleza, y también una señal de que el entorno cambia más de lo que el equipo puede asimilar.",
+    "Oso · protejo a los míos y doy la cara": "El grupo se ve protegiendo a los suyos. Hay lealtad y cuidado; el riesgo es cerrarse en subgrupos que se defienden entre sí.",
+    "Mariposa · estoy en un momento de cambio": "Muchas personas se sienten en transformación. Es un momento fértil para acompañar procesos de desarrollo, o una señal de incertidumbre.",
+    "Araña · tejo redes y sé cómo funciona todo": "El grupo se ve como quien conecta y conoce los hilos de la organización. Ese conocimiento informal es valioso y conviene hacerlo visible.",
+    "Zorro · resuelvo con astucia e ingenio": "El grupo se ve resolviendo con ingenio y lectura rápida. Vale la pena mirar si esa astucia nace de la confianza o de la necesidad de protegerse."
+  },
+  // Lectura del color más elegido (psicología del color aplicada al trabajo).
+  colores: {
+    "Rojo": "Predomina la energía y la necesidad de autonomía. El equipo quiere acción y margen para decidir; la rutina rígida lo apaga.",
+    "Naranja": "Predomina el entusiasmo y el contacto humano. El equipo se nutre de lo emocional y lo sensorial; los espacios fríos lo desconectan.",
+    "Amarillo": "Predomina la curiosidad y lo racional. El equipo pide retos que le estimulen la mente y explicaciones claras del porqué.",
+    "Verde": "Predomina la búsqueda de equilibrio y calma. El equipo necesita estabilidad y espacio propio; el ruido constante lo desgasta.",
+    "Azul": "Predomina la necesidad de comunicar. El equipo quiere expresarse y sentirse escuchado; el silencio institucional lo frustra.",
+    "Índigo": "Predomina la intuición y la observación. El equipo percibe más de lo que dice; conviene abrir espacios seguros para que hable.",
+    "Violeta": "Predomina la creatividad. El equipo se mueve por ideas nuevas y puede dispersarse sin estructura que las aterrice.",
+    "Rosa": "Predomina la calidez y el optimismo. El equipo ve lo mejor de las personas; cuidarlo es evitar que la amabilidad tape las conversaciones difíciles.",
+    "Dorado": "Predomina el deseo de guiar y lograr. El equipo valora enseñar y alcanzar metas, y necesita que ese logro se reconozca."
   }
 };

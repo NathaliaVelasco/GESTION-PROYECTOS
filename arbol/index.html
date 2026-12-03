@@ -31,7 +31,7 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .tree .stage.on { opacity: 1; transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .tree .stage { transition: none; } }
 .progress { display: flex; gap: 6px; justify-content: center; margin: 6px 0 22px; }
-.progress span { width: 34px; height: 5px; border-radius: 4px; background: var(--line); }
+.progress span { width: clamp(22px, 7vw, 34px); height: 5px; border-radius: 4px; background: var(--line); }
 .progress span.on { background: var(--rust); }
 .screen { display: none; padding-bottom: 48px; }
 .screen.on { display: block; }
@@ -59,6 +59,14 @@ h2 { font-size: 1.5rem; margin: 6px 0 4px; }
 .scale button[aria-pressed="true"] { background: var(--rust); color: #fff; border-color: var(--rust); }
 .scale-ends { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--olive-soft); margin-top: 6px; max-width: 560px; }
 .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.groups.mini { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.groups.mini button { padding: 12px 10px; font-size: .9375rem; }
+.groups button small { display: block; font-weight: 400; font-size: .8125rem; opacity: .85; }
+.q.lk h3 { font-family: "Lato", Arial, sans-serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin-bottom: 12px; }
+.chip .sw { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px; margin-right: 8px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+.chip.animal.noimg { padding-top: 14px; }
+textarea { font: inherit; width: 100%; min-height: 110px; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--cream); color: var(--olive); }
+.lk-legend { font-size: .875rem; color: var(--olive-soft); margin-top: 10px; }
 .groups button { font: inherit; font-weight: 700; padding: 16px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--cream); color: var(--olive); cursor: pointer; }
 .groups button[aria-pressed="true"] { background: var(--olive); color: var(--cream); border-color: var(--olive); }
 label.field { display: grid; gap: 6px; font-weight: 700; font-size: .9375rem; margin-top: 14px; }
@@ -75,7 +83,7 @@ footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padd
 footer a { color: var(--rust); }
 </style>
 <script data-goatcounter="https://experienciasimone.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="preguntas.js?v=5"></script>
+<script src="preguntas.js?v=6"></script>
 </head>
 <body>
 <header>
@@ -98,12 +106,12 @@ footer a { color: var(--rust); }
       <g class="stage" id="s4"><circle cx="70" cy="50" r="5" fill="var(--heart)"/><circle cx="104" cy="34" r="5" fill="var(--rust)"/><circle cx="118" cy="66" r="5" fill="var(--heart)"/><path d="M134 24l6-4 6 4M38 30l6-4 6 4" stroke="var(--olive)" stroke-width="2" fill="none" stroke-linecap="round"/></g>
     </svg>
   </div>
-  <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="progress" aria-hidden="true" id="prog"></div>
 
   <section class="screen on" id="intro">
     <p class="eyebrow">El Árbol · Radiografía de una organización</p>
     <h1>Así crece tu organización, vista por quienes la viven.</h1>
-    <p class="lead">Son 12 preguntas en cuatro partes: el tronco, las hojas, los parásitos y los habitantes del árbol. Toma unos 7 minutos.</p>
+    <p class="lead">Son siete partes: el tronco, las hojas, los parásitos, el águila, la savia, los habitantes y los frutos del árbol. Toma unos 12 minutos.</p>
     <div class="card">
       <p><b>Es anónimo.</b> No te pedimos nombre, correo ni teléfono. Las respuestas se leen siempre en grupo, nunca de forma individual.</p>
       <p id="empresa-ok" style="margin-top:14px;font-weight:700;display:none"></p>
@@ -112,6 +120,11 @@ footer a { color: var(--rust); }
       </label>
       <p style="font-weight:700;font-size:.9375rem;margin-top:18px">¿En qué grupo trabajas?</p>
       <div class="groups" id="groups"></div>
+      <p style="font-weight:700;font-size:.9375rem;margin-top:18px">¿En qué rango está tu año de nacimiento?</p>
+      <div class="groups mini" id="gens"></div>
+      <p style="font-weight:700;font-size:.9375rem;margin-top:18px">¿Cuánto tiempo llevas en la empresa?</p>
+      <div class="groups mini" id="antigs"></div>
+      <p style="font-size:.8125rem;color:var(--olive-soft);margin-top:12px">Usamos rangos amplios para leer los resultados por generaciones y permanencia sin que nadie pueda ser identificado.</p>
       <p class="msg" id="intro-msg" role="alert"></p>
     </div>
     <div class="nav"><span></span><button class="btn" id="start">Empezar</button></div>
@@ -144,7 +157,7 @@ footer a { color: var(--rust); }
   var qs = new URLSearchParams(location.search);
   var codigo = (qs.get("e") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
   var medicion = A.mediciones[qs.get("m")] ? qs.get("m") : "base";
-  var state = { grupo: "", r: {} };
+  var state = { grupo: "", generacion: "", antiguedad: "", r: {} };
   var sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
   var $ = function (id) { return document.getElementById(id); };
   var codeIn = $("code");
@@ -163,14 +176,20 @@ footer a { color: var(--rust); }
     });
   }
 
-  A.grupos.forEach(function (g) {
-    var b = document.createElement("button"); b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed", "false");
-    b.onclick = function () { state.grupo = g; [].forEach.call($("groups").children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); };
-    $("groups").appendChild(b);
-  });
+  function botones(el, items, campo) {
+    items.forEach(function (it) {
+      var v = it.v || it, b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = v + (it.g ? "<small>" + it.g + "</small>" : "");
+      b.onclick = function () { state[campo] = v; [].forEach.call($(el).children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); };
+      $(el).appendChild(b);
+    });
+  }
+  botones("groups", A.grupos, "grupo"); botones("gens", A.generaciones, "generacion"); botones("antigs", A.antiguedades, "antiguedad");
+  $("prog").innerHTML = P.map(function () { return "<span></span>"; }).join("");
 
   function stage(n) {
-    for (var i = 1; i <= 4; i++) $("s" + i).classList.toggle("on", i <= n);
+    var t = Math.round(n / P.length * 4);
+    for (var i = 1; i <= 4; i++) $("s" + i).classList.toggle("on", i <= t);
     [].forEach.call(document.querySelectorAll(".progress span"), function (s, i) { s.classList.toggle("on", i < n); });
   }
   function show(id) {
@@ -180,15 +199,20 @@ footer a { color: var(--rust); }
 
   P.forEach(function (parte, pi) {
     var sec = document.createElement("section"); sec.className = "screen"; sec.id = "p" + pi;
-    var h = '<p class="eyebrow">Parte ' + (pi + 1) + ' de 4</p><h2>' + parte.nombre + '</h2><p class="lead">' + parte.sub + '</p>';
+    var h = '<p class="eyebrow">Parte ' + (pi + 1) + ' de ' + P.length + '</p><h2>' + parte.nombre + '</h2><p class="lead">' + parte.sub + '</p>';
+    if (parte.preguntas.some(function (q) { return q.likert; })) h += '<p class="lk-legend">1 Totalmente en desacuerdo · 2 En desacuerdo · 3 Ni de acuerdo ni en desacuerdo · 4 De acuerdo · 5 Totalmente de acuerdo</p>';
     parte.preguntas.forEach(function (q) {
-      h += '<div class="card q" data-q="' + q.id + '"><h3>' + q.titulo + '</h3><p class="hint">' + q.texto + '</p>';
-      if (q.escala) {
+      h += '<div class="card q' + (q.likert ? " lk" : "") + '" data-q="' + q.id + '"><h3>' + q.titulo + '</h3>' + (q.texto ? '<p class="hint">' + q.texto + '</p>' : "");
+      if (q.texto_libre) {
+        h += '<textarea maxlength="500" aria-label="' + q.titulo + '"></textarea>';
+      } else if (q.escala) {
+        var d0 = q.desde === 0 ? 0 : 1, nb = q.escala - d0 + 1;
         h += '<div class="scale">';
-        for (var v = 1; v <= q.escala; v++) h += '<button type="button" aria-pressed="false" data-v="' + v + '" aria-label="' + v + ' de ' + q.escala + '">' + v + '</button>';
-        h += '</div><div class="scale-ends" style="max-width:' + (q.escala * 52) + 'px"><span>' + q.extremos[0] + '</span><span>' + q.extremos[1] + '</span></div>';
+        for (var v = d0; v <= q.escala; v++) h += '<button type="button" aria-pressed="false" data-v="' + v + '" aria-label="' + v + ' de ' + q.escala + '">' + v + '</button>';
+        h += '</div><div class="scale-ends" style="max-width:' + (nb * 52) + 'px"><span>' + q.extremos[0] + '</span><span>' + q.extremos[1] + '</span></div>';
       } else {
-        if (q.imagenes) h += '<div class="animals">' + q.opciones.map(function (o, i) { var t = o.split(" · "); return '<button type="button" class="chip animal" aria-pressed="false" data-o="' + o + '"><img src="img/animal-' + q.imagenes[i] + '.jpg?v=2" alt="" width="393" height="282" loading="lazy"><b>' + t[0] + '</b><span>' + (t[1] || "") + '</span></button>'; }).join("") + '</div>';
+        if (q.imagenes) h += '<div class="animals">' + q.opciones.map(function (o, i) { var t = o.split(" · "); return '<button type="button" class="chip animal" aria-pressed="false" data-o="' + o + '"><img src="img/animal-' + q.imagenes[i] + '.jpg?v=3" alt="" width="393" height="282" loading="lazy" onerror="this.remove()"><b>' + t[0] + '</b><span>' + (t[1] || "") + '</span></button>'; }).join("") + '</div>';
+        else if (q.colores) h += '<div class="chips">' + q.opciones.map(function (o, i) { return '<button type="button" class="chip" aria-pressed="false" data-o="' + o + '"><span class="sw" style="background:' + q.colores[i] + '"></span>' + o + '</button>'; }).join("") + '</div>';
         else h += '<div class="chips">' + q.opciones.map(function (o) { return '<button type="button" class="chip" aria-pressed="false" data-o="' + o + '">' + o + '</button>'; }).join("") + '</div>';
         h += '<p class="count" style="margin-top:10px"><span>0</span> de ' + q.max + '</p>';
       }
@@ -200,7 +224,9 @@ footer a { color: var(--rust); }
 
     parte.preguntas.forEach(function (q) {
       var box = sec.querySelector('[data-q="' + q.id + '"]');
-      if (q.escala) {
+      if (q.texto_libre) {
+        box.querySelector("textarea").oninput = function (e) { state.r[q.id] = e.target.value.trim(); };
+      } else if (q.escala) {
         [].forEach.call(box.querySelectorAll(".scale button"), function (b) {
           b.onclick = function () { state.r[q.id] = +b.dataset.v; [].forEach.call(box.querySelectorAll(".scale button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); };
         });
@@ -225,9 +251,16 @@ footer a { color: var(--rust); }
 
     sec.querySelector("[data-back]").onclick = function () { stage(pi); show(pi === 0 ? "intro" : "p" + (pi - 1)); };
     sec.querySelector("[data-next]").onclick = function () {
-      var falta = parte.preguntas.filter(function (q) { return q.escala ? !state.r[q.id] : !state.r[q.id].length; });
+      var falta = parte.preguntas.filter(function (q) { return q.opcional ? false : q.escala ? state.r[q.id] === undefined : !state.r[q.id].length; });
       var msg = sec.querySelector(".msg");
-      if (falta.length) { msg.textContent = "Falta responder: " + falta.map(function (q) { return q.titulo; }).join(", ") + "."; return; }
+      [].forEach.call(sec.querySelectorAll(".q"), function (b) { b.style.borderColor = ""; });
+      if (falta.length) {
+        falta.forEach(function (q) { sec.querySelector('[data-q="' + q.id + '"]').style.borderColor = "var(--rust)"; });
+        var nl = falta.filter(function (q) { return q.likert; }).length, otras = falta.filter(function (q) { return !q.likert; }).map(function (q) { return q.titulo; });
+        msg.textContent = "Falta responder: " + (nl ? nl + (nl > 1 ? " afirmaciones" : " afirmación") + (otras.length ? ", " : "") : "") + otras.join(", ") + ". Están marcadas en color.";
+        sec.querySelector('[data-q="' + falta[0].id + '"]').scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       msg.textContent = "";
       stage(pi + 1);
       if (pi < P.length - 1) show("p" + (pi + 1)); else enviar();
@@ -238,6 +271,8 @@ footer a { color: var(--rust); }
     var c = codeIn.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
     if (c.length < 3) { $("intro-msg").textContent = "Escribe el código de tu empresa."; return; }
     if (!state.grupo) { $("intro-msg").textContent = "Elige el grupo en el que trabajas."; return; }
+    if (!state.generacion) { $("intro-msg").textContent = "Elige el rango de tu año de nacimiento."; return; }
+    if (!state.antiguedad) { $("intro-msg").textContent = "Elige cuánto tiempo llevas en la empresa."; return; }
     var k = "arbol-" + c + "-" + medicion;
     try { if (localStorage.getItem(k)) { $("intro-msg").textContent = "Desde este dispositivo ya se respondió esta medición. Gracias."; return; } } catch (e) {}
     if (empresaValida && c === codigo) { show("p0"); return; }
@@ -257,12 +292,13 @@ footer a { color: var(--rust); }
     var dl = "";
     P.forEach(function (p) { p.preguntas.forEach(function (q) {
       var v = state.r[q.id];
-      dl += "<dt>" + q.titulo + "</dt><dd>" + (q.escala ? v + " de " + q.escala : v.join(" · ")) + "</dd>";
+      if (q.likert || (q.texto_libre && !v)) return;
+      dl += "<dt>" + q.titulo + "</dt><dd>" + (q.texto_libre ? v.replace(/[<>&]/g, "") : q.escala ? v + " de " + q.escala : v.map(function (o) { return o.split(" · ")[0]; }).join(" · ")) + "</dd>";
     }); });
     $("summary").innerHTML = dl;
     show("done");
     if (!A.endpoint) { $("send-msg").textContent = "La herramienta todavía no está conectada: estas respuestas no se guardaron."; return; }
-    var payload = { clave: A.clave, tipo: "arbol", id: sid, codigo: codigo, medicion: medicion, grupo: state.grupo, respuestas: state.r };
+    var payload = { clave: A.clave, tipo: "arbol", id: sid, codigo: codigo, medicion: medicion, grupo: state.grupo, generacion: state.generacion, antiguedad: state.antiguedad, respuestas: state.r };
     fetch(A.endpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(function () { $("send-msg").textContent = "Respuestas enviadas."; try { localStorage.setItem("arbol-" + codigo + "-" + medicion, "1"); } catch (e) {} })
       .catch(function () { $("send-msg").textContent = "No pudimos enviar tus respuestas. Revisa tu conexión y vuelve a intentarlo."; });
