@@ -27,6 +27,9 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .anon { font-size: .8125rem; color: var(--olive-soft); display: flex; gap: 6px; align-items: center; }
 .tree-box { display: flex; justify-content: center; padding: 18px 0 4px; }
 .tree { width: 180px; height: 150px; }
+.arbol-img { width: min(240px, 60vw); height: auto; display: block; }
+.tree-box.hero .tree, .tree-box.hero + .progress { display: none; }
+.tree-box:not(.hero) .arbol-img { display: none; }
 .tree .stage { opacity: 0; transform-origin: 50% 100%; transition: opacity .6s ease, transform .6s ease; transform: scale(.85); }
 .tree .stage.on { opacity: 1; transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .tree .stage { transition: none; } }
@@ -81,6 +84,10 @@ input[type=text] { font: inherit; padding: 12px 14px; border-radius: 10px; borde
 .summary dd { margin: 4px 0 0; }
 footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padding: 24px 16px 40px; }
 footer a { color: var(--rust); }
+
+.arbol-img { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .arbol-img { mix-blend-mode: normal; border-radius: 14px; } }
+:root[data-theme="dark"] .arbol-img { mix-blend-mode: normal; border-radius: 14px; }
 </style>
 <script data-goatcounter="https://experienciasimone.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="preguntas.js?v=6"></script>
@@ -97,7 +104,8 @@ footer a { color: var(--rust); }
 </header>
 
 <main class="wrap">
-  <div class="tree-box" aria-hidden="true">
+  <div class="tree-box hero" id="tree-box" aria-hidden="true">
+    <img class="arbol-img" src="img/arbol-simone.jpg" alt="" width="720" height="720">
     <svg class="tree" viewBox="0 0 180 150">
       <g class="stage on" id="s0"><ellipse cx="90" cy="142" rx="70" ry="6" fill="var(--line)"/><path d="M90 138c-10 4-22 3-30 8M90 138c10 4 22 3 30 8M90 138c0 4-4 8-6 10" stroke="var(--bark)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
       <g class="stage" id="s1"><path d="M82 140c3-20 2-40 0-62h16c-2 22-3 42 0 62Z" fill="var(--bark)"/><path d="M89 82c-8-10-20-14-30-14M91 82c8-10 20-14 30-14M90 80c0-12 0-20 0-28" stroke="var(--bark)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
@@ -194,6 +202,7 @@ footer a { color: var(--rust); }
   }
   function show(id) {
     [].forEach.call(document.querySelectorAll(".screen"), function (s) { s.classList.toggle("on", s.id === id); });
+    $("tree-box").classList.toggle("hero", id === "intro" || id === "done" || id === "bye");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -211,7 +220,7 @@ footer a { color: var(--rust); }
         for (var v = d0; v <= q.escala; v++) h += '<button type="button" aria-pressed="false" data-v="' + v + '" aria-label="' + v + ' de ' + q.escala + '">' + v + '</button>';
         h += '</div><div class="scale-ends" style="max-width:' + (nb * 52) + 'px"><span>' + q.extremos[0] + '</span><span>' + q.extremos[1] + '</span></div>';
       } else {
-        if (q.imagenes) h += '<div class="animals">' + q.opciones.map(function (o, i) { var t = o.split(" · "); return '<button type="button" class="chip animal" aria-pressed="false" data-o="' + o + '"><img src="img/animal-' + q.imagenes[i] + '.jpg?v=3" alt="" width="393" height="282" loading="lazy" onerror="this.remove()"><b>' + t[0] + '</b><span>' + (t[1] || "") + '</span></button>'; }).join("") + '</div>';
+        if (q.imagenes) h += '<div class="animals">' + q.opciones.map(function (o, i) { var t = o.split(" · "); return '<button type="button" class="chip animal" aria-pressed="false" data-o="' + o + '"><img src="img/animal-' + q.imagenes[i] + '.jpg?v=4" alt="" width="393" height="282" loading="lazy" onerror="this.remove()"><b>' + t[0] + '</b><span>' + (t[1] || "") + '</span></button>'; }).join("") + '</div>';
         else if (q.colores) h += '<div class="chips">' + q.opciones.map(function (o, i) { return '<button type="button" class="chip" aria-pressed="false" data-o="' + o + '"><span class="sw" style="background:' + q.colores[i] + '"></span>' + o + '</button>'; }).join("") + '</div>';
         else h += '<div class="chips">' + q.opciones.map(function (o) { return '<button type="button" class="chip" aria-pressed="false" data-o="' + o + '">' + o + '</button>'; }).join("") + '</div>';
         h += '<p class="count" style="margin-top:10px"><span>0</span> de ' + q.max + '</p>';

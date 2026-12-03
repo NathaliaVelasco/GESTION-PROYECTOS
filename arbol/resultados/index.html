@@ -36,6 +36,8 @@ input, select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 
 .btn.ghost { background: transparent; color: var(--olive); }
 .msg { color: var(--rust); font-size: .9375rem; min-height: 1.2em; }
 .top { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 26px 0 18px; }
+.ttl { display: flex; align-items: center; gap: 14px; }
+.ttl img { width: 84px; height: 84px; flex: none; }
 .filters .seg + .seg { padding-top: 8px; border-top: 1px dashed var(--line); }
 .top h1 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem); margin-top: 6px; }
 .filters { display: grid; gap: 10px; }
@@ -161,6 +163,10 @@ footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padd
 @media (max-width: 900px) { .top { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } .kpis .kpi:first-child { grid-column: 1 / -1; } }
 @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr; } }
 @media print { .filters, .live, #access, .noprint { display: none !important; } body { background: #fff; } .q, .kpi { break-inside: avoid; } }
+
+.ttl img { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ttl img { mix-blend-mode: normal; border-radius: 14px; } }
+:root[data-theme="dark"] .ttl img { mix-blend-mode: normal; border-radius: 14px; }
 </style>
 <script src="../preguntas.js?v=6"></script>
 </head>
@@ -188,10 +194,10 @@ footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padd
 
   <div id="board" hidden>
     <div class="top">
-      <div>
+      <div class="ttl"><img src="../img/arbol-simone.jpg" alt="" width="720" height="720"><div>
         <p class="eyebrow">El Árbol · Radiografía de una organización</p>
         <h1 id="title">Resultados</h1>
-      </div>
+      </div></div>
       <div class="filters">
         <div class="seg" id="f-med" aria-label="Medición"></div>
         <div class="seg" id="f-grp" aria-label="Grupo"></div>
@@ -311,7 +317,7 @@ footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padd
   function cajones(q, items) {
     return '<div class="boxes">' + items.map(function (it, i) {
       var idx = q.opciones.indexOf(it.o), t = it.o.split(" · ");
-      return '<div class="bx' + (i === 0 && it.p ? " lead" : "") + '"><img src="../img/animal-' + q.imagenes[idx] + '.jpg?v=3" alt="" onerror="this.remove()"><b>' + t[0] + '</b><span class="bx-p">' + it.p + ' %</span>' + (it.pp !== null ? '<span class="bx-d">' + (it.p - it.pp > 0 ? "+" : "") + (it.p - it.pp) + ' pts</span>' : "") + '</div>';
+      return '<div class="bx' + (i === 0 && it.p ? " lead" : "") + '"><img src="../img/animal-' + q.imagenes[idx] + '.jpg?v=4" alt="" onerror="this.remove()"><b>' + t[0] + '</b><span class="bx-p">' + it.p + ' %</span>' + (it.pp !== null ? '<span class="bx-d">' + (it.p - it.pp > 0 ? "+" : "") + (it.p - it.pp) + ' pts</span>' : "") + '</div>';
     }).join("") + '</div>';
   }
   function ranking(q, items) {
@@ -361,7 +367,7 @@ footer { text-align: center; font-size: .8125rem; color: var(--olive-soft); padd
     var it = top(list, "animales", 1)[0]; if (!it || !it.p) return "";
     var idx = q.opciones.indexOf(it.o), t = it.o.split(" · ");
     return '<section class="part"><div class="part-head">' + ICON.identidad + '<div><h2>El habitante del árbol</h2><p>El animal con el que más personas se identifican: así se ven a sí mismas dentro del árbol.</p></div></div>' +
-      '<div class="dweller"><img src="../img/animal-' + q.imagenes[idx] + '.jpg?v=3" alt="" onerror="this.remove()"><div><span class="dn-k">' + it.p + ' % de las personas</span><h3>' + t[0] + ' · ' + t[1] + '</h3><p>' + AQ.animales[it.o] + '</p></div></div></section>' + colorSec(list);
+      '<div class="dweller"><img src="../img/animal-' + q.imagenes[idx] + '.jpg?v=4" alt="" onerror="this.remove()"><div><span class="dn-k">' + it.p + ' % de las personas</span><h3>' + t[0] + ' · ' + t[1] + '</h3><p>' + AQ.animales[it.o] + '</p></div></div></section>' + colorSec(list);
   }
   function salud(list, prev) {
     var h = '<section class="part"><div class="part-head">' + ICON.frutos + '<div><h2>La salud del árbol</h2><p>% de respuestas 4 o 5 en cada bloque de afirmaciones. Menos de ' + A.zonas.atencion + ' %: prioridad · ' + A.zonas.atencion + ' a ' + (A.zonas.fortaleza - 1) + ' %: atención · ' + A.zonas.fortaleza + ' % o más: fortaleza.</p></div></div><div class="health">';
