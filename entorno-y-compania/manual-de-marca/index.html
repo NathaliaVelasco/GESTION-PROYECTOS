@@ -11,9 +11,9 @@
 /* VOICE: clínico y cálido, como una IPS rigurosa y cercana; aire, pocas tintas.
    IDEA: un manual de marca impreso que se hojea: bandas de color de la propia marca.
    PICTURE: el planeta (símbolo) en blanco sobre el degradado azul-verde, en la portada.
-   COLOUR and TYPE: Azul Entorno domina, Verde Compañía acento, Gris Pizarra texto; todo en Lato.
+   COLOUR and TYPE: azul pizarra domina, turquesa soporte, verde acento; todo en Lato.
    LAYOUT: portada a sangre, índice en fila, secciones con láminas a ancho completo y fichas. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f27);--soft:light-dark(#F2F6F5,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#0D627B,#5fb3cc);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f)}
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F7,#0b1f27);--soft:light-dark(#ffffff,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#2C4B5B,#7fb8c9);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
@@ -24,7 +24,7 @@ p{margin:0 0 14px;max-width:70ch}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--soft)}
-.hero{background:linear-gradient(120deg,#0D627A 0%,#1C7E4C 55%,#22B345 100%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(48px,8vw,110px)}
+.hero{background:linear-gradient(120deg,#2C4B5B 0%,#0F6576 45%,#22AD43 100%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(48px,8vw,110px)}
 .hero .planet{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:min(56vw,620px);opacity:.16;filter:brightness(0) invert(1)}
 .hero .logo{width:min(520px,80vw);display:block;margin-bottom:clamp(28px,5vw,56px)}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:900;letter-spacing:-.01em}
@@ -45,13 +45,13 @@ html{scroll-padding-top:72px}
 .card b{display:block;color:var(--az);font-size:18px;margin-bottom:4px}
 .quote{font-size:clamp(22px,3vw,30px);font-weight:300;color:var(--az);border-left:6px solid var(--ve);padding-left:20px;margin:10px 0 22px;max-width:40ch}
 table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
-th{background:#0D627B;color:#fff;text-align:start;padding:10px 12px;font-weight:700}
+th{background:#2C4B5B;color:#fff;text-align:start;padding:10px 12px;font-weight:700}
 td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
 .sw{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
 .chip{border-radius:16px;color:#fff;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
 .chip strong{font-size:22px}.chip span{font-size:14px;opacity:.95;display:block}
 .chip button{align-self:flex-start;margin-top:10px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:8px 14px;font:700 14px Lato,sans-serif;min-height:40px;cursor:pointer}
-.grad{height:90px;border-radius:16px;background:linear-gradient(90deg,#0D627A,#1C7E4C,#22B345);margin-top:16px}
+.grad{height:90px;border-radius:16px;background:linear-gradient(90deg,#0F6576,#22AD43);margin-top:16px}
 .type{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .spec{background:var(--soft);border-radius:16px;padding:24px}
 .spec .big{font-size:clamp(48px,7vw,72px);line-height:1;color:var(--az)}
@@ -63,7 +63,7 @@ td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
 .levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}
 .lv{border-radius:16px;padding:22px;color:#fff}
 .lv h4{margin:0 0 6px;font-size:24px;font-weight:900}
-.dl{background:linear-gradient(120deg,#0D627A,#1C7E4C 60%,#22B345);color:#fff}
+.dl{background:linear-gradient(120deg,#2C4B5B,#0F6576 50%,#22AD43);color:#fff}
 .dl h2{color:#fff}.dl p{color:#fff}
 .lock{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:24px;max-width:620px}
 .lock form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
@@ -85,12 +85,12 @@ footer{font-size:14px;color:var(--mut)}
     <img class="logo" src="img/logo_h_blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas">
     <h1>Manual de marca</h1>
     <p>Cómo se ve, cómo se escribe y cómo suena Entorno y Compañía, para que cada pieza, de una cotización a un estado de WhatsApp, sea reconocible y clara.</p>
-    <div class="meta">Versión 2 · diciembre de 2026 · Simoné Consultoría</div>
+    <div class="meta">Versión 3 · diciembre de 2026 · Simoné Consultoría</div>
   </div>
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-  <a href="#adn">ADN</a><a href="#nombre">Nombre</a><a href="#logo">Logo</a><a href="#minimos">Tamaños mínimos</a><a href="#incorrectos">Usos incorrectos</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#graficos">Elementos gráficos</a><a href="#fotografia">Fotografía</a><a href="#tono">Tono</a><a href="#personalidad">Personalidad</a><a href="#eslogan">Eslogan</a><a href="#descargas">Descargas</a>
+  <a href="#adn">ADN</a><a href="#nombre">Nombre</a><a href="#logo">Logo</a><a href="#minimos">Tamaños mínimos</a><a href="#incorrectos">Usos incorrectos</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#graficos">Elementos gráficos</a><a href="#fotografia">Fotografía</a><a href="#tono">Tono</a><a href="#personalidad">Personalidad</a><a href="#eslogan">Eslogan</a><a href="#aplicaciones">Aplicaciones</a><a href="#descargas">Descargas</a>
 </nav>
 
 <section class="band" id="adn"><div class="wrap">
@@ -143,7 +143,7 @@ footer{font-size:14px;color:var(--mut)}
     <tr><td>Logotipo con descriptor</td><td>Espacios muy horizontales: bordes y pies de página</td></tr>
   </tbody></table>
   <h3>Versiones</h3>
-  <p>La versión a color sobre blanco es la preferida. El negativo va sobre Azul Entorno, el degradado, Carbón o fotos oscuras; el monocromo, en sellos, bordados y fotocopias.</p>
+  <p>La versión a color sobre blanco es la preferida. El negativo va sobre azul pizarra, azul turquesa, el degradado o fotos oscuras; el monocromo, en sellos, bordados y fotocopias.</p>
   <div class="plate"><img src="img/versiones.webp" alt="Versiones del logo: color, negativo, monocromo y escala de grises" loading="lazy"></div>
   <div class="plate"><img src="img/sellos.webp" alt="Sellos del símbolo" loading="lazy"></div>
   <h3>Área de reserva</h3>
@@ -179,11 +179,20 @@ footer{font-size:14px;color:var(--mut)}
 
 <section class="band alt" id="colores"><div class="wrap">
   <h3 style="margin-top:0">Colores corporativos</h3>
-  <p>El Azul Entorno transmite rigor técnico y confianza clínica; el Verde Compañía, vida y autocuidado; el Gris Pizarra da sobriedad a los textos.</p>
+  <p>Solidez profesional, confianza y vitalidad orgánica: una transición armónica entre tonos profundos y fríos que hablan de equilibrio y crecimiento. <strong>El azul es el protagonista</strong>; el verde evita la frialdad del azul corporativo tradicional con un toque botánico y regenerador.</p>
   <div class="sw" id="sw"></div>
-  <div class="grad" role="img" aria-label="Degradado Autocuidado de azul a verde"></div>
-  <p class="cap">Degradado Autocuidado: #0D627A → #1C7E4C → #22B345. Solo en el símbolo y en fondos grandes.</p>
-  <p class="cap">CMYK de referencia (FOGRA39). Pendiente: prueba de color y Pantone con la imprenta, y confirmar los tonos del archivo CorelDRAW (#066980, #0B8473, #0C9C69).</p>
+  <div class="grad" role="img" aria-label="Intermedios del degradado del símbolo"></div>
+  <p class="cap">Intermedios del degradado del símbolo: #0F6576 → #22AD43. Neutros: blanco hueso #F9F9F7, gris claro #D0D2D4 y carbón #373435 (solo sello sobre negro).</p>
+  <h3>Estrategia de aplicación</h3>
+  <p>La paleta funciona en entornos médicos (señalética, historias clínicas, uniformes) y en canales comerciales y digitales (web, redes, papelería). Cada color tiene un rol fijo.</p>
+  <div class="plate"><img src="img/proporcion.webp" alt="Proporción de uso: 60 % neutros, 25 % azul pizarra, 10 % turquesa, 5 % verde" loading="lazy"></div>
+  <table class="stack"><thead><tr><th>Rol</th><th>Color</th><th>Uso</th></tr></thead><tbody>
+    <tr><td>Fondos y aire visual · 60 %</td><td>Blanco hueso #F9F9F7</td><td>Consultorios, documentos y plataformas: asepsia visual, calma y legibilidad sin el deslumbramiento del blanco puro</td></tr>
+    <tr><td>Dominante de marca · 25 %</td><td>Azul pizarra #2C4B5B</td><td>Encabezados, textos largos, logo en una tinta, uniformes administrativos y directivos</td></tr>
+    <tr><td>Soporte · 10 %</td><td>Azul turquesa #0D627B</td><td>Navegación, iconos médicos, señalética y comunicación con pacientes</td></tr>
+    <tr><td>Acento y acción · 5 %</td><td>Verde esmeralda #129365</td><td>Botones de citas, llamados a la acción, prevención y bienestar, detalles de uniformes asistenciales</td></tr>
+  </tbody></table>
+  <p class="cap">CMYK de referencia (FOGRA39). Antes de imprimir en volumen: prueba de color y Pantone con la imprenta.</p>
 </div></section>
 
 <section class="band" id="tipografia"><div class="wrap">
@@ -200,7 +209,7 @@ footer{font-size:14px;color:var(--mut)}
   <h3 style="margin-top:0">3.2 Elementos gráficos</h3>
   <p>Los recursos gráficos se derivan del planeta. Uno por pieza es suficiente: arco de entorno como marco, marca de agua al 10–15 % y trazo de camino para unir etapas.</p>
   <div class="plate"><img src="img/elementos.webp" alt="Arco de entorno, marca de agua y trazo de camino" loading="lazy"></div>
-  <p>Iconos lineales de trazo grueso y redondeado sobre círculo Bruma. El primer set representa los 6 pilares de la medicina de estilo de vida (boceto de estilo; el set final lo dibuja el diseñador).</p>
+  <p>Iconos lineales de trazo grueso y redondeado sobre círculo blanco hueso. El primer set representa los 6 pilares de la medicina de estilo de vida (boceto de estilo; el set final lo dibuja el diseñador).</p>
   <div class="plate"><img src="img/iconos.webp" alt="Iconos de los 6 pilares" loading="lazy"></div>
 </div></section>
 
@@ -243,12 +252,31 @@ footer{font-size:14px;color:var(--mut)}
   <p>Eslogan actual. Forma parte del logo como descriptor y puede cerrar piezas y firmas de correo. Frase de marca para el equipo: «Calidad técnica y calidez humana».</p>
   <p><strong>Propuesta de valor:</strong> Entorno y Compañía cuida el entorno laboral como factor protector y acompaña a las empresas en los procesos de salud de su gente: asegura el cumplimiento en SST con rigor técnico y promueve el autocuidado con la medicina de estilo de vida, con un equipo cercano en 68 ciudades y municipios.</p>
   <div class="levels">
-    <div class="lv" style="background:#0D627B"><h4>Cumplir</h4>Exámenes ocupacionales y laboratorio clínico. Tranquilidad jurídica y decisiones seguras.</div>
-    <div class="lv" style="background:#117a70"><h4>Gestionar</h4>Asesoría y capacitación del SG-SST. Un sistema que funciona y previene.</div>
+    <div class="lv" style="background:#2C4B5B"><h4>Cumplir</h4>Exámenes ocupacionales y laboratorio clínico. Tranquilidad jurídica y decisiones seguras.</div>
+    <div class="lv" style="background:#0D627B"><h4>Gestionar</h4>Asesoría y capacitación del SG-SST. Un sistema que funciona y previene.</div>
     <div class="lv" style="background:#129365"><h4>Transformar</h4>Huoli, medicina de estilo de vida. Trabajadores más sanos y cultura de autocuidado.</div>
   </div>
   <div class="plate" style="max-width:420px;margin-top:24px"><img src="img/aplicacion_post.webp" alt="Ejemplo de pieza para redes" loading="lazy"></div>
   <p class="cap">Ejemplo de aplicación: degradado, marca de agua, titular en Montserrat y texto en Lato.</p>
+</div></section>
+
+<section class="band" id="aplicaciones"><div class="wrap">
+  <h2>4. Usos y aplicaciones</h2>
+  <p class="lead">Así se ve la marca en las piezas de uso diario. Nombres y datos de contacto son de ejemplo.</p>
+  <h3>Tarjeta personal</h3><p>9 × 5,5 cm. Frente en azul pizarra con degradado al turquesa y logo en negativo; reverso en blanco hueso con nombre en Lato Black, cargo en turquesa y acento verde.</p>
+  <div class="plate"><img src="img/app_tarjeta.webp" alt="Tarjeta personal, frente y reverso" loading="lazy"></div>
+  <h3>Membrete y sobre</h3><p>Membrete carta con logo horizontal arriba y datos en el pie. Sobre americano de 24 × 10,5 cm, reverso en azul pizarra con solapa turquesa.</p>
+  <div class="plate"><img src="img/app_papeleria.webp" alt="Membrete y sobre" loading="lazy"></div>
+  <h3>Plantilla de presentación</h3><p>16:9 con portada, separador de sección, contenido y cierre con llamado a la acción en verde.</p>
+  <div class="plate"><img src="img/app_presentacion.webp" alt="Cuatro diapositivas de la plantilla" loading="lazy"></div>
+  <h3>Camiseta tipo polo</h3><p>Azul pizarra para personal administrativo y directivo; blanco hueso para comercial y eventos. Logo bordado en el pecho izquierdo y símbolo en la manga.</p>
+  <div class="plate"><img src="img/app_polo.webp" alt="Dos camisetas tipo polo" loading="lazy"></div>
+  <h3>Gorra</h3><p>Institucional en azul pizarra con visera turquesa; de bienestar y eventos en blanco hueso con visera verde.</p>
+  <div class="plate"><img src="img/app_gorra.webp" alt="Dos gorras" loading="lazy"></div>
+  <h3>Uniforme de enfermería</h3><p>Azul turquesa con ribetes verdes y pantalón azul pizarra; variante clara en blanco. Carné de 5,4 × 8,6 cm con cinta verde.</p>
+  <div class="plate"><img src="img/app_enfermeria.webp" alt="Uniformes de enfermería y carné" loading="lazy"></div>
+  <h3>Botón</h3><p>5,6 cm para eventos, jornadas de salud y la campaña de autocuidado «Yo cuido mi entorno».</p>
+  <div class="plate"><img src="img/app_boton.webp" alt="Tres botones" loading="lazy"></div>
 </div></section>
 
 <section class="band dl" id="descargas"><div class="wrap">
@@ -268,19 +296,18 @@ footer{font-size:14px;color:var(--mut)}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Manual de marca de Entorno y Compañía · versión 2 · diciembre de 2026. Elaborado por Simoné Consultoría. Pendientes: valores de color para impresión y set final de iconos.</div></footer>
+<footer class="band"><div class="wrap">Manual de marca de Entorno y Compañía · versión 3 · diciembre de 2026. Elaborado por Simoné Consultoría. Pendientes: prueba de color para impresión, datos reales de contacto y set final de iconos.</div></footer>
 
 <script>
 {
 const colors=[
- ['Azul Entorno','#0D627B','13 · 98 · 123','88 · 36 · 26 · 38','Color principal: títulos, fondos institucionales'],
- ['Verde Compañía','#129365','18 · 147 · 101','82 · 5 · 72 · 16','Acentos, botones, cifras, Huoli'],
- ['Gris Pizarra','#2C4B5B','44 · 75 · 91','85 · 49 · 35 · 51','Textos largos y descriptor'],
- ['Carbón','#373435','55 · 52 · 53','73 · 69 · 60 · 68','Fondos oscuros, una tinta'],
+ ['Azul pizarra oscuro','#2C4B5B','44 · 75 · 91','85 · 49 · 35 · 51','Ancla y autoridad. Seriedad, estructura, elegancia y profundidad.'],
+ ['Azul turquesa oscuro','#0D627B','13 · 98 · 123','88 · 36 · 26 · 38','Puente y claridad. Confianza, serenidad y comunicación empática.'],
+ ['Verde esmeralda','#129365','18 · 147 · 101','82 · 5 · 72 · 16','Vitalidad y acción. Energía orgánica, renovación y bienestar.'],
 ];
 const sw=document.getElementById('sw');
 sw.innerHTML=colors.map(c=>`<div class="chip" style="background:${c[1]}"><div><strong>${c[0]}</strong><span>${c[4]}</span></div><div><span>HEX ${c[1]}</span><span>RGB ${c[2]}</span><span>CMYK ${c[3]}</span><button type="button" data-hex="${c[1]}">Copiar HEX</button></div></div>`).join('')
- +`<div class="chip" style="background:#F2F6F5;color:#2C4B5B;border:1px solid #d5dedc"><div><strong>Bruma</strong><span>Fondos suaves y recuadros</span></div><div><span>HEX #F2F6F5</span><span>RGB 242 · 246 · 245</span><button type="button" data-hex="#F2F6F5" style="color:#2C4B5B;border-color:#2C4B5B">Copiar HEX</button></div></div>`;
+ +`<div class="chip" style="background:#F9F9F7;color:#2C4B5B;border:1px solid #d5dedc"><div><strong>Blanco hueso</strong><span>Base de fondos: 60 %</span></div><div><span>HEX #F9F9F7</span><span>RGB 249 · 249 · 247</span><button type="button" data-hex="#F9F9F7" style="color:#2C4B5B;border-color:#2C4B5B">Copiar HEX</button></div></div>`;
 sw.addEventListener('click',async e=>{const b=e.target.closest('button[data-hex]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);b.textContent='Copiado';}catch(_){b.textContent=b.dataset.hex;}setTimeout(()=>b.textContent='Copiar HEX',1600);});
 
 const names={vertical:'Entorno_y_Compania_logo_vertical.png',horizontal:'Entorno_y_Compania_logo_horizontal.png'};
