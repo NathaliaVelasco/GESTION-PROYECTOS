@@ -81,7 +81,7 @@ nav.sec a:hover,nav.sec a:focus-visible{background:var(--lt);color:var(--dk);out
 @media(max-width:900px){nav.sec{position:static}}
 </style>
 <nav class="sec" aria-label="Secciones"><div class="scroll">
-<a href="#proposito">Propósito</a><a href="#audiencias">Audiencias</a><a href="#roi">Indicadores ROI</a><a href="#lineamientos">Lineamientos</a><a href="#lenguaje">Lenguaje y universo</a><a href="#estructura">Estructura</a><a href="#progresion">Progresión</a><a href="#mecanicas">Mecánicas</a><a href="#evaluacion">Evaluación</a><a href="#formatos">Formatos</a><a href="#banco">Contenido</a><a href="#pasos">Próximos pasos</a>
+<a href="#proposito">Propósito</a><a href="#audiencias">Audiencias</a><a href="#roi">Indicadores ROI</a><a href="#lineamientos">Lineamientos</a><a href="#lenguaje">Lenguaje y universo</a><a href="#estructura">Estructura</a><a href="#progresion">Progresión</a><a href="#mecanicas">Mecánicas</a><a href="#evaluacion">Evaluación</a><a href="#formatos">Formatos</a><a href="#banco">Contenido</a><a href="#pasos">Próximos pasos</a><a href="#comentarios">Comentarios</a>
 </div></nav>
 
 <style>
@@ -426,6 +426,51 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
     </ol>
   </div>
 </div></section>
+<style>
+.fb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.fb form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.fb label{display:grid;gap:6px;font-weight:500;font-size:15px;color:light-dark(var(--dk),#fff)}
+.fb input,.fb select,.fb textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+.fb textarea{min-height:150px;resize:vertical}
+.fb input:focus,.fb select:focus,.fb textarea:focus{outline:3px solid rgba(5,221,77,.35);border-color:var(--tl)}
+.fb fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}.fb legend{font-weight:500;font-size:15px;color:light-dark(var(--dk),#fff);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--tl)}
+.chips label:has(input:checked){background:var(--lt);border-color:var(--tl);color:var(--dk)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;border:2px solid var(--dk)}
+.btns .pri{background:var(--gr);color:var(--dk);border-color:var(--gr)}.btns .sec{background:transparent;color:light-dark(var(--dk),#fff);border-color:light-dark(var(--dk),var(--lt))}
+.btns button:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+#fbmsg{font-size:15px;color:var(--tl);min-height:1.4em;margin:0}
+@media(max-width:860px){.fb{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="comentarios"><div class="in fb">
+  <div>
+    <h2>Comentarios del cliente</h2>
+    <p class="lead">Este espacio recoge la retroalimentación de Solventum sobre la propuesta, en especial los ajustes conceptuales que la narrativa, la estructura o la evaluación necesiten antes de pasar a diseño.</p>
+    <p>Al enviar, se abre un correo dirigido a Simoné con los comentarios ya escritos. Si el correo no se abre, use el botón Copiar y envíe el texto a <b>nathalia@experienciasimone.com</b>.</p>
+  </div>
+  <form id="fb" novalidate>
+    <label>Nombre y cargo<input id="fbn" autocomplete="name" placeholder="Nombre, cargo y país"></label>
+    <label>Sección que comenta<select id="fbs">
+      <option>Toda la propuesta</option><option>Propósito y objetivos</option><option>Audiencias y principio rector</option><option>Indicadores ROI</option><option>Lineamientos conceptuales</option><option>Lenguaje y elementos del universo</option><option>Estructura y rutas</option><option>Progresión y arquetipos</option><option>Mecánicas de juego</option><option>Evaluación</option><option>Formatos</option><option>Banco de contenido</option><option>Próximos pasos</option>
+    </select></label>
+    <fieldset><legend>¿Requiere ajustes conceptuales?</legend><div class="chips">
+      <label><input type="radio" name="fbc" value="Sí, requiere ajustes conceptuales">Sí</label>
+      <label><input type="radio" name="fbc" value="No, se aprueba como está">No, se aprueba</label>
+      <label><input type="radio" name="fbc" value="Tengo dudas que conversar">Tengo dudas</label>
+    </div></fieldset>
+    <fieldset><legend>Tipo de ajuste</legend><div class="chips">
+      <label><input type="checkbox" name="fbt" value="Conceptual">Conceptual</label>
+      <label><input type="checkbox" name="fbt" value="De contenido">De contenido</label>
+      <label><input type="checkbox" name="fbt" value="De lenguaje o nombres">De lenguaje o nombres</label>
+      <label><input type="checkbox" name="fbt" value="Visual">Visual</label>
+    </div></fieldset>
+    <label>Comentarios y ajustes solicitados<textarea id="fbx" placeholder="Describa qué cambiaría y por qué"></textarea></label>
+    <div class="btns"><button type="submit" class="pri">Enviar comentarios</button><button type="button" class="sec" id="fbcopy">Copiar</button></div>
+    <p id="fbmsg" role="status"></p>
+  </form>
+</div></section>
 <footer><div class="in"><img src="assets/img/solventum-blanco.png" alt="Solventum"><span>Universo L.A.T.I.R. · Documento de presentación, diciembre de 2026</span></div></footer>
 
 <script>
@@ -445,6 +490,14 @@ const f=[
 ['ruleta','Ruleta','Elige al azar el tema del reto: piel, puertos, antisepsia o comunicación.','Ruleta digital que lanza la pregunta y suma al pasaporte'],
 ['triqui','Triqui','Tablero de tres en raya con preguntas, para competir entre dos participantes o dos turnos.','Triqui digital por turnos, con marcador del servicio']];
 document.getElementById('fmt').innerHTML=f.map(x=>`<article><svg viewBox="0 0 44 44" aria-hidden="true">${ic[x[0]]}</svg><h3>${x[1]}</h3><p>${x[2]}</p><p class="dg">${x[3]}</p></article>`).join('');
+const fb=document.getElementById('fb'),msg=document.getElementById('fbmsg'),$=id=>document.getElementById(id).value.trim();
+const txt=()=>{const c=fb.querySelector('input[name=fbc]:checked'),t=[...fb.querySelectorAll('input[name=fbt]:checked')].map(i=>i.value);
+return `Comentarios sobre la propuesta Universo L.A.T.I.R.\n\nNombre y cargo: ${$('fbn')||'(sin indicar)'}\nSección: ${$('fbs')}\n¿Requiere ajustes conceptuales?: ${c?c.value:'(sin indicar)'}\nTipo de ajuste: ${t.length?t.join(', '):'(sin indicar)'}\n\nComentarios:\n${$('fbx')||'(sin comentarios)'}`};
+const ok=()=>{if(!$('fbx')&&!fb.querySelector('input[name=fbc]:checked')){msg.textContent='Escriba un comentario o indique si requiere ajustes.';return false}return true};
+fb.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;
+location.href='mailto:nathalia@experienciasimone.com?subject='+encodeURIComponent('Comentarios Universo L.A.T.I.R. — '+$('fbs'))+'&body='+encodeURIComponent(txt());
+msg.textContent='Se abrió su correo con los comentarios. Si no se abrió, use el botón Copiar.'});
+document.getElementById('fbcopy').addEventListener('click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(txt());msg.textContent='Comentarios copiados. Péguelos en un correo a nathalia@experienciasimone.com.'}catch(e){msg.textContent='No se pudo copiar automáticamente. Seleccione el texto del comentario y cópielo.'}});
 }
 </script>
 </body>
