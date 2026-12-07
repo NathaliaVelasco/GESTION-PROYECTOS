@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Universo L.A.T.I.R.</title>
+<style>
+/* VOICE: clínico y cálido; presentación institucional para todo Solventum.
+   IDEA: una carta de navegación espacial: el recorrido del líder por el universo del cuidado vascular.
+   PICTURE: la ilustración del universo a sangre en la portada; las fases como una órbita de cinco estaciones.
+   COLOUR and TYPE: verde oscuro #01332B dominante, teal de apoyo, verde marca #05DD4D como acento; Figtree.
+   LAYOUT: bandas a todo el ancho que alternan oscuro y claro; contenido hasta 1180px; tablas apiladas en móvil. */
+:root{color-scheme:light dark;--dk:#01332B;--gr:#05DD4D;--tl:#19A591;--mt:#1CCF93;--lt:#BFFDE3;--gy:#E7E7E7;
+--bg:light-dark(#fff,#04241f);--alt:light-dark(#f2fbf7,#062d27);--ink:light-dark(#0c2a25,#e9f7f2);--mut:light-dark(#3d5a54,#a9c9c0);--line:light-dark(#d6e6e0,#1b4a42);--card:light-dark(#fff,#083730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px);color:light-dark(var(--dk),#fff)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}.dark{background:var(--dk);color:#e9f7f2}.dark h2,.dark h3{color:#fff}.dark p{color:#cfeee4}
+.lead{font-size:20px;color:var(--mut);max-width:62ch}.dark .lead{color:#bfe9dc}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 12px}
+th{text-align:left;font-weight:700;color:light-dark(var(--dk),var(--lt));border-bottom:2px solid var(--gr);padding:10px 12px 10px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}td:first-child{font-weight:700}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.note{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;font-weight:700;color:var(--tl)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--dk);color:#fff;min-height:min(92vh,820px);display:grid;align-items:end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,1%)}}
+.hero h1{text-shadow:0 0 40px rgba(5,221,77,.45)}
+.strip{position:relative;background:var(--dk);overflow:hidden}
+.strip img{display:block;width:100%;height:clamp(220px,34vw,520px);object-fit:cover}
+.strip figcaption{position:absolute;left:max(5vw,16px);bottom:clamp(18px,3vw,40px);max-width:min(560px,86vw);background:rgba(1,51,43,.88);color:#e9f7f2;border-left:4px solid var(--gr);padding:16px 20px;border-radius:0 12px 12px 0;font-size:17px;line-height:1.45;backdrop-filter:blur(4px)}
+.strip figcaption b{display:block;color:#fff;font-size:22px;margin-bottom:4px}
+.strip.r figcaption{left:auto;right:max(5vw,16px)}
+@media(max-width:600px){.strip figcaption{position:static;max-width:none;border-radius:0}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,51,43,.55) 0%,rgba(1,51,43,.1) 35%,rgba(1,51,43,.82) 72%,#01332B 100%)}
+.hero .top{position:absolute;top:0;left:0;right:0;z-index:2;padding:22px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero .top img{height:26px;width:auto}.hero .top span{font-size:14px;color:#cfeee4}
+.hero .txt{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(32px,5vw,64px);max-width:1180px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1;margin-bottom:.25em;color:#fff}
+.hero .sub{font-size:clamp(18px,2.2vw,24px);color:var(--lt);max-width:40ch;margin-bottom:1.4em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;border-top:1px solid rgba(191,253,227,.35);padding-top:18px}
+.facts b{display:block;font-size:13px;color:var(--gr);font-weight:500;margin-bottom:2px}.facts div{font-size:15px;line-height:1.4;color:#e9f7f2}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:0;padding-top:52vw}.hero img.bg{height:62vw;bottom:auto}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <img class="bg" src="assets/img/hero.jpg" alt="Ilustración del universo L.A.T.I.R.: una brújula en forma de corazón al centro, la bitácora de vuelo, órbitas y equipos de salud">
+  <div class="top"><img src="assets/img/solventum-blanco.png" alt="Solventum"><span>Presentación del programa</span></div>
+  <div class="txt">
+    <h1>Universo L.A.T.I.R.</h1>
+    <p class="sub">Arquitectura narrativa y diseño de experiencia educativa gamificada</p>
+    <div class="facts">
+      <div><b>Programa</b>L.A.T.I.R. (Líderes Activos en Terapia Intravascular Referente)</div>
+      <div><b>Respaldo científico y tecnológico</b>Solventum (anteriormente 3M Health Care)</div>
+      <div><b>Público objetivo</b>Profesionales de enfermería, médicos, epidemiólogos y líderes de seguridad del paciente en Latinoamérica</div>
+      <div><b>Marcos de referencia</b>Infusion Nurses Society (INS 2024), Joint Commission International (JCI) y Universal Patient Language (UPL)</div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.95),rgba(4,36,31,.95));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav.sec a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:40px}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--lt);color:var(--dk);outline:none}
+@media(max-width:900px){nav.sec{position:static}}
+</style>
+<nav class="sec" aria-label="Secciones"><div class="scroll">
+<a href="#proposito">Propósito</a><a href="#audiencias">Audiencias</a><a href="#roi">Indicadores ROI</a><a href="#lineamientos">Lineamientos</a><a href="#lenguaje">Lenguaje y universo</a><a href="#estructura">Estructura</a><a href="#progresion">Progresión</a><a href="#mecanicas">Mecánicas</a><a href="#evaluacion">Evaluación</a><a href="#formatos">Formatos</a><a href="#banco">Contenido</a><a href="#pasos">Próximos pasos</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.obj{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.obj li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.obj .n{width:52px;height:52px;border-radius:50%;background:var(--dk);color:var(--gr);display:grid;place-items:center;font-weight:700;font-size:22px}
+:root[data-theme=dark] .obj .n{background:var(--tl);color:#fff}
+.obj b{display:block;font-size:19px;color:light-dark(var(--dk),#fff);margin-bottom:2px}
+.tri{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tri span{background:var(--lt);color:var(--dk);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="proposito"><div class="in two">
+  <div>
+    <h2>Formar líderes que transforman el cuidado vascular</h2>
+    <p class="lead">El programa busca empoderar a los líderes asistenciales para transformar el cuidado vascular de sus instituciones, integrando tecnologías y estándares basados en la evidencia.</p>
+    <p>Persigue dos fines: reducir de forma proactiva las tasas de bacteriemia y acompañar con empatía a los pacientes oncológicos y a sus familias.</p>
+    <p>Para Solventum, la educación es también una estrategia de relación. L.A.T.I.R. materializa el pilar <b>Personas</b> de la tríada que la marca comunica, y cumple su promesa de ser una extensión del equipo de cada institución.</p>
+    <div class="tri"><span>Educación</span><span>Evaluación</span><span>Implementación</span></div>
+  </div>
+  <div id="objetivos">
+    <h3>Objetivos de aprendizaje</h3>
+    <p class="note">Al terminar su recorrido, cada participante podrá:</p>
+    <ol class="obj">
+      <li><span class="n">1</span><div><b>Proteger el acceso vascular según el estándar</b>Ejecutar sin variación técnica la higiene de manos, la antisepsia, la fijación, el apósito y la protección de puertos que indica INS 2024, para prevenir la bacteriemia asociada a catéter.</div></li>
+      <li><span class="n">2</span><div><b>Comunicar el cuidado con lenguaje humano</b>Explicar al paciente y a su cuidador, en máximo dos frases claras y fieles a lo técnico, qué se hace con su acceso y cómo ayudar a protegerlo, con atención especial al paciente oncológico.</div></li>
+      <li><span class="n">3</span><div><b>Liderar la mejora en su servicio</b>Leer los indicadores de su institución, auditar visualmente los accesos y conducir un plan de adherencia de 21 días con resultados medibles.</div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band alt" id="audiencias"><div class="in">
+  <h2>Cada audiencia gana algo concreto</h2>
+  <p class="lead">El programa responde a la necesidad de cada audiencia con un beneficio que también fortalece la relación con Solventum.</p>
+  <table class="stack">
+    <thead><tr><th>Audiencia</th><th>Qué necesita</th><th>Qué le da L.A.T.I.R.</th><th>Qué gana Solventum</th></tr></thead>
+    <tbody>
+      <tr><td>Personal asistencial (enfermería, técnicos, médicos)</td><td>Seguridad técnica, menos carga, reconocimiento</td><td>Dominio del procedimiento, herramientas de turno, identidad profesional</td><td>Usuarios que piden y defienden la solución porque la dominan</td></tr>
+      <tr><td>Líderes referentes (acceso vascular, epidemiología, seguridad del paciente, calidad, educación)</td><td>Resultados demostrables, legitimidad interna, crecimiento</td><td>Rol, comunidad de pares, datos de su servicio, valor curricular</td><td>Influencia en los comités de evaluación de tecnología y compras</td></tr>
+      <tr><td>Dirección, finanzas y compras</td><td>Menos eventos adversos y glosas, costo controlado</td><td>Informe de impacto clínico y económico de su institución</td><td>Argumento de compra basado en los datos del hospital</td></tr>
+    </tbody>
+  </table>
+  <p><b>Principio rector.</b> L.A.T.I.R. enseña el estándar de cuidado, y las soluciones Solventum aparecen como la forma más confiable de cumplirlo. La conversación sobre impacto económico y compra se tiene con la dirección y el área de compras, fuera de los espacios de formación.</p>
+</div></section>
+
+<style>
+.roi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.roi article{border-top:3px solid var(--gr);padding-top:20px}
+.roi .ring{width:72px;height:72px;margin-bottom:14px}
+.roi h3{font-size:26px;margin-bottom:.3em}.roi .q{color:var(--lt);font-size:17px;margin-bottom:14px}
+.roi ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.roi li{padding-left:20px;position:relative;font-size:15.5px;color:#e2f5ee;line-height:1.45}
+.roi li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--mt)}
+.roi .when{font-size:14px;color:#a9d9cb}
+@media(max-width:860px){.roi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="roi"><div class="in">
+  <h2>Tres indicadores de retorno</h2>
+  <p class="lead">El valor del programa se lee en tres planos: lo que cambia en las personas y en el cuidado, lo que gana la reputación de Solventum y lo que se mueve en el negocio.</p>
+  <div class="roi">
+    <article>
+      <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#19A591" stroke-width="3"/><circle cx="36" cy="36" r="18" fill="none" stroke="#05DD4D" stroke-width="3" stroke-dasharray="4 5"/><circle cx="36" cy="36" r="6" fill="#05DD4D"/></svg>
+      <h3>ROI educativo</h3>
+      <p class="q">¿Cambió la práctica y mejoró el cuidado?</p>
+      <ul>
+        <li>Ganancia de conocimiento entre pretest y postest, por nivel</li>
+        <li>Adherencia a las listas de chequeo en simulador y en el servicio</li>
+        <li>Transferencia al turno, observada a 30–60 días</li>
+        <li>Tasa de bacteriemia por 1.000 días-catéter frente a la línea base</li>
+      </ul>
+      <p class="when">Se mide en cada misión, en el Sello y a 21 y 90 días.</p>
+    </article>
+    <article>
+      <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 60 C14 46 10 34 10 26 a13 13 0 0 1 26-3 a13 13 0 0 1 26 3 c0 8-4 20-26 34z" fill="none" stroke="#19A591" stroke-width="3"/><path d="M36 22 l4 10 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#05DD4D"/></svg>
+      <h3>ROI reputacional</h3>
+      <p class="q">¿Solventum es el referente educativo del cuidado vascular?</p>
+      <ul>
+        <li>Valoración y recomendación del programa por los participantes</li>
+        <li>Líderes que pasan a Embajadores C.A.R.E.</li>
+        <li>Instituciones con mejora demostrada que se convierten en casos de éxito</li>
+        <li>Aval académico y presencia en espacios científicos de la región</li>
+      </ul>
+      <p class="when">Se mide al cierre de cada misión y en la Órbita continua.</p>
+    </article>
+    <article>
+      <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#19A591" stroke-width="3"/><path d="M18 48 L30 36 L39 43 L54 24" fill="none" stroke="#05DD4D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 24 h8 v8" fill="none" stroke="#05DD4D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>ROI de marketing</h3>
+      <p class="q">¿La formación sostiene y amplía la relación comercial?</p>
+      <ul>
+        <li>Permanencia de las cuentas que recorren el programa</li>
+        <li>Conversión de instituciones y servicios a las soluciones Solventum</li>
+        <li>Volumen de uso en los servicios formados</li>
+        <li>Influencia de los líderes en los comités de tecnología y compras</li>
+      </ul>
+      <p class="when">Se lee con la dirección y compras, fuera de los espacios de formación.</p>
+    </article>
+  </div>
+  <p class="note" style="color:#a9d9cb;margin-top:18px">Los indicadores y su forma de cálculo se validan con Solventum a partir de la línea base de ediciones anteriores.</p>
+</div></section>
+
+<section class="band" id="lineamientos"><div class="in">
+  <h2>Siete lineamientos guían el diseño</h2>
+  <p class="lead">Toda decisión del programa responde a estos principios. Los lineamientos de marca y visuales se definen con Solventum en la fase de producción.</p>
+  <table class="stack">
+    <thead><tr><th>Lineamiento</th><th>Qué significa en el diseño</th></tr></thead>
+    <tbody>
+      <tr><td>El estándar es el centro</td><td>Se enseña lo que dicen las sociedades científicas (INS 2024, CDC, SHEA, APIC, ONS). El producto aparece como la forma más confiable de cumplirlo.</td></tr>
+      <tr><td>El protocolo es de la institución</td><td>Nunca se habla de "el protocolo Solventum". Los esquemas de los brochures son referenciales y cada institución los adapta.</td></tr>
+      <tr><td>Se parte de la realidad del hospital</td><td>El sondeo inicial y la ronda clínica definen qué se prioriza en cada institución.</td></tr>
+      <tr><td>Cada misión termina en una conducta</td><td>Los objetivos se escriben como desempeños observables, cada uno con su evidencia.</td></tr>
+      <tr><td>La humanización es transversal</td><td>El paciente y el cuidador están presentes en todas las misiones, no solo en un nivel avanzado.</td></tr>
+      <tr><td>La formación abre la relación</td><td>El recorrido lleva de participante a líder referente y de ahí al programa Embajadores C.A.R.E.</td></tr>
+      <tr><td>La evidencia se verifica</td><td>Cada dato se cita con su fuente y su edición.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 40px}
+.layers div{background:var(--card);border-radius:14px;padding:22px;border:1px solid var(--line)}
+.layers b{display:block;color:var(--tl);font-size:15px;margin-bottom:4px}.layers h3{margin-bottom:.3em}.layers p{font-size:15.5px;margin:0}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.gal figure{margin:0;background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.gal figcaption{font-size:13.5px;color:#3d5a54;text-align:center;padding:6px 4px 2px;line-height:1.35}
+@media(max-width:900px){.layers{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="lenguaje"><div class="in">
+  <h2>El universo se ve más de lo que se dice</h2>
+  <p class="lead">Una historia da sentido y contexto a la información técnica, y ayuda a que el conocimiento se recuerde y se aplique. Por eso el programa es un universo que el participante recorre, no una lista de temas.</p>
+  <div class="layers">
+    <div><b>Capa 1</b><h3>Concepto</h3><p>Guía maestra narrativa para el equipo de diseño, la agencia y los facilitadores. El participante no necesita conocerla.</p></div>
+    <div><b>Capa 2</b><h3>Visual</h3><p>Los elementos del universo se convierten en mapas, íconos y recorridos. Se entienden con la mirada.</p></div>
+    <div><b>Capa 3</b><h3>Voz</h3><p>Con el participante se habla en lenguaje clínico, claro y corto: ruta, misión, reto, insignia.</p></div>
+  </div>
+  <h3>Elementos del universo</h3>
+  <table class="stack">
+    <thead><tr><th>Elemento</th><th>Qué representa</th><th>Cómo se ve</th><th>Cómo se dice</th></tr></thead>
+    <tbody>
+      <tr><td>Universo</td><td>El ecosistema del cuidado vascular</td><td>Mapa general del programa</td><td>"Programa L.A.T.I.R."</td></tr>
+      <tr><td>Galaxias</td><td>Las poblaciones clínicas (pacientes críticos, onco-hematología, entre otras)</td><td>Una región del mapa por cada ruta</td><td>"Ruta CABSI", "Ruta Onco"</td></tr>
+      <tr><td>Planetas</td><td>Los módulos de conocimiento</td><td>Un ícono por módulo a lo largo del recorrido</td><td>"Misión 1", "Misión 2"…</td></tr>
+      <tr><td>Asteroides</td><td>Los patógenos y las fallas técnicas</td><td>Ilustraciones de amenaza en los retos</td><td>"Riesgo", "error frecuente"</td></tr>
+      <tr><td>Agujeros negros</td><td>Las complicaciones graves (CLABSI, CASI, MARSI)</td><td>Zonas oscuras del mapa</td><td>El nombre clínico de cada complicación</td></tr>
+      <tr><td>Astronauta</td><td>Los líderes referentes, con habilidad y soporte técnico</td><td>La figura del participante, con su bitácora y su brújula</td><td>"Líder L.A.T.I.R."</td></tr>
+    </tbody>
+  </table>
+  <p><b>Bitácora de vuelo:</b> registra las misiones superadas y la evidencia de cada una. <b>Brújula en forma de corazón:</b> contiene los estándares de seguridad y la base tecnológica que protege cada acceso; retoma el corazón del logo L.A.T.I.R.</p>
+  <div class="gal">
+    <figure><img src="assets/img/bitacora.jpg" alt="Bitácora de vuelo" loading="lazy"><figcaption>Bitácora de vuelo</figcaption></figure>
+    <figure><img src="assets/img/brujula.jpg" alt="Brújula en forma de corazón" loading="lazy"><figcaption>Brújula en forma de corazón</figcaption></figure>
+    <figure><img src="assets/img/bolsa.jpg" alt="Bolsa y línea de infusión" loading="lazy"><figcaption>Línea de infusión y sus puertos</figcaption></figure>
+    <figure><img src="assets/img/periferico.jpg" alt="Catéter periférico con apósito transparente" loading="lazy"><figcaption>Catéter periférico protegido</figcaption></figure>
+    <figure><img src="assets/img/central.jpg" alt="Catéter central con apósito y fijación" loading="lazy"><figcaption>Catéter central y fijación</figcaption></figure>
+  </div>
+  <p class="note">Estilo visual de referencia: doodle de línea gruesa con la paleta de verdes de Solventum.</p>
+</div></section>
+
+<style>
+.orbit{list-style:none;padding:0;margin:30px 0 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.orbit::before{content:"";position:absolute;left:4%;right:4%;top:27px;border-top:2px dashed var(--mt);opacity:.7}
+.orbit li{position:relative}
+.orbit .dot{width:56px;height:56px;border-radius:50%;background:var(--dk);border:3px solid var(--gr);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:14px;position:relative}
+.orbit .fn{display:inline-block;font-size:13px;font-weight:500;color:var(--dk);background:var(--lt);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.orbit h3{font-size:19px;margin-bottom:.35em}.orbit p{font-size:15px;margin-bottom:.6em}
+.orbit em{display:block;font-style:normal;font-size:14px;color:var(--tl);border-top:1px solid var(--line);padding-top:8px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+.routes div{border-left:4px solid var(--gr);padding:6px 0 6px 18px}.routes b{display:block;font-size:19px;color:light-dark(var(--dk),#fff)}
+@media(max-width:900px){.orbit{grid-template-columns:minmax(0,1fr);gap:22px}.orbit::before{left:27px;right:auto;top:10px;bottom:10px;border-top:0;border-left:2px dashed var(--mt)}.orbit li{padding-left:76px}.orbit .dot{position:absolute;left:0;top:0}.routes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="estructura"><div class="in">
+  <h2>Un recorrido en cinco fases</h2>
+  <p class="lead">Las fases siguen la promesa de Solventum de Educación · Evaluación · Implementación y suman una fase de continuidad para sostener la relación.</p>
+  <ol class="orbit">
+    <li><span class="dot">0</span><span class="fn">Evaluación</span><h3>Escáner</h3><p>Se aplican las 6 preguntas del sondeo: tasas, morbimortalidad, curaciones, metas, costo atribuible y glosas. Las respuestas forman el mapa de brechas y deciden qué misiones tienen prioridad.</p><em>El mapa del universo: las brechas aparecen como asteroides y agujeros negros</em></li>
+    <li><span class="dot">1</span><span class="fn">Conformación del equipo</span><h3>Consejo de Líderes</h3><p>Se identifican los referentes de acceso vascular, epidemiología, educación, seguridad del paciente y enfermería. Validan las brechas y lideran las estaciones.</p><em>Los astronautas que guían la travesía</em></li>
+    <li><span class="dot">2</span><span class="fn">Educación</span><h3>Ruta formativa</h3><p>La institución recorre la Ruta CABSI o la Ruta Onco, según su población. PIV y Piel están pendientes de decisión.</p><em>Las galaxias (rutas) y sus planetas (misiones)</em></li>
+    <li><span class="dot">3</span><span class="fn">Implementación</span><h3>Sello de la Excelencia</h3><p>Postest, evidencia de desempeño, plan institucional y Desafío de 21 días.</p><em>La Estrella que certifica el recorrido</em></li>
+    <li><span class="dot">4</span><span class="fn">Fidelización</span><h3>Órbita continua</h3><p>Medición a 90 días, informe de impacto para la dirección, paso de los líderes a Embajadores C.A.R.E. y una nueva temporada al año siguiente.</p><em>La bitácora sigue abierta: el líder permanece como Embajador</em></li>
+  </ol>
+  <div class="routes">
+    <div><b>Ruta A — CABSI</b>Accesos vasculares centrales. Para enfermería y médicos de UCI, hospitalización, urgencias, hemodiálisis y cirugía.</div>
+    <div><b>Ruta B — Onco Cuidado Esencial</b>Para enfermería y médicos de oncología, hematología, trasplante y quimioterapia ambulatoria.</div>
+  </div>
+</div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px;align-items:end}
+.lv article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;transition:transform .25s,box-shadow .25s}.lv article:hover,.fmt article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(1,51,43,.18)}
+.lv article:nth-child(1){min-height:250px}.lv article:nth-child(2){min-height:290px}.lv article:nth-child(3){min-height:330px;background:var(--dk);color:#e9f7f2;border-color:var(--dk)}
+.lv article:nth-child(3) h3{color:#fff}.lv article:nth-child(3) .k{color:var(--gr)}
+.lv .k{font-size:14px;font-weight:500;color:var(--tl)}.lv h3{font-size:28px;margin:.1em 0 .4em}.lv p{font-size:15px;margin-bottom:.7em}.lv small{display:block;font-size:14px;opacity:.85}
+@media(max-width:860px){.lv{grid-template-columns:minmax(0,1fr)}.lv article{min-height:0!important}}
+</style>
+<section class="band alt" id="progresion"><div class="in">
+  <h2>Tres arquetipos para avanzar</h2>
+  <p class="lead">Los arquetipos reemplazan a los niveles Básica, Intermedia y Avanzada. Cada nivel profundiza en lugar de quitar actividades, y el diagnóstico de la Misión 1 define desde dónde entra cada participante.</p>
+  <div class="lv">
+    <article><span class="k">Nivel 1</span><h3>Explorador</h3><p>Rutas de contaminación, higiene de manos, antisepsia y tiempos de secado, signos tempranos de lesión en la piel.</p><small><b>Para avanzar:</b> diagnóstico aprobado y lista de chequeo de higiene y antisepsia.</small></article>
+    <article><span class="k">Nivel 2</span><h3>Guardián</h3><p>El cuidado completo del acceso vascular, sin variación técnica.</p><small><b>Para avanzar:</b> listas de chequeo de las misiones en simulador y en el servicio.</small></article>
+    <article><span class="k">Nivel 3</span><h3>Referente</h3><p>Auditoría visual, mentoría de pares, lectura de indicadores y plan de mejora.</p><small><b>Logro:</b> plan de 21 días ejecutado y adherencia medida en su servicio.</small></article>
+  </div>
+  <p style="margin-top:20px">La comunicación con el paciente y el cuidador no es un nivel aparte: se practica desde el primer nivel, y su insignia se gana en cualquier momento del recorrido.</p>
+</div></section>
+
+<figure class="strip r" style="margin:0"><img src="assets/img/juegos.jpg" alt="Tablero de juego con cartas, dados, fichas, rompecabezas y peones en los verdes de Solventum" loading="lazy"><figcaption><b>Aprender jugando</b>Cartas, dados, rompecabezas y tableros convierten cada estándar en un reto que el equipo resuelve en el turno.</figcaption></figure>
+<section class="band" id="mecanicas"><div class="in">
+  <h2>El juego da ritmo al recorrido</h2>
+  <p class="lead">Las mecánicas hacen visible el avance de cada persona y de cada servicio. Ninguna insignia se entrega solo por asistir: todas exigen una evidencia.</p>
+  <table class="stack">
+    <thead><tr><th>Mecánica</th><th>Cómo funciona</th><th>Cuándo</th><th>Evidencia que exige</th></tr></thead>
+    <tbody>
+      <tr><td>Pasaporte L.A.T.I.R.</td><td>Cada participante recibe un sello por misión superada</td><td>Toda la ruta</td><td>La lista de chequeo de la misión superada</td></tr>
+      <tr><td>Retos de 3 minutos</td><td>Tarjetas con un caso corto que se resuelve contra el reloj</td><td>Entregas de turno y entre misiones</td><td>Respuesta correcta en el tiempo, con los pasos del estándar y la frase para el paciente</td></tr>
+      <tr><td>Cartas para el paciente</td><td>El participante explica un cuidado como se lo diría al paciente</td><td>En cada misión</td><td>Un mensaje de máximo dos frases, claro y fiel a lo técnico</td></tr>
+      <tr><td>Ronda de verificación</td><td>El equipo revisa los accesos del servicio: apósito íntegro y transparente y cada puerto protegido</td><td>Antes del Sello de la Excelencia</td><td>Registro de observaciones del servicio, nunca de una persona</td></tr>
+      <tr><td>Desafío de 21 días</td><td>Reto de adherencia de todo el servicio</td><td>Después del Sello</td><td>Adherencia antes y después. Base: Beeler 2019, donde subió de 67 % a 94 %</td></tr>
+      <tr><td>Insignias</td><td>Piel protegida, Antisepsia, Puertos protegidos y Voz</td><td>Al superar cada evidencia</td><td>La evidencia de la misión correspondiente</td></tr>
+      <tr><td>Reconocimiento al servicio</td><td>Distinción al servicio o a la institución</td><td>Órbita continua</td><td>Mejora demostrada en adherencia o en indicadores</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:0;margin:22px 0 40px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.ba .col{padding:22px}.ba .col.in2{background:var(--card)}.ba .col.out{background:var(--dk);color:#e9f7f2}
+.ba .col h3{font-size:20px}.ba .out h3{color:#fff}
+.ba .mid{background:linear-gradient(90deg,var(--card) 50%,var(--dk) 50%);display:grid;place-items:center}
+.ba .mid svg{width:34px;height:34px}
+.ba dl{margin:0;display:grid;gap:12px}.ba dt{font-size:13.5px;font-weight:500;color:var(--tl)}.ba .out dt{color:var(--gr)}.ba dd{margin:0;font-size:15.5px;line-height:1.45}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}.ba .mid{height:40px;background:linear-gradient(180deg,var(--card) 50%,var(--dk) 50%)}.ba .mid svg{transform:rotate(90deg)}}
+</style>
+<section class="band alt" id="evaluacion"><div class="in">
+  <h2>Se entra con una línea base y se sale con una medición comparable</h2>
+  <p class="lead">La evaluación acompaña cada espacio de formación de principio a fin. La diferencia entre la entrada y la salida es la prueba del cambio, y los resultados medidos convierten a cada hospital que mejora en caso de éxito.</p>
+  <div class="ba" role="group" aria-label="Al entrar y al salir del universo">
+    <div class="col in2"><h3>Al entrar al universo</h3><dl>
+      <dt>Conocimiento</dt><dd>Pretest diferenciado por nivel, que define desde dónde entra</dd>
+      <dt>Desempeño</dt><dd>Lista de chequeo inicial en simulador</dd>
+      <dt>Forma de pensar</dt><dd>Rutina Pienso – Me inquieta – Exploro</dd>
+      <dt>Servicio</dt><dd>Sondeo de 6 preguntas y ronda clínica con fotos</dd>
+      <dt>Institución</dt><dd>Tasas por 1.000 días-catéter, curaciones y glosas</dd></dl></div>
+    <div class="mid" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#05DD4D"/><path d="M12 17h10M18 12l5 5-5 5" stroke="#01332B" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="col out"><h3>Al salir del universo</h3><dl>
+      <dt>Conocimiento</dt><dd>Postest del mismo nivel</dd>
+      <dt>Desempeño</dt><dd>Observación en el servicio a 30–60 días, por la persona y su líder</dd>
+      <dt>Forma de pensar</dt><dd>Rutina Antes pensaba / Ahora pienso</dd>
+      <dt>Servicio</dt><dd>Ronda de verificación y adherencia a 21 días</dd>
+      <dt>Institución</dt><dd>Las mismas tasas a 90 días, en el informe de impacto</dd></dl></div>
+  </div>
+  <h3>Evaluación en cinco niveles</h3>
+  <table class="stack">
+    <thead><tr><th>Nivel</th><th>Qué mide</th><th>Instrumento</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td>1. Asistencia</td><td>Cuántas personas llegan y se quedan</td><td>Porcentaje de asistencia frente a convocados</td><td>Cada misión</td></tr>
+      <tr><td>2. Experiencia</td><td>Si la valoraron y la recomendarían</td><td>Encuesta corta de cierre</td><td>Cada misión</td></tr>
+      <tr><td>3. Aprendizaje</td><td>Lo que el participante sabe</td><td>Pretest y postest por nivel, y la rutina Antes pensaba / Ahora pienso</td><td>Misión 1 y Sello</td></tr>
+      <tr><td>4. Comportamiento</td><td>Lo que hace en el trabajo</td><td>Listas de chequeo en simulador y observación en el servicio</td><td>Antes de la ruta y 30–60 días después</td></tr>
+      <tr><td>5. Resultados</td><td>Lo que cambia en la institución</td><td>Adherencia y tasa por 1.000 días-catéter y días-cama, frente a la línea base</td><td>21 y 90 días después del Sello</td></tr>
+    </tbody>
+  </table>
+  <figure class="strip" style="margin:44px 0 26px;border-radius:18px"><img style="height:auto" src="assets/img/pensamiento-visible.jpg" alt="Pensamiento visible: una cabeza de la que salen ideas, conexiones y la brújula en forma de corazón" loading="lazy"></figure>
+  <h3>Rutinas de pensamiento visible</h3>
+  <p>Las rutinas del Project Zero de Harvard hacen visible cómo razona el equipo y dejan evidencia de lo que cada persona sabía, descubrió y cambió.</p>
+  <table class="stack">
+    <thead><tr><th>Rutina</th><th>Para qué sirve</th><th>Momento</th><th>Dónde se usa</th></tr></thead>
+    <tbody>
+      <tr><td>Pienso – Me inquieta – Exploro</td><td>Activar lo que el equipo sabe y lo que le genera dudas</td><td>Antes</td><td>Apertura de cada ruta</td></tr>
+      <tr><td>Veo – Pienso – Me pregunto</td><td>Observar sin juzgar antes de concluir</td><td>Antes</td><td>Fotos de la ronda clínica, fichas de apósitos y puertos</td></tr>
+      <tr><td>Afirmo – Sustento – Cuestiono</td><td>Razonar con evidencia</td><td>Durante</td><td>Lectura de INS 2024 y de casos clínicos</td></tr>
+      <tr><td>Círculo de puntos de vista</td><td>Ponerse en el lugar del paciente, el cuidador y el colega</td><td>Durante</td><td>Reto de comunicación de cada misión</td></tr>
+      <tr><td>Semáforo</td><td>Separar lo que está en riesgo, lo que genera duda y lo que está bien</td><td>Durante</td><td>Auditoría visual de los accesos</td></tr>
+      <tr><td>Titular</td><td>Sintetizar lo esencial</td><td>Después</td><td>Cierre de cada misión</td></tr>
+      <tr><td>Antes pensaba / Ahora pienso</td><td>Hacer visible el cambio</td><td>Después</td><td>Cierre de la ruta</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.fmt article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .25s,box-shadow .25s}
+.fmt svg{width:44px;height:44px;margin-bottom:8px}
+.fmt h3{font-size:20px;margin-bottom:.3em}.fmt p{font-size:15px;margin-bottom:.6em}
+.fmt .dg{font-size:14px;color:var(--tl);border-top:1px solid var(--line);padding-top:8px;margin:0}
+.rule{margin-top:26px;background:var(--dk);color:#e9f7f2;border-radius:14px;padding:22px 24px}
+.rule b{color:var(--gr)}
+@media(max-width:900px){.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fmt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="formatos"><div class="in">
+  <h2>Piezas pequeñas, extendidas al celular</h2>
+  <p class="lead">Todas las herramientas físicas son de formato pequeño, porque las estaciones de enfermería tienen poco espacio. Cada pieza se acompaña de una experiencia digital.</p>
+  <div class="fmt" id="fmt"></div>
+  <p class="rule"><b>Materiales higienizables.</b> Superficies lisas, no porosas y resistentes a los desinfectantes de uso hospitalario. Sin pintura, papel sin laminar ni materiales vegetales. Los criterios de limpieza se acuerdan con el comité de control de infecciones de cada institución antes de entrar al servicio.</p>
+</div></section>
+
+<section class="band alt" id="banco"><div class="in">
+  <h2>Los brochures son la fuente clínica</h2>
+  <p class="lead">Los brochures BSI, Onco Cuidado Esencial y PICC/CVC alimentan las fichas, los retos y los juegos del programa.</p>
+  <table class="stack">
+    <thead><tr><th>Contenido</th><th>Brochure</th><th>Uso en el programa</th></tr></thead>
+    <tbody>
+      <tr><td>Tríada: personas, estándares, tecnología</td><td>BSI</td><td>Argumento central del programa</td></tr>
+      <tr><td>Rutas de contaminación: extraluminal 60 %, intraluminal 30 %</td><td>BSI, Onco</td><td>Misiones de piel, aseguramiento y puertos</td></tr>
+      <tr><td>Secuencias de inserción y mantenimiento del CVC con tiempos (30 s, 3 min)</td><td>BSI</td><td>Retos de ordenar la secuencia, hallar el paso omitido y trabajar contra el reloj</td></tr>
+      <tr><td>Práctica basada en evidencia y solución Solventum, con INS 2024 citado</td><td>BSI</td><td>Modelo para integrar el producto sin que suene a venta</td></tr>
+      <tr><td>Mapa de dispositivo y solución: CVC, PICC, puerto implantado, CVP</td><td>Onco</td><td>Reto de emparejar dispositivo y solución</td></tr>
+      <tr><td>CASI 27 %, MARSI 30 %, desplazamiento de hasta 1/3 de los dispositivos</td><td>Onco</td><td>Diagnóstico inicial de la Ruta Onco</td></tr>
+      <tr><td>"Suave con la piel" y "Círculo de desinfección y protección"</td><td>Onco, BSI</td><td>Iconografía del programa</td></tr>
+      <tr><td>Timsit 2012, Thokala 2016, metaanálisis 2017 (41 % menos CLABSI), Beeler 2019</td><td>BSI</td><td>Respaldo de las misiones y del Desafío de 21 días</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Precauciones de uso.</b> Las cifras de magnitud (12,2 por 1.000 días-catéter, OMS 2011; USD 45.000 por CLABSI, Estados Unidos) son antiguas y no latinoamericanas: se complementan con datos regionales o del hospital. El brochure PICC/CVC mezcla textos en portugués y referencias a OSHA y Anvisa, y se revisa antes de usarlo. No hay brochures para PIV ni para piel.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--gr);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-size:40px;font-weight:700;color:var(--gr);line-height:1;margin-bottom:8px}
+.steps b{display:block;font-size:19px;color:#fff;margin-bottom:4px}.steps span{font-size:15px;color:#cfeee4}
+.qs{margin-top:46px;padding-top:30px;border-top:1px solid rgba(191,253,227,.25)}
+.qs ol{margin:0;padding-left:1.3em;display:grid;gap:10px;font-size:18px;color:#e9f7f2;max-width:72ch}
+footer{background:#00261f;color:#a9d9cb;padding:26px max(5vw,16px);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}footer img{height:22px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="pasos"><div class="in">
+  <h2>Lo que sigue</h2>
+  <p class="lead">Cuatro decisiones definen la siguiente etapa. Cada una se apoya en la anterior.</p>
+  <ol class="steps">
+    <li><b>Aprobar la narrativa</b><span>Solventum valida el universo, las fases y los nombres. Se prueba con dos o tres líderes clínicos reales.</span></li>
+    <li><b>Diseñar los íconos</b><span>Mapa del universo, un ícono por misión y dispositivo, insignias, bitácora y brújula.</span></li>
+    <li><b>Lineamientos de cada ruta</b><span>Misiones, objetivo de desempeño, soluciones, evidencia de logro y juegos de CABSI y Onco.</span></li>
+    <li><b>Decidir otra ruta</b><span>Si entran PIV y piel. Hoy no tienen brochure; la ruta de piel alimentaría también Embajadores C.A.R.E.</span></li>
+  </ol>
+  <div class="qs">
+    <h3>Preguntas para la marca</h3>
+    <ol>
+      <li>¿Existen resultados de ediciones anteriores (pre/post, tasas, adherencia) que sirvan de línea base?</li>
+      <li>¿Cómo se decide hoy el nivel (Básica, Intermedia o Avanzada) de una institución?</li>
+      <li>¿Qué relación debe tener L.A.T.I.R. con Embajadores C.A.R.E.?</li>
+    </ol>
+  </div>
+</div></section>
+<footer><div class="in"><img src="assets/img/solventum-blanco.png" alt="Solventum"><span>Universo L.A.T.I.R. · Documento de presentación, diciembre de 2026</span></div></footer>
+
+<script>
+{
+const ic={
+cartas:'<rect x="8" y="6" width="22" height="30" rx="3" fill="#BFFDE3" stroke="#01332B" stroke-width="2.5"/><rect x="15" y="10" width="22" height="30" rx="3" fill="#fff" stroke="#01332B" stroke-width="2.5"/><path d="M21 22h10M21 28h7" stroke="#19A591" stroke-width="2.5" stroke-linecap="round"/>',
+fichas:'<rect x="6" y="8" width="32" height="28" rx="3" fill="#fff" stroke="#01332B" stroke-width="2.5"/><circle cx="16" cy="19" r="5" fill="#05DD4D"/><path d="M25 16h8M25 22h8M11 30h22" stroke="#19A591" stroke-width="2.5" stroke-linecap="round"/>',
+rompe:'<path d="M8 8h12v4a3 3 0 0 0 6 0V8h10v12h-4a3 3 0 0 0 0 6h4v10H8z" fill="#BFFDE3" stroke="#01332B" stroke-width="2.5" stroke-linejoin="round"/>',
+dados:'<rect x="8" y="8" width="28" height="28" rx="6" fill="#fff" stroke="#01332B" stroke-width="2.5"/><circle cx="16" cy="16" r="2.6" fill="#19A591"/><circle cx="22" cy="22" r="2.6" fill="#05DD4D"/><circle cx="28" cy="28" r="2.6" fill="#19A591"/>',
+ruleta:'<circle cx="22" cy="24" r="15" fill="#fff" stroke="#01332B" stroke-width="2.5"/><path d="M22 24V9A15 15 0 0 1 37 24z" fill="#05DD4D"/><path d="M22 24 9 31.5A15 15 0 0 1 7 24z" fill="#1CCF93"/><path d="M22 4l-3 5h6z" fill="#01332B"/>',
+triqui:'<path d="M17 8v28M27 8v28M8 17h28M8 27h28" stroke="#01332B" stroke-width="2.5" stroke-linecap="round"/><circle cx="12.5" cy="12.5" r="3" fill="none" stroke="#19A591" stroke-width="2.5"/><path d="M29 20l5 5M34 20l-5 5" stroke="#05DD4D" stroke-width="2.5" stroke-linecap="round"/>'};
+const f=[
+['cartas','Cartas','Mazos de retos de bolsillo: alertas de 3 minutos en la entrega de turno y cartas de "Cómo se lo explico al paciente".','Reto del día en el celular, con respuesta y tiempo registrados'],
+['fichas','Fichas infográficas','Un concepto por ficha, en estilo doodle: rutas de contaminación, Círculo de Protección, secuencias con tiempos, signos de alarma.','Versión digital de cada ficha, desde un código QR'],
+['rompe','Rompecabezas','Secuencias y sistemas por armar: pasos de inserción y mantenimiento, líneas de infusión con sus puertos, dispositivo y solución.','Rompecabezas interactivo que valida el orden y explica cada paso'],
+['dados','Dados','Combinan dispositivo, riesgo y paciente para generar casos clínicos al azar.','Generador de casos con la respuesta según el estándar'],
+['ruleta','Ruleta','Elige al azar el tema del reto: piel, puertos, antisepsia o comunicación.','Ruleta digital que lanza la pregunta y suma al pasaporte'],
+['triqui','Triqui','Tablero de tres en raya con preguntas, para competir entre dos participantes o dos turnos.','Triqui digital por turnos, con marcador del servicio']];
+document.getElementById('fmt').innerHTML=f.map(x=>`<article><svg viewBox="0 0 44 44" aria-hidden="true">${ic[x[0]]}</svg><h3>${x[1]}</h3><p>${x[2]}</p><p class="dg">${x[3]}</p></article>`).join('');
+}
+</script>
+</body>
+</html>
