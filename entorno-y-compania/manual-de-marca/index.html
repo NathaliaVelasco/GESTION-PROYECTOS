@@ -236,7 +236,7 @@ footer{font-size:14px;color:var(--mut)}
   <h3 style="margin-top:0">3.2 Elementos gráficos</h3>
   <p>Los recursos gráficos se derivan del planeta. Uno por pieza es suficiente: arco de entorno como marco, marca de agua al 10–15 % y trazo de camino para unir etapas.</p>
   <div class="plate"><img src="img/elementos.webp" alt="Arco de entorno, marca de agua y trazo de camino" loading="lazy"></div>
-  <h3>Iconografía</h3><p>30 iconos oficiales en cuatro grupos: los 6 pilares de la medicina de estilo de vida, 5 de servicios, 7 de la evaluación de capacidades por profesionales y 12 del programa Huoli y sus hábitos. Línea continua y redondeada en azul turquesa y verde esmeralda, sobre círculo verde agua claro (#E6F1EE). Siempre con su círculo, al mismo tamaño entre sí y con un mínimo de 48 px; no se recolorean ni se mezclan con otros estilos.</p>
+  <h3>Iconografía</h3><p>30 iconos oficiales en cuatro grupos: los 6 pilares de la medicina de estilo de vida, 5 de servicios, 7 de la evaluación de capacidades por profesionales y 12 del programa Huoli y sus hábitos. Línea continua y redondeada en azul turquesa y verde esmeralda, sobre círculo verde agua claro (#E6F1EE). Siempre con su círculo, al mismo tamaño entre sí y con un mínimo de 48 px; no se recolorean ni se mezclan con otros estilos. <a href="#descargas">El paquete completo se descarga con el código de acceso</a>.</p>
   <div class="plate"><img src="img/iconos.webp" alt="Iconos de los 6 pilares" loading="lazy"></div>
 </div></section>
 
@@ -331,6 +331,7 @@ footer{font-size:14px;color:var(--mut)}
       <button class="btn" data-k="horizontal">Logo horizontal · PNG</button>
       <button class="btn" data-k="huoli">Logo Huoli · PNG</button>
       <button class="btn" data-k="huoli-respaldo">Huoli con respaldo · PNG</button>
+      <button class="btn" data-k="iconos">Paquete de 30 iconos · ZIP</button>
     </div>
   </div>
 </div></section>
@@ -349,26 +350,28 @@ sw.innerHTML=colors.map(c=>`<div class="chip" style="background:${c[1]}"><div><s
  +`<div class="chip" style="background:#F9F9F7;color:#2C4B5B;border:1px solid #d5dedc"><div><strong>Blanco hueso</strong><span>Base de fondos: 60 %</span></div><div><span>HEX #F9F9F7</span><span>RGB 249 · 249 · 247</span><button type="button" data-hex="#F9F9F7" style="color:#2C4B5B;border-color:#2C4B5B">Copiar HEX</button></div></div>`;
 sw.addEventListener('click',async e=>{const b=e.target.closest('button[data-hex]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);b.textContent='Copiado';}catch(_){b.textContent=b.dataset.hex;}setTimeout(()=>b.textContent='Copiar HEX',1600);});
 
-const names={vertical:'Entorno_y_Compania_logo_vertical.png',horizontal:'Entorno_y_Compania_logo_horizontal.png',huoli:'Huoli_logo.png','huoli-respaldo':'Huoli_logo_con_respaldo.png'};
-const files={};let dl=null;
+const names={vertical:'Entorno_y_Compania_logo_vertical.png',horizontal:'Entorno_y_Compania_logo_horizontal.png',huoli:'Huoli_logo.png','huoli-respaldo':'Huoli_logo_con_respaldo.png',iconos:'Iconos_Entorno_y_Compania.zip'};
+const files={};let dl=null,unlocked=null;
 const msg=document.getElementById('msg'),box=document.getElementById('files');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decrypt(k,code){
   const r=await fetch(`enc/${k}.json`);const j=await r.json();
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct))],{type:'image/png'});
+  return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct))]);
 }
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const code=document.getElementById('code').value.trim();
   msg.textContent='Verificando…';
   try{
     for(const k of ['vertical','horizontal','huoli','huoli-respaldo'])files[k]=await decrypt(k,code);
+    unlocked=code;
     msg.textContent='Código correcto. Elija el archivo.';box.classList.add('on');
   }catch(_){msg.textContent='El código no es válido. Revíselo e intente de nuevo.';box.classList.remove('on');}
 });
 box.addEventListener('click',async e=>{
-  const b=e.target.closest('button[data-k]');if(!b||!files[b.dataset.k])return;
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  if(!files[b.dataset.k]){if(!unlocked)return;msg.textContent='Preparando el paquete…';try{files[b.dataset.k]=await decrypt(b.dataset.k,unlocked);}catch(_){msg.textContent='No se pudo preparar el archivo. Intente de nuevo.';return;}}
   if(!dl){const u=URL.createObjectURL(files[b.dataset.k]);const a=document.createElement('a');a.href=u;a.download=names[b.dataset.k];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Descarga iniciada.';return;}
   try{await dl.save({filename:names[b.dataset.k],data:files[b.dataset.k]});msg.textContent='Archivo enviado a su equipo.';}
   catch(err){const c=err&&err.code;msg.textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espere un momento e intente de nuevo.':c==='host_unavailable'?'Abra el manual en un navegador o computador para descargar.':'La descarga no está disponible en esta vista.';}
