@@ -174,7 +174,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     <div class="mod"><img class="ico s" src="img/i-atencion.webp" alt=""><div><h3>En sede</h3><p>Laboratorio en las mismas instalaciones: no tienes que ir a una segunda sede.</p></div></div>
     <div class="mod"><img class="ico s" src="img/i-evaluacion.webp" alt=""><div><h3>Extramural</h3><p>Llevamos consultorios y equipos a tu empresa. Se requiere un espacio privado con lavamanos y baño cercano.</p></div></div>
     <div class="mod"><img class="ico s" src="img/i-laboratorio.webp" alt=""><div><h3>A domicilio</h3><p>Toma de muestras y vacunación en casa u oficina, para empresas y particulares.</p></div></div>
-    <div class="mod"><img class="ico s" src="img/i-seguimiento.webp" alt=""><div><h3>Telemedicina</h3><p>Valoración virtual para cargos de bajo riesgo, seguimiento a recomendaciones y psicología ocupacional.</p></div></div>
+    <div class="mod"><img class="ico s" src="img/i-seguimiento.webp" alt=""><div><h3>Telemedicina</h3><p>Valoración virtual para cargos de bajo riesgo, seguimiento a recomendaciones y psicología ocupacional. Sujeta a validación previa del caso.</p></div></div>
   </div></div>
 </div></section>
 
@@ -332,7 +332,7 @@ const faq=[['Laboratorio','¿Cuánto tardan los resultados?','La mayoría se ent
 ['Exámenes','¿Qué es el concepto de aptitud laboral?','Es el resultado de la evaluación: indica si el trabajador puede cumplir las demandas del cargo, con recomendaciones, restricciones, su temporalidad y si requiere seguimiento.'],
 ['Exámenes','¿Qué diferencia hay entre post-incapacidad y retorno laboral?','Post-incapacidad aplica al terminar una incapacidad de 30 días o más. Retorno o reincorporación aplica tras una ausencia de 90 días o más por causas no médicas.'],
 ['Exámenes','¿Los exámenes se adaptan al cargo?','Sí. Cada evaluación tiene en cuenta el perfil del cargo, sus factores de riesgo y la normativa vigente.'],
-['Telemedicina','¿La valoración virtual tiene la misma validez?','Sí, cuando se hace bajo los protocolos establecidos y en casos donde la evaluación virtual es adecuada, como cargos de bajo riesgo sin pruebas presenciales.'],
+['Telemedicina','¿La valoración virtual tiene la misma validez?','Sí, cuando se hace bajo los protocolos establecidos. Cada solicitud pasa por una validación previa y está sujeta a verificación: aplica para cargos de bajo riesgo que no requieren pruebas presenciales.'],
 ['Extramural','¿Qué necesita mi empresa para una jornada extramural?','Un espacio privado con lavamanos y baño cercano, espacios independientes por servicio y, para audiometría, un lugar aislado del ruido.'],
 ['Vacunación','¿Cómo se define qué vacunas necesita mi empresa?','Analizamos la matriz de riesgos, la edad de la población, el sector económico y los sistemas de vigilancia epidemiológica.'],
 ['SG-SST','¿Mi empresa está obligada a tener SG-SST?','Sí. En Colombia todas las empresas deben implementarlo según la Ley 1562 de 2012, el Decreto 1072 de 2015 y la Resolución 0312 de 2019.'],
@@ -340,11 +340,11 @@ const faq=[['Laboratorio','¿Cuánto tardan los resultados?','La mayoría se ent
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[1]}</summary><small>${f[0]}</small><p>${f[2]}</p></details>`).join('');
 
 const cat={
-'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina'],
+'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina (con validación previa)'],
 'Prueba complementaria':['Optometría','Visiometría','Tonometría','Test de colores (Ishihara)','Test de Farnsworth D-15','Campo visual','Audiometría tamiz','Audiometría tonal','Audiometría clínica','Logoaudiometría','Impedanciometría','Lavado de oído','Prueba de voz','Prueba de vértigo','Espirometría','Electrocardiograma','Prueba de esfuerzo','Prueba psicosensométrica','Prueba neuropsiquiátrica','Valoración psicológica para riesgo eléctrico','Test de fobias (acrofobia, claustrofobia)','Vulnerabilidad al estrés','Pruebas psicotécnicas','Psicología ocupacional','Test de olfato','Lectura de radiografías y ecografías'],
 'Laboratorio':['Hemograma IV','Hemograma V','Hemoglobina glicosilada','Hemoclasificación','Glicemia','Curva de tolerancia a la glucosa','Perfil lipídico','Colesterol total, HDL y LDL','Triglicéridos','Ácido úrico','Creatinina','BUN (nitrógeno ureico)','Transaminasas','Bilirrubinas','Parcial de orina','Urocultivo','Coprológico','Coprológico seriado','Coprocultivo','Helicobacter pylori en materia fecal','Frotis faríngeo','Cultivo faríngeo','KOH de uñas','KOH de piel','Baciloscopia','Prueba de tuberculina (Mantoux)','Prueba de embarazo','Serología VDRL','TSH y perfil tiroideo','Cortisol','Vitamina D','Ácido fólico','Antígeno prostático (PSA)','Colinesterasa sérica y eritrocitaria','Plomo en sangre','Cromo en sangre y orina','Arsénico en sangre','Cadmio en sangre','Ácido hipúrico','Ácido metilhipúrico','Ácido mucónico (benceno)','Carboxihemoglobina','Alcohol en sangre','Alcohol en aliento','Alcohol en saliva','Drogas de abuso','Cocaína confirmatoria en orina','Electrolitos (sodio, potasio, calcio, cloro)','Laboratorio a domicilio'],
 'Vacunación':['Vacuna hepatitis A','Vacuna hepatitis B','Vacuna hepatitis A + B','Vacuna tétanos','Vacuna DPT','Vacuna influenza','Vacuna fiebre amarilla','Vacuna fiebre tifoidea','Vacuna triple viral','Vacuna varicela','Vacuna meningococo','Vacunación a domicilio'],
-'Modalidad':['Jornada extramural en la empresa','Telemedicina','Atención a domicilio'],
+'Modalidad':['Jornada extramural en la empresa','Telemedicina (con validación previa)','Atención a domicilio'],
 'Asesoría SG-SST':['Implementación del SG-SST','Diagnóstico del SG-SST','Auditoría SG-SST','Matriz legal','Indicadores del SG-SST','Profesiograma','Diagnóstico de condiciones de salud','Batería de riesgo psicosocial','Sistemas de vigilancia epidemiológica','Control de ausentismo','Estudio de puesto de trabajo','Estudio ergonómico','Sonometrías (ruido)','Iluminación','Material particulado','Gases y vapores','Matriz de peligros','Investigación de accidentes de trabajo','Planes de emergencia','Señalización','Política de alcohol y drogas','Capacitación COPASST','Comité de convivencia laboral'],
 'Capacitación':['Brigadas de emergencia','Primeros auxilios','Seguridad vial','Trabajo seguro en alturas','Espacios confinados','Riesgo eléctrico','Riesgo químico','Manipulación de alimentos','Higiene postural','Pausas activas','Manejo de cargas','Manejo del estrés','Inteligencia emocional','Prevención de sustancias psicoactivas','Acoso laboral','Conservación auditiva','Conservación visual','Conservación de la voz','Estilos de vida saludable'],
 'Huoli':['Medicina de estilo de vida','Medicina familiar','Brain Mapping','Neurofeedback','Neuropsicología aplicada','Médico del deporte','Nutrición','Feldenkrais','Yoga, pilates o funcional','Taller de medicina culinaria','Terapia cognitivo-conductual','Programa empresarial Huoli Wellbeing','Huoli Family']};
@@ -360,5 +360,85 @@ document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.c
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)});
 }
 </script>
+<style>
+.wf{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,38,.55)}
+.wf.on{display:flex}
+.wf form{background:var(--bg,#fff);color:var(--ink,#22323a);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.wf h3{margin:0 0 6px;font-size:24px;color:var(--az,#2C4B5B)}.wf .sub{margin:0 0 16px;color:var(--mut,#4d626b);font-size:15px}
+.wf .svc{background:#E6F1EE;color:#0D627B;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:16px}
+.wf label{display:block;font-weight:700;font-size:15px;margin:12px 0 6px;color:var(--az,#2C4B5B)}
+.wf select,.wf input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line,#d5dedc);background:var(--soft,#fff);color:var(--ink,#22323a);min-height:48px}
+.wf .chk{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:10px}.wf .chk input{width:22px;height:22px}
+.wf .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.wf .row .btn{flex:1 1 180px;justify-content:center}
+.wf .x{background:none;border:2px solid var(--line,#d5dedc);color:var(--az,#2C4B5B)}
+.wf .err{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
+</style>
+<div class="wf" id="wf" role="dialog" aria-modal="true" aria-labelledby="wf-t">
+<form id="wf-f" novalidate>
+  <h3 id="wf-t">Antes de escribirnos</h3>
+  <p class="sub">Con estos tres datos te atendemos más rápido por WhatsApp.</p>
+  <div class="svc" id="wf-svc"></div>
+  <label for="wf-act">Actividad económica principal de tu empresa</label>
+  <select id="wf-act" required>
+    <option value="">Elige una opción</option>
+    <option>Agricultura, ganadería, caza, silvicultura y pesca</option>
+    <option>Explotación de minas y canteras</option>
+    <option>Industrias manufactureras</option>
+    <option>Suministro de electricidad, gas, vapor y aire acondicionado</option>
+    <option>Construcción</option>
+    <option>Transporte y almacenamiento</option>
+    <option>Alojamiento y servicios de comida</option>
+    <option>Información y comunicaciones</option>
+    <option>Actividades financieras y de seguros</option>
+    <option>Actividades inmobiliarias</option>
+    <option>Actividades profesionales, científicas y técnicas</option>
+    <option>Educación</option>
+    <option>Actividades de atención de la salud humana y de asistencia social</option>
+    <option>Actividades artísticas, de entretenimiento y recreación</option>
+    <option>Otras actividades de servicios</option>
+    <option>No la sé / es una solicitud particular</option>
+  </select>
+  <label for="wf-from">¿Desde qué ciudad nos escribes?</label>
+  <input id="wf-from" type="text" list="wf-cities" autocomplete="address-level2" required placeholder="Ej.: Bogotá">
+  <label for="wf-to">¿En qué ciudad necesitas el servicio?</label>
+  <input id="wf-to" type="text" list="wf-cities" required placeholder="Ej.: Medellín">
+  <label class="chk"><input id="wf-same" type="checkbox"> Es la misma ciudad desde la que escribo</label>
+  <datalist id="wf-cities"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Cartagena</option><option>Santa Marta</option><option>Bucaramanga</option><option>Cúcuta</option><option>Ibagué</option><option>Villavicencio</option><option>Pereira</option><option>Manizales</option><option>Armenia</option><option>Neiva</option><option>Pasto</option><option>Popayán</option><option>Montería</option><option>Sincelejo</option><option>Valledupar</option><option>Tunja</option><option>Yopal</option><option>Arauca</option><option>Florencia</option><option>Mocoa</option><option>Leticia</option><option>Palmira</option><option>La Dorada</option><option>San José del Guaviare</option><option>Puerto Carreño</option><option>Puerto Inírida</option><option>Mitú</option></datalist>
+  <div class="err" id="wf-err" role="alert"></div>
+  <div class="row"><button type="button" class="btn x" id="wf-c">Cancelar</button><button type="submit" class="btn wa">Continuar a WhatsApp</button></div>
+  <a class="btn wa" id="wf-go" href="#" style="display:none;width:100%;justify-content:center;margin-top:12px">Abrir WhatsApp</a>
+</form></div>
+<script>
+{
+const wf=document.getElementById('wf'),f=document.getElementById('wf-f'),act=document.getElementById('wf-act'),from=document.getElementById('wf-from'),to=document.getElementById('wf-to'),same=document.getElementById('wf-same'),err=document.getElementById('wf-err'),go=document.getElementById('wf-go'),svc=document.getElementById('wf-svc');
+let target=null,last=null;
+try{const s=JSON.parse(localStorage.getItem('eyc-wa')||'{}');if(s.a)act.value=s.a;if(s.f)from.value=s.f;if(s.t)to.value=s.t}catch(_){}
+same.addEventListener('change',()=>{if(same.checked)to.value=from.value;to.disabled=same.checked});
+from.addEventListener('input',()=>{if(same.checked)to.value=from.value});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="wa.me/"]');if(!a||a.id==='wf-go')return;
+  e.preventDefault();target=a.href;last=a;
+  const msg=decodeURIComponent((target.split('text=')[1]||'').replace(/\+/g,' '));
+  svc.textContent=msg||'Solicitud por WhatsApp';go.style.display='none';err.textContent='';
+  wf.classList.add('on');(act.value?from:act).focus();
+});
+const close=()=>{wf.classList.remove('on');last&&last.focus()};
+document.getElementById('wf-c').addEventListener('click',close);
+wf.addEventListener('click',e=>{if(e.target===wf)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wf.classList.contains('on'))close()});
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(same.checked)to.value=from.value;
+  if(!act.value||!from.value.trim()||!to.value.trim()){err.textContent='Completa los tres datos para continuar.';return}
+  try{localStorage.setItem('eyc-wa',JSON.stringify({a:act.value,f:from.value.trim(),t:to.value.trim()}))}catch(_){}
+  const [base,q]=target.split('?text=');const msg=decodeURIComponent(q||'');
+  const full=msg+'\n\nActividad económica: '+act.value+'\nEscribo desde: '+from.value.trim()+'\nNecesito el servicio en: '+to.value.trim();
+  const url=base+'?text='+encodeURIComponent(full);
+  go.href=url;go.style.display='flex';err.textContent='';
+  if(window.top===window.self){location.href=url}else{go.focus()}
+});
+}
+</script>
+
 </body>
 </html>
