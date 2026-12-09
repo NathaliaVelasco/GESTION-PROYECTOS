@@ -230,6 +230,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   </div>
 </div></section>
 
+<style>.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}.opts label{display:flex;align-items:center;gap:8px;border:1.5px solid #0D627B;color:#0D627B;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;min-height:44px}.opts input{width:20px;height:20px;accent-color:#129365}.opt-t{margin:0;font-weight:700}</style>
 <style>
 .flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .flip{position:relative;min-height:220px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px}
@@ -307,12 +308,15 @@ const packs=[
  {id:'alturas-recomendado',i:'cardio',n:'Trabajo en alturas · recomendado',d:'Evaluación ampliada con función cardiorrespiratoria.',l:['Examen médico ocupacional','Optometría','Audiometría','Espirometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Hemograma tipo IV','Electrocardiograma']},
  {id:'confinados',i:'respiratoria',n:'Alturas y espacios confinados',d:'Para trabajos en alturas y espacios confinados.',l:['Examen médico ocupacional','Optometría','Audiometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Espirometría','Hemograma tipo IV']},
  {id:'alimentos',i:'nutricion',n:'Manipuladores de alimentos',d:'Personal que manipula alimentos.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico','Manejo médico antiparasitario']},
- {id:'generales',i:'proteccion',n:'Servicios generales y doméstico',d:'Aseo, servicios generales y servicio doméstico.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico']}
+ {id:'generales',i:'proteccion',n:'Servicios generales y doméstico',d:'Aseo, servicios generales y servicio doméstico.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico']},
+ {id:'independientes',i:'atencion',n:'Profesionales independientes',d:'Para contratistas y profesionales que trabajan por su cuenta.',l:['Examen médico ocupacional'],o:['Optometría','Audiometría','Énfasis cardiovascular'],m:'Hola, soy profesional independiente y quiero agendar mi examen médico ocupacional'}
 ];
 const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 tabs.innerHTML=packs.map((p,k)=>`<button type="button" role="tab" id="t-${p.id}" aria-selected="${k?'false':'true'}" data-k="${k}"><img src="${ic(p.i)}" alt="">${p.n}</button>`).join('');
 function showPack(k){const p=packs[k];tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==k));
- panel.innerHTML=`<div class="ph"><img class="ico" src="${ic(p.i)}" alt=""><h3>${p.n}</h3></div><p style="margin:0;color:var(--mut)">${p.d} Incluye:</p><ol>${p.l.map(x=>`<li>${x}</li>`).join('')}</ol><a class="btn wa" href="${waLink('Hola, quiero cotizar el paquete '+p.n+' para ___ trabajadores.')}">Pedir este paquete</a>`;}
+ panel.innerHTML=`<div class="ph"><img class="ico" src="${ic(p.i)}" alt=""><h3>${p.n}</h3></div><p style="margin:0;color:var(--mut)">${p.d} Incluye:</p><ol>${p.l.map(x=>`<li>${x}</li>`).join('')}</ol>${p.o?`<p class="opt-t">Puedes agregar:</p><div class="opts">${p.o.map(x=>`<label><input type="checkbox" value="${x}"> ${x}</label>`).join('')}</div>`:''}<a class="btn wa" id="pk-go" href="${waLink(pkMsg(p))}">Pedir este paquete</a>`;
+ panel.querySelectorAll('.opts input').forEach(c=>c.addEventListener('change',()=>{document.getElementById('pk-go').href=waLink(pkMsg(p,[...panel.querySelectorAll('.opts input:checked')].map(i=>i.value)))}));}
+function pkMsg(p,ex=[]){return p.m?p.m+(ex.length?' con '+(ex.length>1?ex.slice(0,-1).join(', ')+' y '+ex[ex.length-1]:ex[0]).toLowerCase():'')+'.':'Hola, quiero cotizar el paquete '+p.n+' para ___ trabajadores.'}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPack(+b.dataset.k)});
 tabs.addEventListener('keydown',e=>{const c=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')=='true');let n=null;if(e.key=='ArrowDown'||e.key=='ArrowRight')n=(c+1)%packs.length;if(e.key=='ArrowUp'||e.key=='ArrowLeft')n=(c-1+packs.length)%packs.length;if(n!==null){e.preventDefault();showPack(n);tabs.children[n].focus()}});
 const h0=packs.findIndex(p=>'#'+p.id==location.hash);showPack(h0<0?0:h0);
@@ -340,7 +344,7 @@ const faq=[['Laboratorio','¿Cuánto tardan los resultados?','La mayoría se ent
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[1]}</summary><small>${f[0]}</small><p>${f[2]}</p></details>`).join('');
 
 const cat={
-'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina (con validación previa)'],
+'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Examen para profesionales independientes','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina (con validación previa)'],
 'Prueba complementaria':['Optometría','Visiometría','Tonometría','Test de colores (Ishihara)','Test de Farnsworth D-15','Campo visual','Audiometría tamiz','Audiometría tonal','Audiometría clínica','Logoaudiometría','Impedanciometría','Lavado de oído','Prueba de voz','Prueba de vértigo','Espirometría','Electrocardiograma','Prueba de esfuerzo','Prueba psicosensométrica','Prueba neuropsiquiátrica','Valoración psicológica para riesgo eléctrico','Test de fobias (acrofobia, claustrofobia)','Vulnerabilidad al estrés','Pruebas psicotécnicas','Psicología ocupacional','Test de olfato','Lectura de radiografías y ecografías'],
 'Laboratorio':['Hemograma IV','Hemograma V','Hemoglobina glicosilada','Hemoclasificación','Glicemia','Curva de tolerancia a la glucosa','Perfil lipídico','Colesterol total, HDL y LDL','Triglicéridos','Ácido úrico','Creatinina','BUN (nitrógeno ureico)','Transaminasas','Bilirrubinas','Parcial de orina','Urocultivo','Coprológico','Coprológico seriado','Coprocultivo','Helicobacter pylori en materia fecal','Frotis faríngeo','Cultivo faríngeo','KOH de uñas','KOH de piel','Baciloscopia','Prueba de tuberculina (Mantoux)','Prueba de embarazo','Serología VDRL','TSH y perfil tiroideo','Cortisol','Vitamina D','Ácido fólico','Antígeno prostático (PSA)','Colinesterasa sérica y eritrocitaria','Plomo en sangre','Cromo en sangre y orina','Arsénico en sangre','Cadmio en sangre','Ácido hipúrico','Ácido metilhipúrico','Ácido mucónico (benceno)','Carboxihemoglobina','Alcohol en sangre','Alcohol en aliento','Alcohol en saliva','Drogas de abuso','Cocaína confirmatoria en orina','Electrolitos (sodio, potasio, calcio, cloro)','Laboratorio a domicilio'],
 'Vacunación':['Vacuna hepatitis A','Vacuna hepatitis B','Vacuna hepatitis A + B','Vacuna tétanos','Vacuna DPT','Vacuna influenza','Vacuna fiebre amarilla','Vacuna fiebre tifoidea','Vacuna triple viral','Vacuna varicela','Vacuna meningococo','Vacunación a domicilio'],
@@ -396,6 +400,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})
     <option>Actividades de atención de la salud humana y de asistencia social</option>
     <option>Actividades artísticas, de entretenimiento y recreación</option>
     <option>Otras actividades de servicios</option>
+    <option>Profesional independiente o contratista</option>
     <option>No la sé / es una solicitud particular</option>
   </select>
   <label for="wf-from">¿Desde qué ciudad nos escribes?</label>
