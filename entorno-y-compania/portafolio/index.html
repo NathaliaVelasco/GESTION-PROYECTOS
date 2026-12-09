@@ -309,7 +309,8 @@ const packs=[
  {id:'confinados',i:'respiratoria',n:'Alturas y espacios confinados',d:'Para trabajos en alturas y espacios confinados.',l:['Examen médico ocupacional','Optometría','Audiometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Espirometría','Hemograma tipo IV']},
  {id:'alimentos',i:'nutricion',n:'Manipuladores de alimentos',d:'Personal que manipula alimentos.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico','Manejo médico antiparasitario']},
  {id:'generales',i:'proteccion',n:'Servicios generales y doméstico',d:'Aseo, servicios generales y servicio doméstico.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico']},
- {id:'independientes',i:'atencion',n:'Profesionales independientes',d:'Para contratistas y profesionales que trabajan por su cuenta.',l:['Examen médico ocupacional'],o:['Optometría','Audiometría','Énfasis cardiovascular'],m:'Hola, soy profesional independiente y quiero agendar mi examen médico ocupacional'}
+ {id:'independientes',i:'atencion',n:'Profesionales independientes',d:'Para contratistas y profesionales que trabajan por su cuenta.',l:['Examen médico ocupacional'],o:['Optometría','Audiometría','Énfasis cardiovascular'],m:'Hola, soy profesional independiente y quiero agendar mi examen médico ocupacional'},
+ {id:'prequirurgicos',i:'laboratorio',n:'Prequirúrgicos · pago particular',d:'Exámenes antes de una cirugía, según la orden de tu médico tratante. Se pagan de forma particular.',l:['Hemograma','Hemoclasificación','Glicemia','Creatinina y BUN','Parcial de orina','Electrocardiograma','Otros exámenes que indique la orden médica'],m:'Hola, necesito exámenes prequirúrgicos con pago particular. Tengo la orden médica'}
 ];
 const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 tabs.innerHTML=packs.map((p,k)=>`<button type="button" role="tab" id="t-${p.id}" aria-selected="${k?'false':'true'}" data-k="${k}"><img src="${ic(p.i)}" alt="">${p.n}</button>`).join('');
@@ -344,7 +345,7 @@ const faq=[['Laboratorio','¿Cuánto tardan los resultados?','La mayoría se ent
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[1]}</summary><small>${f[0]}</small><p>${f[2]}</p></details>`).join('');
 
 const cat={
-'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Examen para profesionales independientes','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina (con validación previa)'],
+'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Examen para profesionales independientes','Exámenes prequirúrgicos (pago particular)','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina (con validación previa)'],
 'Prueba complementaria':['Optometría','Visiometría','Tonometría','Test de colores (Ishihara)','Test de Farnsworth D-15','Campo visual','Audiometría tamiz','Audiometría tonal','Audiometría clínica','Logoaudiometría','Impedanciometría','Lavado de oído','Prueba de voz','Prueba de vértigo','Espirometría','Electrocardiograma','Prueba de esfuerzo','Prueba psicosensométrica','Prueba neuropsiquiátrica','Valoración psicológica para riesgo eléctrico','Test de fobias (acrofobia, claustrofobia)','Vulnerabilidad al estrés','Pruebas psicotécnicas','Psicología ocupacional','Test de olfato','Lectura de radiografías y ecografías'],
 'Laboratorio':['Hemograma IV','Hemograma V','Hemoglobina glicosilada','Hemoclasificación','Glicemia','Curva de tolerancia a la glucosa','Perfil lipídico','Colesterol total, HDL y LDL','Triglicéridos','Ácido úrico','Creatinina','BUN (nitrógeno ureico)','Transaminasas','Bilirrubinas','Parcial de orina','Urocultivo','Coprológico','Coprológico seriado','Coprocultivo','Helicobacter pylori en materia fecal','Frotis faríngeo','Cultivo faríngeo','KOH de uñas','KOH de piel','Baciloscopia','Prueba de tuberculina (Mantoux)','Prueba de embarazo','Serología VDRL','TSH y perfil tiroideo','Cortisol','Vitamina D','Ácido fólico','Antígeno prostático (PSA)','Colinesterasa sérica y eritrocitaria','Plomo en sangre','Cromo en sangre y orina','Arsénico en sangre','Cadmio en sangre','Ácido hipúrico','Ácido metilhipúrico','Ácido mucónico (benceno)','Carboxihemoglobina','Alcohol en sangre','Alcohol en aliento','Alcohol en saliva','Drogas de abuso','Cocaína confirmatoria en orina','Electrolitos (sodio, potasio, calcio, cloro)','Laboratorio a domicilio'],
 'Vacunación':['Vacuna hepatitis A','Vacuna hepatitis B','Vacuna hepatitis A + B','Vacuna tétanos','Vacuna DPT','Vacuna influenza','Vacuna fiebre amarilla','Vacuna fiebre tifoidea','Vacuna triple viral','Vacuna varicela','Vacuna meningococo','Vacunación a domicilio'],
@@ -385,6 +386,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})
   <h3 id="wf-t">Antes de escribirnos</h3>
   <p class="sub">Con estos datos te atendemos más rápido por WhatsApp.</p>
   <div class="svc" id="wf-svc"></div>
+  <div id="wf-actw">
   <label for="wf-act">Actividad económica principal de tu empresa</label>
   <select id="wf-act" required>
     <option value="">Elige una opción</option>
@@ -405,7 +407,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})
     <option>Otras actividades de servicios</option>
     <option>Profesional independiente o contratista</option>
     <option>No la sé / es una solicitud particular</option>
-  </select>
+  </select></div>
   <div id="wf-emp"><label for="wf-n">Cantidad total de colaboradores</label>
   <input id="wf-n" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej.: 45">
   <fieldset><legend>¿Necesitas otros paquetes o perfiles además de este?</legend><p class="hint">Opcional. Marca todos los que apliquen.</p>
@@ -426,8 +428,8 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})
 const wf=document.getElementById('wf'),f=document.getElementById('wf-f'),act=document.getElementById('wf-act'),from=document.getElementById('wf-from'),to=document.getElementById('wf-to'),same=document.getElementById('wf-same'),err=document.getElementById('wf-err'),go=document.getElementById('wf-go'),svc=document.getElementById('wf-svc');
 let target=null,last=null;
 const emp=document.getElementById('wf-emp'),num=document.getElementById('wf-n'),pks=document.getElementById('wf-pks'),otro=document.getElementById('wf-otro');
-const IND='Profesional independiente o contratista';let indep=false;
-const setInd=()=>{const on=indep||act.value===IND;emp.style.display=on?'none':'';};
+const IND='Profesional independiente o contratista';let indep=false,part=false;const actw=document.getElementById('wf-actw');
+const setInd=()=>{const on=part||indep||act.value===IND;emp.style.display=on?'none':'';actw.style.display=part?'none':'';};
 act.addEventListener('change',setInd);
 try{const s=JSON.parse(localStorage.getItem('eyc-wa')||'{}');if(s.a)act.value=s.a;if(s.f)from.value=s.f;if(s.t)to.value=s.t}catch(_){}
 same.addEventListener('change',()=>{if(same.checked)to.value=from.value;to.disabled=same.checked});
@@ -437,11 +439,11 @@ document.addEventListener('click',e=>{
   e.preventDefault();target=a.href;last=a;
   const msg=decodeURIComponent((target.split('text=')[1]||'').replace(/\+/g,' '));
   svc.textContent=msg||'Solicitud por WhatsApp';go.style.display='none';err.textContent='';
-  indep=/profesional independiente/i.test(msg);
-  const names=[...document.querySelectorAll('#tabs button')].map(b=>b.textContent.trim()).filter(n=>n&&!/independientes/i.test(n)&&!msg.includes(n));
+  indep=/profesional independiente/i.test(msg);part=/pago particular/i.test(msg);
+  const names=[...document.querySelectorAll('#tabs button')].map(b=>b.textContent.trim()).filter(n=>n&&!/independientes|particular/i.test(n)&&!msg.includes(n));
   pks.innerHTML=names.map(n=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=n;l.append(i,' '+n);return l.outerHTML}).join('');
   otro.value='';setInd();
-  wf.classList.add('on');(act.value?from:act).focus();
+  wf.classList.add('on');(part||act.value?from:act).focus();
 });
 const close=()=>{wf.classList.remove('on');last&&last.focus()};
 document.getElementById('wf-c').addEventListener('click',close);
@@ -450,11 +452,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wf.classList.contai
 f.addEventListener('submit',e=>{
   e.preventDefault();
   if(same.checked)to.value=from.value;
-  const isInd=indep||act.value===IND;
-  if(!act.value||!from.value.trim()||!to.value.trim()||(!isInd&&!(+num.value>=1))){err.textContent=isInd?'Completa los tres datos para continuar.':'Completa los datos marcados para continuar, incluida la cantidad de colaboradores.';return}
+  const isInd=part||indep||act.value===IND;
+  if((!part&&!act.value)||!from.value.trim()||!to.value.trim()||(!isInd&&!(+num.value>=1))){err.textContent=isInd?'Completa los tres datos para continuar.':'Completa los datos marcados para continuar, incluida la cantidad de colaboradores.';return}
   try{localStorage.setItem('eyc-wa',JSON.stringify({a:act.value,f:from.value.trim(),t:to.value.trim()}))}catch(_){}
   const [base,q]=target.split('?text=');const msg=decodeURIComponent(q||'');
-  let full=msg+'\n\nActividad económica: '+act.value;
+  let full=msg+'\n'+(part?'':'\nActividad económica: '+act.value);
   if(!isInd){full+='\nTotal de colaboradores: '+Math.round(+num.value);
     const extra=[...pks.querySelectorAll('input:checked')].map(i=>i.value);if(otro.value.trim())extra.push(otro.value.trim());
     if(extra.length)full+='\nTambién necesito: '+extra.join(', ');}
