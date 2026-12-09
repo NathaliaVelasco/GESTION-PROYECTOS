@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portafolio de servicios · Entorno y Compañía</title>
+<meta name="description" content="Portafolio de servicios de Entorno y Compañía, IPS especializada en Seguridad y Salud en el Trabajo desde 1997.">
+<link rel="icon" href="img/simbolo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rigurosa y cercana (el Cuidador con rasgos del Sabio); tuteo cálido, una idea por frase.
+   IDEA: la recepción de la IPS: tres puertas según la necesidad y un mostrador de pedidos rápidos.
+   PICTURE: fotografía propia de la marca con los iconos oficiales flotando sobre ella.
+   COLOUR and TYPE: blanco hueso de fondo, azul pizarra domina, turquesa soporte, verde esmeralda en las acciones; Lato.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1180px, se apila bajo 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F7,#0b1f27);--soft:light-dark(#ffffff,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#2C4B5B,#8cc3d3);--tq:light-dark(#0D627B,#6cc0d6);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f);--agua:#E6F1EE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}img{height:auto;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(30px,3.8vw,44px);font-weight:900;color:var(--az)}h3{font-size:20px;font-weight:700;color:var(--az)}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}.lead{font-size:19px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:700 16px Lato,Arial,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.wa{background:#129365;color:#fff}.btn.ghost{border-color:currentColor;color:var(--tq);background:none}
+.ico{width:76px;height:76px;flex:none}.ico.s{width:56px;height:56px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #129365;outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.top img{height:44px;width:auto}.logo-d{display:none}
+:root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none}:root:not([data-theme=light]) .logo-d{display:block}}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}.nav a{color:var(--az);text-decoration:none;font-weight:700;font-size:15px;padding:8px 2px}.nav a:hover{color:var(--ve)}
+.top .btn{min-height:42px;padding:8px 18px;font-size:15px}
+@media(max-width:960px){.nav{display:none}.top .btn{margin-left:auto}.top img{height:36px}}
+</style>
+<header class="top"><div class="in">
+  <img class="logo-l" src="img/logo-h.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44">
+  <img class="logo-d" src="img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44">
+  <nav class="nav" aria-label="Secciones"><a href="#evaluar">Evaluar</a><a href="#paquetes">Paquetes por cargo</a><a href="#cumplir">SG-SST</a><a href="#huoli">Huoli</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn wa" data-wa="Hola, quiero información sobre sus servicios." href="#contacto">Escríbenos</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(120deg,#2C4B5B 0%,#0F6576 50%,#129365 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;position:relative}
+.hero .wm{position:absolute;right:-8vw;bottom:-14vw;width:min(54vw,640px);opacity:.1;filter:brightness(0) invert(1)}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:900}.hero .lead{color:#dcefea}.hero .btn.ghost{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.shot{position:relative;margin:10px 30px 30px 10px}.shot>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:36px;display:block;box-shadow:0 24px 60px rgba(5,30,40,.35)}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#2C4B5B;border-radius:999px;padding:6px 18px 6px 6px;font-weight:900;font-size:15px;box-shadow:0 10px 30px rgba(5,30,40,.25)}
+.float img{width:52px;height:52px}.f1{left:-18px;top:12%}.f2{right:-24px;top:46%}.f3{left:8%;bottom:-22px}
+.hero .stats{align-items:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:18px;overflow:hidden;margin-top:clamp(36px,5vw,56px);position:relative}
+.stats div{background:#1d5866;padding:18px 20px}.stats b{display:block;font-size:clamp(26px,3vw,36px);font-weight:900;white-space:nowrap}.stats span{font-size:14px;color:#d4ebe6}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:460px}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.float{font-size:13px;padding:4px 12px 4px 4px}.float img{width:36px;height:36px}.f1{left:-8px;top:6%}.f2{right:-8px;top:auto;bottom:22%}.f3{left:10%;bottom:-16px}}
+</style>
+<section class="band hero">
+<img class="wm" src="img/simbolo.webp" alt="">
+<div class="wrap">
+  <div>
+    <h1>Seguridad y Salud en el Trabajo con calidad técnica y calidez humana</h1>
+    <p class="lead">IPS especializada en SST desde 1997. Evaluamos, acompañamos y cuidamos a la gente de tu empresa, con un enfoque integral apoyado en la Medicina de Estilo de Vida.</p>
+    <div class="cta"><a class="btn wa" data-wa="Hola, quiero cotizar exámenes médicos ocupacionales." href="#contacto">Cotizar por WhatsApp</a><a class="btn ghost" href="#buscar">Buscar un examen</a></div>
+  </div>
+  <div class="shot">
+    <img src="img/foto-2.webp" alt="Médica ocupacional evaluando a un trabajador en el centro médico" width="554" height="554">
+    <span class="float f1"><img src="img/i-evaluacion.webp" alt="">Evaluación ocupacional</span>
+    <span class="float f2"><img src="img/i-laboratorio.webp" alt="">Laboratorio clínico</span>
+    <span class="float f3"><img src="img/i-mev.webp" alt="">Medicina de estilo de vida</span>
+  </div>
+</div>
+<div class="wrap stats" aria-label="Indicadores del último año">
+  <div><b>29 años</b><span>de experiencia en SST</span></div><div><b>68</b><span>ciudades y municipios con cobertura</span></div>
+  <div><b>97 %</b><span>de clientes satisfechos</span></div><div><b>98 %</b><span>de usuarios recomiendan la IPS</span></div>
+  <div><b>49.500+</b><span>servicios prestados</span></div><div><b>12.500+</b><span>usuarios atendidos</span></div>
+  <div><b>11.100</b><span>horas de asesoría</span></div><div><b>★ 4,3</b><span>calificación en Google</span></div>
+</div></section>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.door{display:flex;gap:18px;align-items:center;padding:22px;border-radius:22px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s}
+.door:hover{transform:translateY(-3px)}.door b{display:block;font-size:22px;font-weight:900;color:var(--az)}.door span{color:var(--mut);font-size:15.5px}
+.door.hu{background:linear-gradient(120deg,#0F6576,#129365);color:#fff;border:0}.door.hu b,.door.hu span{color:#fff}
+@media(max-width:860px){.doors{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap doors">
+  <a class="door" href="#evaluar"><img class="ico" src="img/i-evaluacion.webp" alt=""><div><b>Evaluar a tu gente</b><span>Exámenes, pruebas, laboratorio y vacunas. Pídelos por WhatsApp.</span></div></a>
+  <a class="door" href="#cumplir"><img class="ico" src="img/i-seguimiento.webp" alt=""><div><b>Cumplir y prevenir</b><span>Asesoría y capacitación en SG-SST con un asesor.</span></div></a>
+  <a class="door hu" href="#huoli"><img class="ico" src="img/i-mev.webp" alt=""><div><b>Transformar el bienestar</b><span>Huoli, nuestro programa premium de estilo de vida.</span></div></a>
+</div></section>
+
+<style>
+.finder .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px)}
+.search{position:relative;display:block}.search input{width:100%;font:inherit;font-size:17px;padding:15px 16px 15px 48px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.search svg{position:absolute;left:16px;top:17px;color:var(--tq)}
+#res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;max-height:340px;overflow:auto}
+#res li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#res small{color:var(--mut);font-size:13px}#res a{color:var(--ve);font-weight:700;white-space:nowrap;text-decoration:none;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--soft);color:var(--az);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+@media(max-width:860px){.finder .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band finder" id="buscar"><div class="wrap">
+  <div><h2>¿Qué necesitas hoy?</h2><p class="lead">Escribe el examen, la prueba o el servicio. Si es una solicitud puntual, pídela de inmediato por WhatsApp; si es un proyecto para tu empresa, te asignamos un asesor.</p>
+    <div class="chips" aria-label="Búsquedas frecuentes"><button type="button">Ingreso</button><button type="button">Alturas</button><button type="button">Alcohol</button><button type="button">Audiometría</button><button type="button">Domicilio</button><button type="button">Vacuna</button><button type="button">Profesiograma</button></div></div>
+  <div><label class="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Ej.: perfil lipídico, espirometría, examen de retiro…" autocomplete="off" aria-label="Buscar servicio"></label>
+    <ul id="res" aria-live="polite"></ul></div>
+</div></section>
+
+<style>
+#evaluar{background:var(--soft)}
+.door-h{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.door-h h2{margin:0}
+.tag{font-size:14px;font-weight:700;color:#0c6b48;background:#dff3ea;padding:5px 14px;border-radius:999px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.types span{border:1.5px solid var(--tq);color:var(--tq);border-radius:999px;padding:6px 15px;font-weight:700;font-size:15px}
+.caps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+.caps div{text-align:center;font-weight:700;color:var(--az);font-size:15px}.caps img{width:96px;height:96px;display:block;margin:0 auto 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);display:flex;flex-direction:column}
+.card .ico{margin-bottom:12px}.card p{color:var(--mut);margin:0 0 12px}.card ul{margin:0 0 16px;padding-left:18px}.card li{margin:3px 0}
+.card .more{margin-top:auto;color:var(--ve);font-weight:700;text-decoration:none}
+@media(max-width:860px){.caps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="evaluar"><div class="wrap">
+  <div class="door-h"><h2>Evaluar a tu gente</h2><span class="tag">Solicitud rápida por WhatsApp</span></div>
+  <p class="lead">Exámenes médicos ocupacionales con énfasis osteomuscular siempre incluido, historia clínica sistematizada y lectura de resultados durante la valoración.</p>
+  <div class="types" aria-label="Tipos de examen ocupacional"><span>Preingreso</span><span>Periódico</span><span>Cambio ocupacional</span><span>Post-incapacidad</span><span>Retorno laboral</span><span>Seguimiento a recomendaciones</span><span>Egreso</span></div>
+  <div class="caps" aria-label="Capacidades que evaluamos">
+    <div><img src="img/i-visual.webp" alt="">Visual</div><div><img src="img/i-auditiva.webp" alt="">Auditiva</div><div><img src="img/i-respiratoria.webp" alt="">Respiratoria</div>
+    <div><img src="img/i-cardio.webp" alt="">Cardiorrespiratoria</div><div><img src="img/i-osteo.webp" alt="">Osteomuscular</div><div><img src="img/i-mental.webp" alt="">Salud mental</div>
+  </div>
+  <div class="grid" id="evalcards"></div>
+</div></section>
+
+<style>
+.pk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:26px}
+.tabs{display:flex;flex-direction:column;gap:8px}.tabs button{display:flex;align-items:center;gap:12px;font:inherit;text-align:left;padding:8px 16px 8px 8px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--az);font-weight:700;cursor:pointer;min-height:56px}
+.tabs button img{width:44px;height:44px;flex:none}
+.tabs button[aria-selected=true]{background:#0D627B;color:#fff;border-color:#0D627B}
+.panel{background:var(--soft);border-radius:24px;padding:clamp(22px,3vw,34px);border:1px solid var(--line)}
+.panel .ph{display:flex;gap:16px;align-items:center;margin-bottom:6px}.panel h3{font-size:28px;margin:0}
+.panel ol{columns:2;column-gap:28px;padding-left:20px;margin:16px 0 24px}.panel li{break-inside:avoid;margin:4px 0}
+.note{font-size:15px;color:var(--mut);margin-top:18px}
+@media(max-width:760px){.pk{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:none;scroll-snap-align:start}.panel ol{columns:1}}
+</style>
+<section class="band" id="paquetes"><div class="wrap">
+  <div class="door-h"><h2>Paquetes por cargo</h2><span class="tag">Listos para pedir</span></div>
+  <p class="lead">Elige el cargo y mira lo que incluye la evaluación. Cada paquete se ajusta al profesiograma de tu empresa.</p>
+  <div class="pk"><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></div>
+  <p class="note">¿Tu cargo no está aquí? También evaluamos con énfasis en riesgo eléctrico, riesgo químico, sector educación y otros. Armamos el paquete a partir del profesiograma.</p>
+</div></section>
+
+<style>
+#modalidades{background:var(--soft)}
+.modw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.modw>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0 120px 32px 32px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.mod{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mod h3{margin:2px 0 4px}.mod p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:860px){.modw{grid-template-columns:1fr}.modw>img{max-height:380px;aspect-ratio:auto}}@media(max-width:540px){.mods{grid-template-columns:1fr}}
+</style>
+<section class="band" id="modalidades"><div class="wrap modw">
+  <img src="img/foto-3.webp" alt="Profesional del centro médico tomando medidas a una trabajadora" width="554" height="554" >
+  <div><h2>Donde lo necesites</h2><p class="lead">Centro médico en el norte de Bogotá y red de aliados con cobertura en 68 ciudades y municipios.</p>
+  <div class="mods">
+    <div class="mod"><img class="ico s" src="img/i-atencion.webp" alt=""><div><h3>En sede</h3><p>Laboratorio en las mismas instalaciones: no tienes que ir a una segunda sede.</p></div></div>
+    <div class="mod"><img class="ico s" src="img/i-evaluacion.webp" alt=""><div><h3>Extramural</h3><p>Llevamos consultorios y equipos a tu empresa. Se requiere un espacio privado con lavamanos y baño cercano.</p></div></div>
+    <div class="mod"><img class="ico s" src="img/i-laboratorio.webp" alt=""><div><h3>A domicilio</h3><p>Toma de muestras y vacunación en casa u oficina, para empresas y particulares.</p></div></div>
+    <div class="mod"><img class="ico s" src="img/i-seguimiento.webp" alt=""><div><h3>Telemedicina</h3><p>Valoración virtual para cargos de bajo riesgo, seguimiento a recomendaciones y psicología ocupacional.</p></div></div>
+  </div></div>
+</div></section>
+
+<style>
+#cumplir{background:#2C4B5B;color:#e6f1f1;position:relative;overflow:hidden}#cumplir h2{color:#fff}#cumplir .lead{color:#c3d8dc}
+.cumw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:end}
+.cumw>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+#cumplir .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#eef6f5}#cumplir .card h3{color:#fff}#cumplir .card p{color:#c3d8dc}
+#sstcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.cumw{grid-template-columns:1fr}#sstcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#sstcards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cumplir"><div class="wrap">
+  <div class="cumw"><div><div class="door-h"><h2>Cumplir y prevenir</h2><span class="tag">Con un asesor</span></div>
+  <p class="lead">Asesoría y capacitación para implementar y fortalecer el SG-SST. Decidir bien también es prevenir: articulamos el profesiograma y la realidad operativa con criterio clínico y normativo.</p></div>
+  <img src="img/foto-5.webp" alt="Capacitación en SST con un grupo de trabajadores" width="554" height="554" ></div>
+  <div class="grid" id="sstcards"></div>
+  <div class="cta"><a class="btn wa" data-wa="Hola, quiero agendar una conversación con un asesor sobre el SG-SST de mi empresa." href="#contacto">Hablar con un asesor</a></div>
+</div></section>
+
+<style>
+#huoli{background:linear-gradient(165deg,#0F6576,#0d4d45 55%,#129365);color:#eef6ef;position:relative;overflow:hidden}
+.hw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hw>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:10px solid rgba(255,255,255,.18)}
+#huoli h2{color:#fff;font-weight:300;font-size:clamp(34px,4.6vw,54px)}#huoli h2 b{font-weight:900}#huoli .lead{color:#d2e9e0}
+.pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
+.pillars div{text-align:center;font-size:14px;font-weight:700;color:#fff}.pillars img{width:78px;height:78px;display:block;margin:0 auto 6px}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.hl article{border:1px solid rgba(220,240,230,.3);border-radius:24px;padding:26px;background:rgba(255,255,255,.07);display:flex;flex-direction:column}
+.hl .ico{margin-bottom:10px}.hl small{color:#a9ecc6;font-weight:700;font-size:14px}.hl h3{font-size:26px;font-weight:900;margin:4px 0 10px;color:#fff}
+.hl p{color:#d2e9e0;margin:0 0 12px}.hl ul{padding-left:18px;margin:0 0 18px;color:#eef6ef}.hl .btn{margin-top:auto;align-self:flex-start;background:#fff;color:#0D627B}
+@media(max-width:900px){.hw{grid-template-columns:1fr}.hw>img{max-width:340px}.hl{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="huoli"><div class="wrap">
+  <div class="hw"><div>
+    <h2><b>Huoli</b> · Medicina de Estilo de Vida</h2>
+    <p class="lead">Nuestro programa premium. La evolución del chequeo médico tradicional: diagnóstico clínico, plan a tu medida y acompañamiento de expertos para transformar hábitos de forma sostenible.</p>
+    <div class="pillars" aria-label="Los 6 pilares">
+      <div><img src="img/i-alimentacion.webp" alt="">Alimentación</div><div><img src="img/i-actividad.webp" alt="">Actividad física</div><div><img src="img/i-sueno.webp" alt="">Sueño</div>
+      <div><img src="img/i-estres.webp" alt="">Manejo del estrés</div><div><img src="img/i-proteccion.webp" alt="">Evitar tóxicos</div><div><img src="img/i-social.webp" alt="">Conexiones sociales</div>
+    </div></div>
+    <img src="img/foto-6.webp" alt="Grupo en una experiencia de bienestar al aire libre" width="554" height="554" >
+  </div>
+  <div class="hl">
+    <article><img class="ico" src="img/i-mev.webp" alt=""><small>Atención individual</small><h3>Huoli Care</h3><p>Chequeo médico de estilo de vida, diagnóstico personalizado y un plan de acción realista con seguimiento clínico.</p>
+      <ul><li>Medicina de estilo de vida y medicina familiar</li><li>Brain Mapping, neurofeedback y neuropsicología aplicada</li><li>Médico del deporte, nutrición y valoración física funcional</li><li>Experiencias: medicina culinaria, Feldenkrais, yoga, pilates</li></ul>
+      <a class="btn" data-wa="Hola, quiero conocer Huoli Care." href="#contacto">Agendar valoración</a></article>
+    <article><img class="ico" src="img/i-bienestar.webp" alt=""><small>Programas para empresas</small><h3>Huoli Wellbeing</h3><p>Empieza con un diagnóstico de tu organización como facilitadora de hábitos saludables: riesgo psicosocial, clima y retención.</p>
+      <ul><li>Diagnóstico de estilos de vida de los colaboradores</li><li>Intervenciones grupales, retos y gamificación</li><li>Red de apoyo en plataforma digital con profesionales</li><li>Seguimiento de participación, hábitos y ausentismo</li></ul>
+      <a class="btn" data-wa="Hola, quiero conocer Huoli Wellbeing para mi empresa." href="#contacto">Diseñar el programa</a></article>
+    <article><img class="ico" src="img/i-nutricion.webp" alt=""><small>Bienestar para familias</small><h3>Huoli Family</h3><p>Acompañamiento interdisciplinario para que el hogar sea motor de salud, convivencia y menos estrés.</p>
+      <ul><li>Consejería con médico de estilo de vida, nutricionista, deportólogo y psicóloga</li><li>Sesiones de seguimiento</li><li>Clases de culinaria consciente</li></ul>
+      <a class="btn" data-wa="Hola, quiero conocer Huoli Family." href="#contacto">Conocer Huoli Family</a></article>
+  </div>
+</div></section>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.flip{position:relative;min-height:220px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left;perspective:900px}
+.flip>div{position:absolute;inset:0;border-radius:20px;padding:22px;backface-visibility:hidden;transition:transform .5s;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:var(--soft);border:1px solid var(--line)}.flip .f b{font-size:14px;color:var(--ve)}.flip .f h3{font-size:22px;margin-top:6px}
+.flip .r{background:#0D627B;color:#fff;transform:rotateY(180deg)}.flip .r h3{font-size:19px;color:#fff}.flip .r p{margin:0;font-size:15.5px}
+.flip[aria-pressed=true] .f{transform:rotateY(-180deg)}.flip[aria-pressed=true] .r{transform:rotateY(0)}
+@media(max-width:900px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.flips{grid-template-columns:1fr}}
+</style>
+<section class="band" id="diferenciales"><div class="wrap">
+  <h2>Por qué Entorno y Compañía</h2><p class="lead">Toca cada tarjeta para conocer el principio que la respalda.</p>
+  <div class="flips" id="flips"></div>
+</div></section>
+
+<style>
+#preguntas{background:var(--soft)}.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:22px;align-items:start}
+details{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 18px}summary{cursor:pointer;font-weight:700;padding:15px 0;color:var(--az)}
+details p{margin:0 0 16px;color:var(--mut)}details small{display:block;color:var(--ve);font-weight:700;font-size:13px;margin-top:-6px;margin-bottom:8px}
+@media(max-width:800px){.faq{grid-template-columns:1fr}}
+</style>
+<section class="band" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2><div class="faq" id="faq"></div>
+</div></section>
+
+<style>
+#contacto .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.clients span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--az)}
+.contact{background:linear-gradient(135deg,#2C4B5B,#0D627B);color:#fff;border-radius:24px;padding:28px}.contact h3{font-size:26px;color:#fff}.contact p{margin:6px 0}.contact a:not(.btn){color:#fff}
+.contact .btn{margin-top:16px;width:100%;justify-content:center}.contact .btn.ghost{color:#fff;margin-top:10px}
+@media(max-width:860px){#contacto .wrap{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line);text-align:center}
+</style>
+<section class="band" id="contacto"><div class="wrap">
+  <div><h2>Empresas que confían en nosotros</h2><p class="lead">Acompañamos organizaciones de salud, educación, industria, servicios financieros y más.</p>
+    <div class="clients"><span>Icfes</span><span>Servioptica</span><span>Enaex</span><span>Fiduagraria</span><span>Delima Marsh</span></div></div>
+  <div class="contact"><h3>Hablemos</h3>
+    <p>Centro médico: Transversal 59 # 106-12, Bogotá</p>
+    <p>Correo: <a href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@entornoycia.co</a></p>
+    <p>WhatsApp: <span id="watxt"></span></p>
+    <a class="btn wa" data-wa="Hola, quiero información sobre sus servicios." href="#contacto">Escribir por WhatsApp</a>
+    <a class="btn ghost" href="https://entornoycia.co/">Certificados y citas en entornoycia.co</a></div>
+</div></section>
+<footer>ENTORNO Y COMPAÑÍA · La IPS de las Buenas Empresas · Seguridad y Salud en el Trabajo desde 1997 · Cobertura en 68 ciudades y municipios</footer>
+
+<script>
+{
+const WA='573107648037';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`img/i-${n}.webp`;
+document.getElementById('watxt').textContent='+57 '+WA.slice(2,5)+' '+WA.slice(5,8)+' '+WA.slice(8);
+
+const evalCards=[
+ {i:'evaluacion',t:'Examen médico ocupacional',p:'Concepto de aptitud según los riesgos del cargo, con recomendaciones y restricciones cuando aplican.',l:['Énfasis: administrativo, conductor, alturas, espacios confinados, riesgo eléctrico, manipulador de alimentos, riesgo químico, sector educación','Anexos: cardiovascular, dermatológico, respiratorio, osteomuscular, neurológico, visual, auditivo'],w:'Hola, quiero agendar un examen médico ocupacional.'},
+ {i:'visual',t:'Pruebas complementarias',p:'Según el perfil del cargo, en la misma visita.',l:['Visual: optometría, visiometría, tonometría, test de colores','Auditiva: audiometría tamiz y tonal, prueba de voz, vértigo','Cardiorrespiratoria: espirometría, electrocardiograma, prueba de esfuerzo','Psicología: psicosensométrica, psicotécnicas, estrés, fobias'],w:'Hola, quiero cotizar pruebas complementarias (optometría, audiometría, espirometría u otras).'},
+ {i:'laboratorio',t:'Laboratorio clínico',p:'La mayoría de resultados en 4 horas; alcohol en sangre en 24 horas y cultivos en 3 días.',l:['Hematología, química sanguínea, orina y coprológicos','Pruebas hormonales y de tiroides','Toxicológicos: alcohol y sustancias psicoactivas','Metales pesados e indicadores biológicos de exposición'],w:'Hola, quiero solicitar exámenes de laboratorio.'},
+ {i:'proteccion',t:'Vacunación para adultos',p:'Esquemas según la matriz de riesgos, la edad y el sector de tu empresa.',l:['Hepatitis A y B, tétanos, DPT, influenza','Fiebre amarilla y fiebre tifoidea para zonas endémicas o viajes','Triple viral, meningococo, neumococo, herpes zóster'],w:'Hola, quiero información sobre vacunación para adultos.'}
+];
+document.getElementById('evalcards').innerHTML=evalCards.map(c=>`<article class="card"><img class="ico" src="${ic(c.i)}" alt=""><h3>${c.t}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" data-wa="${esc(c.w)}" href="#contacto">Pedir por WhatsApp →</a></article>`).join('');
+
+const sst=[
+ {i:'seguimiento',t:'Implementación del SG-SST',p:'Diagnóstico, plan de trabajo, indicadores y auditorías para reportar con éxito los estándares mínimos.',l:['Matriz legal y política','Manual, indicadores y auditoría SG-SST','Proveedores y contratistas']},
+ {i:'cardio',t:'Medicina preventiva y del trabajo',p:'Programas que identifican y mitigan riesgos antes de que afecten la salud.',l:['Profesiogramas y diagnósticos de salud','Sistemas de vigilancia epidemiológica','Control de ausentismo y batería de riesgo psicosocial']},
+ {i:'respiratoria',t:'Higiene industrial',p:'Identificación, evaluación y control de factores ambientales.',l:['Sonometrías, iluminación y temperaturas','Material particulado, gases y vapores','Riesgo químico y estudios ergonómicos']},
+ {i:'proteccion',t:'Seguridad industrial',p:'Menos accidentalidad y respuesta eficiente ante emergencias.',l:['Matriz de peligros e inspecciones','Investigación de accidentes de trabajo','Planes de emergencia, brigadas y seguridad vial']},
+ {i:'social',t:'Comités COPASST y COCOLAB',p:'Conformación, capacitación y prevención del acoso laboral y sexual según la Ley 2365 de 2024.',l:['Funciones del COPASST','Comité de convivencia laboral','Investigación de accidentes para el comité']},
+ {i:'educacion',t:'Educación para el autocuidado',p:'Capacitaciones que se vuelven hábitos seguros.',l:['Conservación auditiva, visual y de voz','Higiene postural y pausas activas','Manejo del estrés, sueño y salud mental']}
+];
+document.getElementById('sstcards').innerHTML=sst.map(c=>`<article class="card"><img class="ico" src="${ic(c.i)}" alt=""><h3>${c.t}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const packs=[
+ {id:'administrativo',i:'mental',n:'Administrativo',d:'Cargos de oficina y directivos.',l:['Examen médico ocupacional','Optometría','Audiometría','Valoración de riesgo cardiovascular para directivos','Prueba psicosocial de vulnerabilidad al estrés']},
+ {id:'conductores',i:'visual',n:'Conductores',d:'Conductores y operadores de vehículos.',l:['Examen médico ocupacional','Optometría','Prueba psicosensométrica','Audiometría']},
+ {id:'alturas-basico',i:'osteo',n:'Trabajo en alturas · básico',d:'Plan básico para trabajo en alturas.',l:['Examen médico ocupacional','Optometría','Audiometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Hemograma tipo IV']},
+ {id:'alturas-recomendado',i:'cardio',n:'Trabajo en alturas · recomendado',d:'Evaluación ampliada con función cardiorrespiratoria.',l:['Examen médico ocupacional','Optometría','Audiometría','Espirometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Hemograma tipo IV','Electrocardiograma']},
+ {id:'confinados',i:'respiratoria',n:'Alturas y espacios confinados',d:'Para trabajos en alturas y espacios confinados.',l:['Examen médico ocupacional','Optometría','Audiometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Espirometría','Hemograma tipo IV']},
+ {id:'alimentos',i:'nutricion',n:'Manipuladores de alimentos',d:'Personal que manipula alimentos.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico','Manejo médico antiparasitario']},
+ {id:'generales',i:'proteccion',n:'Servicios generales y doméstico',d:'Aseo, servicios generales y servicio doméstico.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico']}
+];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=packs.map((p,k)=>`<button type="button" role="tab" id="t-${p.id}" aria-selected="${k?'false':'true'}" data-k="${k}"><img src="${ic(p.i)}" alt="">${p.n}</button>`).join('');
+function showPack(k){const p=packs[k];tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==k));
+ panel.innerHTML=`<div class="ph"><img class="ico" src="${ic(p.i)}" alt=""><h3>${p.n}</h3></div><p style="margin:0;color:var(--mut)">${p.d} Incluye:</p><ol>${p.l.map(x=>`<li>${x}</li>`).join('')}</ol><a class="btn wa" href="${waLink('Hola, quiero cotizar el paquete '+p.n+' para ___ trabajadores.')}">Pedir este paquete</a>`;}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPack(+b.dataset.k)});
+tabs.addEventListener('keydown',e=>{const c=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')=='true');let n=null;if(e.key=='ArrowDown'||e.key=='ArrowRight')n=(c+1)%packs.length;if(e.key=='ArrowUp'||e.key=='ArrowLeft')n=(c-1+packs.length)%packs.length;if(n!==null){e.preventDefault();showPack(n);tabs.children[n].focus()}});
+const h0=packs.findIndex(p=>'#'+p.id==location.hash);showPack(h0<0?0:h0);
+if(h0>=0)document.getElementById('paquetes').scrollIntoView();
+
+const flips=[['Acompañamiento continuo y cercano','No atendemos casos, acompañamos procesos.','Contacto directo y seguimiento permanente, entendiendo la realidad de cada empresa y de cada trabajador.'],
+['Soporte técnico para decisiones en SST','Decidir bien también es prevenir.','Articulamos el profesiograma y la realidad operativa con criterio clínico, normativo y preventivo.'],
+['Equipo profesional experto','La experiencia que permanece.','Un equipo altamente calificado que da continuidad, coherencia técnica y conocimiento profundo de cada empresa.'],
+['Trayectoria que genera confianza','29 años respaldando una SST responsable.','Gestión rigurosa del riesgo y tranquilidad jurídica, con solidez técnica y ética profesional.'],
+['Modelo integral de salud laboral','De la norma al autocuidado.','Integramos exámenes, diagnósticos empresariales y programas de hábitos saludables, en línea con la OMS y la OIT.'],
+['Ausentismo y salud mental','El ausentismo también se origina fuera del puesto.','Abordamos la salud mental y los hábitos de vida como factores clave de la capacidad laboral.']];
+document.getElementById('flips').innerHTML=flips.map((f,k)=>`<button type="button" class="flip" aria-pressed="false"><div class="f"><b>${k+1} de 6</b><h3>${f[0]}</h3></div><div class="r"><h3>${f[1]}</h3><p>${f[2]}</p></div></button>`).join('');
+document.getElementById('flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true')});
+
+const faq=[['Laboratorio','¿Cuánto tardan los resultados?','La mayoría se entregan en 4 horas. Alcohol en sangre sale a las 24 horas y las pruebas con cultivo en 3 días.'],
+['Laboratorio','¿Pueden tomar las muestras en la empresa o en casa?','Sí. Puedes venir al laboratorio, pedir una jornada en tu empresa o la toma de muestras a domicilio.'],
+['Exámenes','¿Qué es el concepto de aptitud laboral?','Es el resultado de la evaluación: indica si el trabajador puede cumplir las demandas del cargo, con recomendaciones, restricciones, su temporalidad y si requiere seguimiento.'],
+['Exámenes','¿Qué diferencia hay entre post-incapacidad y retorno laboral?','Post-incapacidad aplica al terminar una incapacidad de 30 días o más. Retorno o reincorporación aplica tras una ausencia de 90 días o más por causas no médicas.'],
+['Exámenes','¿Los exámenes se adaptan al cargo?','Sí. Cada evaluación tiene en cuenta el perfil del cargo, sus factores de riesgo y la normativa vigente.'],
+['Telemedicina','¿La valoración virtual tiene la misma validez?','Sí, cuando se hace bajo los protocolos establecidos y en casos donde la evaluación virtual es adecuada, como cargos de bajo riesgo sin pruebas presenciales.'],
+['Extramural','¿Qué necesita mi empresa para una jornada extramural?','Un espacio privado con lavamanos y baño cercano, espacios independientes por servicio y, para audiometría, un lugar aislado del ruido.'],
+['Vacunación','¿Cómo se define qué vacunas necesita mi empresa?','Analizamos la matriz de riesgos, la edad de la población, el sector económico y los sistemas de vigilancia epidemiológica.'],
+['SG-SST','¿Mi empresa está obligada a tener SG-SST?','Sí. En Colombia todas las empresas deben implementarlo según la Ley 1562 de 2012, el Decreto 1072 de 2015 y la Resolución 0312 de 2019.'],
+['Huoli','¿Huoli solo atiende personas enfermas?','No. Muchas personas llegan para prevenir, mejorar su energía y construir hábitos que sostengan su calidad de vida.']];
+document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[1]}</summary><small>${f[0]}</small><p>${f[2]}</p></details>`).join('');
+
+const cat={
+'Examen ocupacional':['Examen de preingreso','Examen periódico','Examen por cambio ocupacional','Examen post-incapacidad','Examen de retorno laboral','Seguimiento a recomendaciones','Examen de egreso o retiro','Énfasis en trabajo en alturas','Énfasis en espacios confinados','Énfasis en riesgo eléctrico','Énfasis en riesgo químico','Énfasis osteomuscular','Énfasis cardiovascular','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico','Valoración por fisioterapia','Valoración por nutrición','Examen médico ocupacional por telemedicina'],
+'Prueba complementaria':['Optometría','Visiometría','Tonometría','Test de colores (Ishihara)','Test de Farnsworth D-15','Campo visual','Audiometría tamiz','Audiometría tonal','Audiometría clínica','Logoaudiometría','Impedanciometría','Lavado de oído','Prueba de voz','Prueba de vértigo','Espirometría','Electrocardiograma','Prueba de esfuerzo','Prueba psicosensométrica','Prueba neuropsiquiátrica','Valoración psicológica para riesgo eléctrico','Test de fobias (acrofobia, claustrofobia)','Vulnerabilidad al estrés','Pruebas psicotécnicas','Psicología ocupacional','Test de olfato','Lectura de radiografías y ecografías'],
+'Laboratorio':['Hemograma IV','Hemograma V','Hemoglobina glicosilada','Hemoclasificación','Glicemia','Curva de tolerancia a la glucosa','Perfil lipídico','Colesterol total, HDL y LDL','Triglicéridos','Ácido úrico','Creatinina','BUN (nitrógeno ureico)','Transaminasas','Bilirrubinas','Parcial de orina','Urocultivo','Coprológico','Coprológico seriado','Coprocultivo','Helicobacter pylori en materia fecal','Frotis faríngeo','Cultivo faríngeo','KOH de uñas','KOH de piel','Baciloscopia','Prueba de tuberculina (Mantoux)','Prueba de embarazo','Serología VDRL','TSH y perfil tiroideo','Cortisol','Vitamina D','Ácido fólico','Antígeno prostático (PSA)','Colinesterasa sérica y eritrocitaria','Plomo en sangre','Cromo en sangre y orina','Arsénico en sangre','Cadmio en sangre','Ácido hipúrico','Ácido metilhipúrico','Ácido mucónico (benceno)','Carboxihemoglobina','Alcohol en sangre','Alcohol en aliento','Alcohol en saliva','Drogas de abuso','Cocaína confirmatoria en orina','Electrolitos (sodio, potasio, calcio, cloro)','Laboratorio a domicilio'],
+'Vacunación':['Vacuna hepatitis A','Vacuna hepatitis B','Vacuna hepatitis A + B','Vacuna tétanos','Vacuna DPT','Vacuna influenza','Vacuna fiebre amarilla','Vacuna fiebre tifoidea','Vacuna triple viral','Vacuna varicela','Vacuna meningococo','Vacunación a domicilio'],
+'Modalidad':['Jornada extramural en la empresa','Telemedicina','Atención a domicilio'],
+'Asesoría SG-SST':['Implementación del SG-SST','Diagnóstico del SG-SST','Auditoría SG-SST','Matriz legal','Indicadores del SG-SST','Profesiograma','Diagnóstico de condiciones de salud','Batería de riesgo psicosocial','Sistemas de vigilancia epidemiológica','Control de ausentismo','Estudio de puesto de trabajo','Estudio ergonómico','Sonometrías (ruido)','Iluminación','Material particulado','Gases y vapores','Matriz de peligros','Investigación de accidentes de trabajo','Planes de emergencia','Señalización','Política de alcohol y drogas','Capacitación COPASST','Comité de convivencia laboral'],
+'Capacitación':['Brigadas de emergencia','Primeros auxilios','Seguridad vial','Trabajo seguro en alturas','Espacios confinados','Riesgo eléctrico','Riesgo químico','Manipulación de alimentos','Higiene postural','Pausas activas','Manejo de cargas','Manejo del estrés','Inteligencia emocional','Prevención de sustancias psicoactivas','Acoso laboral','Conservación auditiva','Conservación visual','Conservación de la voz','Estilos de vida saludable'],
+'Huoli':['Medicina de estilo de vida','Medicina familiar','Brain Mapping','Neurofeedback','Neuropsicología aplicada','Médico del deporte','Nutrición','Feldenkrais','Yoga, pilates o funcional','Taller de medicina culinaria','Terapia cognitivo-conductual','Programa empresarial Huoli Wellbeing','Huoli Family']};
+const all=Object.entries(cat).flatMap(([g,l])=>l.map(n=>({n,g})));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const res=document.getElementById('res'),q=document.getElementById('q');
+function find(){const v=norm(q.value.trim());if(!v){res.innerHTML='';return}
+ const hits=all.filter(x=>norm(x.n+' '+x.g).includes(v)).slice(0,25);
+ res.innerHTML=hits.length?hits.map(h=>`<li><span>${esc(h.n)}<br><small>${esc(h.g)}</small></span><a href="${waLink('Hola, quiero solicitar: '+h.n+'.')}">Pedir →</a></li>`).join(''):
+ `<li><span>No lo encontramos en esta lista, pero tenemos más de 500 servicios.<br><small>Escríbenos y te confirmamos.</small></span><a href="${waLink('Hola, ¿realizan '+q.value.trim()+'?')}">Preguntar →</a></li>`;}
+q.addEventListener('input',find);
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;find();q.focus()}});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)});
+}
+</script>
+</body>
+</html>
