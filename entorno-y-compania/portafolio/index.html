@@ -284,13 +284,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </div></section>
 
 <style>
-#preguntas{background:var(--soft)}.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:22px;align-items:start}
+#preguntas{background:var(--soft)}.fw{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}.faqimg{width:100%;position:sticky;top:96px}
+.faq{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
 details{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 18px}summary{cursor:pointer;font-weight:700;padding:15px 0;color:var(--az)}
 details p{margin:0 0 16px;color:var(--mut)}details small{display:block;color:var(--ve);font-weight:700;font-size:13px;margin-top:-6px;margin-bottom:8px}
-@media(max-width:800px){.faq{grid-template-columns:1fr}}
+@media(max-width:800px){.fw{grid-template-columns:1fr}.faqimg{position:static;max-width:320px;margin:0 auto}}
 </style>
 <section class="band" id="preguntas"><div class="wrap">
-  <h2>Preguntas frecuentes</h2><div class="faq" id="faq"></div>
+  <div class="fw"><img class="faqimg" src="img/faq.svg" alt="" width="600" height="720"><div><h2>Preguntas frecuentes</h2><p class="lead">Lo que más nos preguntan las empresas y los trabajadores.</p><div class="faq" id="faq"></div></div></div>
 </div></section>
 
 <style>
@@ -329,6 +330,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
     <div><img src="img/clientes/adecco.webp" alt="Adecco"></div><div><img src="img/clientes/compensar.webp" alt="Compensar"></div><div><img src="img/clientes/directv.webp" alt="DIRECTV"></div>
     <div><img src="img/clientes/colmena.webp" alt="Colmena Seguros"></div><div><img src="img/clientes/bolivar.webp" alt="Seguros Bolívar"></div><div><img src="img/clientes/arl-alfa.webp" alt="ARL Alfa"></div>
     <div><img src="img/clientes/challenger.webp" alt="Challenger"></div><div><img src="img/clientes/aercaribe.webp" alt="Aer Caribe Cargo"></div><div><img src="img/clientes/sofitel.webp" alt="Sofitel Hotels and Resorts"></div><div><img src="img/clientes/proenfar.webp" alt="Grupo Proenfar"></div>
+    <div><img src="img/clientes/marsh.webp" alt="Marsh"></div><div><img src="img/clientes/servioptica.webp" alt="Servioptica"></div><div><img src="img/clientes/sovip.webp" alt="SOVIP"></div><div><img src="img/clientes/proing.webp" alt="PROING S.A."></div><div><img src="img/clientes/triada.webp" alt="Tríada"></div>
   </div>
 </div></section>
 <section class="band" id="contacto"><div class="wrap">
@@ -346,8 +348,8 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 .ex{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,38,.55)}.ex.on{display:flex}
 .ex article{background:var(--bg);color:var(--ink);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .ex .eh{display:flex;gap:16px;align-items:center;padding:24px 26px 0}.ex .eh img{width:72px;height:72px}.ex h3{font-size:28px;margin:0}
-.ex .eg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:22px;align-items:start}.ex .eg>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px;margin-top:6px}
-@media(max-width:620px){.ex .eg{grid-template-columns:1fr}.ex .eg>img{order:-1;max-width:260px}}
+.ex .eg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}.ex .eg>img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;margin-top:-56px}
+@media(max-width:620px){.ex .eg{grid-template-columns:1fr}.ex .eg>img{order:-1;max-width:240px;margin-top:0}}
 .ex .eb{padding:12px 26px 26px}.ex .eb p{color:var(--mut)}.ex .eb ul{columns:2;column-gap:24px;padding-left:20px}.ex .eb li{break-inside:avoid;margin:3px 0}
 .ex .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.ex .ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .ex .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ex .x{background:none;border:2px solid var(--line);color:var(--az)}
