@@ -59,6 +59,9 @@ td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
 .ok,.no{list-style:none;padding:0;margin:0}
 .ok li,.no li{padding:6px 0 6px 28px;position:relative}
 .ok li::before{content:"✓";position:absolute;left:0;color:var(--ve);font-weight:900}
+#fotografia h4{color:var(--az);font-size:21px;font-weight:900;margin:28px 0 6px}
+#fotografia .card ul:not(.ok):not(.no){margin:6px 0 0;padding-left:20px}
+#fotografia .card ul:not(.ok):not(.no) li{padding:3px 0}
 .no li::before{content:"✕";position:absolute;left:0;color:#c62828;font-weight:900}
 .levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}
 .lv{border-radius:16px;padding:22px;color:#fff}
@@ -255,14 +258,42 @@ footer{font-size:14px;color:var(--mut)}
 
 <section class="band" id="fotografia"><div class="wrap">
   <h3 style="margin-top:0">Fotografía y audiovisuales</h3>
-  <p>Salud que se vive: personas reales, en su trabajo y en su vida, con luz natural. El paciente nunca es expuesto.</p>
-  <div class="plate"><img src="img/fotografia.webp" alt="Fotografía propia: laboratorio, consulta, capacitación y bienestar" loading="lazy"></div>
-  <p class="cap">Fotografía propia de la marca, referencia de estilo para nuevas producciones.</p>
-  <div class="grid" style="margin-top:16px">
-    <div class="card"><b>Así sí</b><ul class="ok"><li>Equipo y clientes reales, con autorización firmada</li><li>Luz natural, azules y verdes limpios</li><li>Trabajo, movimiento, pausas, conversación</li><li>Uniforme completo e identificación visible</li></ul></div>
-    <div class="card"><b>Así no</b><ul class="no"><li>Banco de imágenes obvio o de otros países</li><li>Agujas, sangre o dolor como protagonista</li><li>Filtros saturados o dramáticos</li><li>Datos de pacientes en documentos o pantallas</li></ul></div>
+  <p><strong>Salud que se vive:</strong> personas reales, en su trabajo y en su vida, con luz natural. Es la prueba visible de lo que la marca promete. El Cuidador se ve en la cercanía y el trato; el Sabio, en espacios ordenados, equipos y profesionales que inspiran confianza. El paciente nunca es expuesto.</p>
+  <h4>Tres territorios fotográficos</h4>
+  <p>Toda foto de la marca pertenece a uno de ellos. Una pieza o campaña equilibra los tres según su objetivo.</p>
+  <p><strong>1. Cuidado clínico.</strong> Consulta, laboratorio, audiometría, visión, espirometría y medidas. El profesional en acción, con uniforme completo, y la persona atendida tranquila.</p>
+  <div class="plate"><img src="img/foto_clinica.webp" alt="Cuidado clínico: consulta, laboratorio, audiometría, visión y medidas" loading="lazy"></div>
+  <p class="cap">Cuidado clínico: rigor técnico con calidez humana.</p>
+  <p style="margin-top:18px"><strong>2. Huoli y hábitos.</strong> Yoga y pausas activas, meditación, alimentación consciente, talleres creativos y el jardín como entorno protector. Predominan el verde, la luz del día y los grupos.</p>
+  <div class="plate"><img src="img/foto_huoli.webp" alt="Huoli y hábitos: yoga, alimentación consciente, meditación y talleres" loading="lazy"></div>
+  <p class="cap">Huoli y hábitos: el autocuidado como experiencia compartida.</p>
+  <p style="margin-top:18px"><strong>3. Equipo y espacios.</strong> El equipo completo, la recepción con el logo, las salas de espera y los espacios de trabajo. Transmite trayectoria, orden y respaldo.</p>
+  <div class="plate"><img src="img/foto_equipo.webp" alt="Equipo y espacios de Entorno y Compañía" loading="lazy"></div>
+  <p class="cap">Equipo y espacios: la confianza que se ve.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><b>Composición y encuadre</b><ul><li>Mezclar planos generales, medios y de detalle</li><li>Cámara a la altura de los ojos; vista cenital solo para grupos</li><li>Regla de tercios y aire para titular y logo</li><li>Gestos naturales, sin poses rígidas</li><li>Fondos ordenados, sin cables ni papeles</li></ul></div>
+    <div class="card"><b>Luz y color</b><ul><li>Luz natural o de día suave, sin flash directo</li><li>Balance de blancos neutro</li><li>La paleta está en la escena: uniformes, vegetación, sede</li><li>Edición suave: exposición, contraste, enderezado y recorte</li><li>Sin filtros de color, viñetas fuertes ni blanco y negro</li></ul></div>
   </div>
-  <p style="margin-top:16px"><strong>Video:</strong> 9:16 para reels y estados (15–45 s), 1:1 o 4:5 para el feed, 16:9 para web y LinkedIn. Subtítulos siempre en Lato Bold; cierre de 2–3 s con el logo horizontal en negativo. Toda persona que aparezca firma autorización de uso de imagen (Ley 1581 de 2012).</p>
+  <h4>Formatos y recortes</h4>
+  <p>Una foto se recorta al canal, nunca se estira. El círculo es un recurso propio porque repite el planeta del símbolo: se usa para retratos y fotos de apoyo.</p>
+  <div class="plate"><img src="img/foto_formatos.webp" alt="Recortes de una misma foto en 16:9, 1:1, 4:5, 9:16 y círculo" loading="lazy"></div>
+  <table class="stack" style="margin-top:12px"><thead><tr><th>Uso</th><th>Formato</th><th>Tamaño mínimo</th></tr></thead><tbody>
+    <tr><td>Presentaciones, web, YouTube y LinkedIn</td><td>16:9 horizontal</td><td>1920 × 1080 px</td></tr>
+    <tr><td>Feed de Instagram y Facebook</td><td>4:5 o 1:1</td><td>1080 × 1350 px</td></tr>
+    <tr><td>Historias y reels</td><td>9:16 vertical</td><td>1080 × 1920 px</td></tr>
+    <tr><td>Retratos del equipo</td><td>Círculo (desde un cuadrado)</td><td>800 × 800 px</td></tr>
+    <tr><td>Piezas impresas</td><td>Según la pieza</td><td>300 ppp al tamaño final</td></tr>
+  </tbody></table>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><b>Personas y privacidad</b><ul><li>Autorización de uso de imagen firmada antes de publicar (Ley 1581 de 2012)</li><li>Nunca historias clínicas, resultados ni pantallas con datos</li><li>Nombres del equipo solo con su autorización</li><li>Menores de edad solo con consentimiento escrito de sus acudientes</li></ul></div>
+    <div class="card"><b>Edición con inteligencia artificial</b><ul><li>Sí: mejorar luz, nitidez o resolución de una foto real</li><li>No: inventar personas, sedes, equipos o resultados</li><li>Revisar manos, rostros, textos y logos antes de publicar</li></ul></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><b>Así sí</b><ul class="ok"><li>Equipo y clientes reales, con autorización firmada</li><li>Luz natural, azules y verdes limpios</li><li>Trabajo, movimiento, pausas, conversación</li><li>Uniforme completo e identificación visible</li><li>Fotos recortadas al formato del canal</li></ul></div>
+    <div class="card"><b>Así no</b><ul class="no"><li>Banco de imágenes obvio o de otros países</li><li>Agujas, sangre o dolor como protagonista</li><li>Filtros saturados o dramáticos</li><li>Datos de pacientes en documentos o pantallas</li><li>Fotos estiradas, pixeladas o con marcas ajenas</li></ul></div>
+  </div>
+  <p style="margin-top:16px"><strong>Video:</strong> 9:16 para reels e historias (15–45 s), 1:1 o 4:5 para el feed, 16:9 para web y LinkedIn. El mensaje en los primeros 3 segundos; subtítulos siempre en Lato Bold; sonido limpio y música con licencia; cierre de 2–3 s con el logo horizontal en negativo. Testimonios solo con autorización firmada.</p>
+  <p class="cap">Banco de fotografía: carpeta FOTOS ENTORNO de redes sociales. Antes de una nueva sesión, comparta esta guía con el fotógrafo.</p>
 </div></section>
 
 <section class="band" id="personalidad"><div class="wrap">
