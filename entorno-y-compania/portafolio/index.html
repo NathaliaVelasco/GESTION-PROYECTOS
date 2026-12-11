@@ -73,7 +73,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     <div class="cta"><a class="btn wa" data-wa="Hola, quiero cotizar exámenes médicos ocupacionales." href="#contacto">Cotizar por WhatsApp</a><a class="btn ghost" href="#buscar">Buscar un examen</a></div>
   </div>
   <div class="shot">
-    <img src="img/foto-2.webp" alt="Médica ocupacional evaluando a un trabajador en el centro médico" width="554" height="554">
+    <img src="img/hero.webp" alt="Médica ocupacional tomando medidas a un trabajador en el centro médico" width="900" height="900">
     <nav class="svcs" aria-label="Medicina del Trabajo">
       <b>Medicina del Trabajo · abarca</b>
       <a href="#evaluar"><img src="img/i-evaluacion.webp" alt="">Exámenes médicos ocupacionales</a>
@@ -127,7 +127,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     </div>
     <p class="req">Necesitamos un espacio privado con lavamanos y baño cercano, espacios independientes por servicio y, para audiometría, un lugar aislado del ruido.</p>
     <a class="btn wa" data-wa="Hola, quiero programar una jornada extramural en mi empresa." href="#contacto">Programar una jornada</a></div>
-  <div class="jp"><img src="img/jornada-1.webp" alt="Jornada extramural de exámenes en las instalaciones de una empresa" width="560" height="443"><img src="img/jornada-2.webp" alt="Equipos de laboratorio instalados durante una jornada" width="560" height="443"></div>
+  <div class="jp"><img src="img/jornada-a.webp" alt="Capacitación del equipo de Entorno y Compañía en las oficinas de una empresa" width="1000" height="625"><img src="img/jornada-b.webp" alt="Profesional del laboratorio procesando muestras" width="600" height="450"><img src="img/jornada-c.webp" alt="Equipo de profesionales de Entorno y Compañía" width="600" height="450"></div>
 </div></section>
 
 <style>
@@ -201,15 +201,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .modw>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0 120px 32px 32px}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .mod{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
-.mod h3{margin:2px 0 4px}.mod p{margin:0;color:var(--mut);font-size:15.5px}
+.mod:last-child{grid-column:1/-1}.mod h3{margin:2px 0 4px}.mod p{margin:0;color:var(--mut);font-size:15.5px}
 @media(max-width:860px){.modw{grid-template-columns:1fr}.modw>img{max-height:380px;aspect-ratio:auto}}@media(max-width:540px){.mods{grid-template-columns:1fr}}
 </style>
 <section class="band" id="modalidades"><div class="wrap modw">
-  <img src="img/foto-3.webp" alt="Profesional del centro médico tomando medidas a una trabajadora" width="554" height="554" >
+  <img src="img/sede.webp" alt="Recepción del centro médico de Entorno y Compañía" width="800" height="1000" >
   <div><h2>Donde lo necesites</h2><p class="lead">Centro médico en el norte de Bogotá y red de aliados con cobertura en 68 ciudades y municipios.</p>
   <div class="mods">
     <div class="mod"><img class="ico s" src="img/i-atencion.webp" alt=""><div><h3>En sede</h3><p>Laboratorio en las mismas instalaciones: no tienes que ir a una segunda sede.</p></div></div>
-    <div class="mod"><img class="ico s" src="img/i-evaluacion.webp" alt=""><div><h3>Extramural</h3><p>Llevamos consultorios y equipos a tu empresa. Se requiere un espacio privado con lavamanos y baño cercano.</p></div></div>
     <div class="mod"><img class="ico s" src="img/i-laboratorio.webp" alt=""><div><h3>A domicilio</h3><p>Toma de muestras y vacunación en casa u oficina, para empresas y particulares.</p></div></div>
     <div class="mod"><img class="ico s" src="img/i-seguimiento.webp" alt=""><div><h3>Telemedicina</h3><p>Valoración virtual para cargos de bajo riesgo, seguimiento a recomendaciones y psicología ocupacional. Sujeta a validación previa del caso.</p></div></div>
   </div></div>
@@ -226,7 +225,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <section class="band" id="cumplir"><div class="wrap">
   <div class="cumw"><div><div class="door-h"><h2>Cumplir y prevenir</h2><span class="tag">Con un asesor</span></div>
   <p class="lead">Asesoría y capacitación para implementar y fortalecer el SG-SST. Decidir bien también es prevenir: articulamos el profesiograma y la realidad operativa con criterio clínico y normativo.</p></div>
-  <img src="img/foto-5.webp" alt="Capacitación en SST con un grupo de trabajadores" width="554" height="554" ></div>
+  <img src="img/sst.webp" alt="Asesora revisando un informe con el responsable de SST de una empresa" width="900" height="675" ></div>
   <div class="grid" id="sstcards"></div>
   <div class="cta"><a class="btn wa" data-wa="Hola, quiero agendar una conversación con un asesor sobre el SG-SST de mi empresa." href="#contacto">Hablar con un asesor</a></div>
 </div></section>
@@ -235,6 +234,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 #huoli{background:linear-gradient(165deg,#0F6576,#0d4d45 55%,#129365);color:#eef6ef;position:relative;overflow:hidden}
 .hw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hw>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:10px solid rgba(255,255,255,.18)}
+.hlogo{display:block;width:min(300px,70%);background:#fff;border-radius:20px;padding:16px 22px;margin-bottom:18px;box-sizing:content-box}
 #huoli h2{color:#fff;font-weight:300;font-size:clamp(34px,4.6vw,54px)}#huoli h2 b{font-weight:900}#huoli .lead{color:#d2e9e0}
 .pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
 .pillars div{text-align:center;font-size:14px;font-weight:700;color:#fff}.pillars img{width:78px;height:78px;display:block;margin:0 auto 6px}
@@ -246,13 +246,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <section class="band" id="huoli"><div class="wrap">
   <div class="hw"><div>
-    <h2><b>Huoli</b> · Medicina de Estilo de Vida</h2>
+    <img class="hlogo" src="img/huoli-logo.webp" alt="Huoli, salud y bienestar integral" width="520" height="151">
+    <h2>Medicina de Estilo de Vida</h2>
     <p class="lead">Nuestro programa premium. La evolución del chequeo médico tradicional: diagnóstico clínico, plan a tu medida y acompañamiento de expertos para transformar hábitos de forma sostenible.</p>
     <div class="pillars" aria-label="Los 6 pilares">
       <div><img src="img/i-alimentacion.webp" alt="">Alimentación</div><div><img src="img/i-actividad.webp" alt="">Actividad física</div><div><img src="img/i-sueno.webp" alt="">Sueño</div>
       <div><img src="img/i-estres.webp" alt="">Manejo del estrés</div><div><img src="img/i-proteccion.webp" alt="">Evitar tóxicos</div><div><img src="img/i-social.webp" alt="">Conexiones sociales</div>
     </div></div>
-    <img src="img/foto-6.webp" alt="Grupo en una experiencia de bienestar al aire libre" width="554" height="554" >
+    <img src="img/huoli.webp" alt="Degustación saludable en una actividad de Huoli" width="800" height="800" >
   </div>
   <div class="hl">
     <article><img class="ico" src="img/i-mev.webp" alt=""><small>Atención individual</small><h3>Huoli Care</h3><p>Chequeo médico de estilo de vida, diagnóstico personalizado y un plan de acción realista con seguimiento clínico.</p>
@@ -308,8 +309,9 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 .tst figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--az)}.tst figcaption span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0D627B;color:#fff;font-weight:900}
 .tst small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 #confian{background:var(--soft)}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
-.logos div{flex:0 1 200px;background:#fff;border:1px solid #e3e9e8;border-radius:16px;height:110px;display:grid;place-items:center;padding:14px}.logos img{max-height:80px;max-width:100%;width:auto;object-fit:contain}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.logos div{background:#fff;border:1px solid #e3e9e8;border-radius:16px;height:110px;display:grid;place-items:center;padding:14px}.logos img{max-height:64px;max-width:82%;width:auto;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.78;transition:opacity .2s}.logos div:hover img{opacity:1}
+@media(max-width:860px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos div{height:92px}}
 @media(max-width:960px){.tst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tst{grid-template-columns:1fr}}
 </style>
 <section class="band" id="testimonios"><div class="wrap">
@@ -326,7 +328,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   <div class="logos">
     <div><img src="img/clientes/adecco.webp" alt="Adecco"></div><div><img src="img/clientes/compensar.webp" alt="Compensar"></div><div><img src="img/clientes/directv.webp" alt="DIRECTV"></div>
     <div><img src="img/clientes/colmena.webp" alt="Colmena Seguros"></div><div><img src="img/clientes/bolivar.webp" alt="Seguros Bolívar"></div><div><img src="img/clientes/arl-alfa.webp" alt="ARL Alfa"></div>
-    <div><img src="img/clientes/challenger.webp" alt="Challenger"></div><div><img src="img/clientes/aercaribe.webp" alt="Aer Caribe Cargo"></div><div><img src="img/clientes/sofitel.webp" alt="Sofitel Hotels and Resorts"></div>
+    <div><img src="img/clientes/challenger.webp" alt="Challenger"></div><div><img src="img/clientes/aercaribe.webp" alt="Aer Caribe Cargo"></div><div><img src="img/clientes/sofitel.webp" alt="Sofitel Hotels and Resorts"></div><div><img src="img/clientes/proenfar.webp" alt="Grupo Proenfar"></div>
   </div>
 </div></section>
 <section class="band" id="contacto"><div class="wrap">
@@ -336,14 +338,16 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
     <p>Correo: <a href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@entornoycia.co</a></p>
     <p>WhatsApp: <span id="watxt"></span></p>
     <a class="btn wa" data-wa="Hola, quiero información sobre sus servicios." href="#contacto">Escribir por WhatsApp</a>
-    <a class="btn ghost" href="https://entornoycia.co/">Certificados y citas en entornoycia.co</a></div>
+    <a class="btn ghost" href="https://entornoycia.simedi.com.co/certificado/" target="_blank" rel="noopener">Certificados y citas</a></div>
 </div></section>
 <footer>ENTORNO Y COMPAÑÍA · La IPS de las Buenas Empresas · Seguridad y Salud en el Trabajo desde 1997 · Cobertura en 68 ciudades y municipios</footer>
 
 <style>
 .ex{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,38,.55)}.ex.on{display:flex}
-.ex article{background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ex article{background:var(--bg);color:var(--ink);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .ex .eh{display:flex;gap:16px;align-items:center;padding:24px 26px 0}.ex .eh img{width:72px;height:72px}.ex h3{font-size:28px;margin:0}
+.ex .eg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:22px;align-items:start}.ex .eg>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px;margin-top:6px}
+@media(max-width:620px){.ex .eg{grid-template-columns:1fr}.ex .eg>img{order:-1;max-width:260px}}
 .ex .eb{padding:12px 26px 26px}.ex .eb p{color:var(--mut)}.ex .eb ul{columns:2;column-gap:24px;padding-left:20px}.ex .eb li{break-inside:avoid;margin:3px 0}
 .ex .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.ex .ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .ex .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ex .x{background:none;border:2px solid var(--line);color:var(--az)}
@@ -354,16 +358,17 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 {
 const EX={
  optometria:{t:'Optometría',i:'visual',p:['Realizamos exámenes para el diagnóstico de agudeza visual, campimetría, percepción del color, motilidad ocular y formulación de corrección visual, para aptitud ocupacional y general.','Recomendaciones visuales y conceptos ajustados al cargo de cada uno de tus trabajadores.'],l:['Visiometría','Optometría','Monturas y lentes','Test de colores','Test de Farnsworth D-15'],w:'Hola, quiero información sobre optometría.'},
- audiometria:{t:'Audiometría',i:'auditiva',p:['Evaluaciones de capacidad auditiva de tamizaje y diagnóstico clínico. Además, pruebas complementarias del sistema vestibular para oficios de trabajo en alturas y evaluación del sistema fonético para profesionales de la docencia, entre otros.'],l:['Audiometría aérea y clínica','Lavado de oído','Prueba de vértigo','Prueba de voz','Protectores auditivos a la medida'],f:['audiometria-1','audiometria-2'],w:'Hola, quiero información sobre audiometría.'},
+ audiometria:{t:'Audiometría',i:'auditiva',p:['Evaluaciones de capacidad auditiva de tamizaje y diagnóstico clínico. Además, pruebas complementarias del sistema vestibular para oficios de trabajo en alturas y evaluación del sistema fonético para profesionales de la docencia, entre otros.'],l:['Audiometría aérea y clínica','Lavado de oído','Prueba de vértigo','Prueba de voz','Protectores auditivos a la medida'],w:'Hola, quiero información sobre audiometría.'},
  vacunacion:{t:'Vacunación para adultos',i:'proteccion',p:['Contamos con registro PAI (Programa Ampliado de Inmunizaciones). Definimos el esquema según la matriz de riesgos, la edad de la población y el sector de tu empresa.'],l:['Tétanos','Fiebre amarilla','Influenza','Hepatitis A','Hepatitis B','Hepatitis A + B','Titulación de anticuerpos de hepatitis B','Triple viral (rubéola, sarampión y paperas)','Entre otras'],w:'Hola, quiero información sobre vacunación para adultos.'},
  laboratorio:{t:'Laboratorio clínico',i:'laboratorio',p:['Diagnósticos con alta precisión, oportunidad y trazabilidad, con estrictos controles de calidad. El laboratorio está en las mismas instalaciones del centro médico y también atendemos en tu empresa o a domicilio.','La mayoría de resultados se entregan en 4 horas; alcohol en sangre a las 24 horas y las pruebas con cultivo en 3 días.'],l:['Hematología y química sanguínea','Parcial de orina y coprológicos','Pruebas hormonales y de tiroides','Alcohol y sustancias psicoactivas','Metales pesados e indicadores biológicos','Exámenes prequirúrgicos'],w:'Hola, quiero solicitar exámenes de laboratorio.'}};
+const EXP=k=>'img/ex-'+k+'.webp';
 const ex=document.getElementById('ex'),eb=document.getElementById('ex-b');let back=null;
 const close=()=>{ex.classList.remove('on');back&&back.focus()};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-exam]');
   if(t){e.preventDefault();const d=EX[t.dataset.exam];if(!d)return;back=t;
     document.getElementById('ex-t').textContent=d.t;document.getElementById('ex-i').src='img/i-'+d.i+'.webp';
-    eb.innerHTML=(d.f?`<div class="ph2">${d.f.map(x=>`<img src="img/${x}.webp" alt="">`).join('')}</div>`:'')+d.p.map(x=>`<p>${x}</p>`).join('')+`<ul>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn wa" data-wa="${d.w}" href="https://wa.me/573134130279?text=${encodeURIComponent(d.w)}">Pedir por WhatsApp</a><button type="button" class="btn x" id="ex-c">Cerrar</button></div>`;
+    eb.innerHTML=`<div class="eg"><div>`+d.p.map(x=>`<p>${x}</p>`).join('')+`<ul>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><img src="${EXP(t.dataset.exam)}" alt="${d.t}"></div><div class="row"><a class="btn wa" data-wa="${d.w}" href="https://wa.me/573134130279?text=${encodeURIComponent(d.w)}">Pedir por WhatsApp</a><button type="button" class="btn x" id="ex-c">Cerrar</button></div>`;
     ex.classList.add('on');document.getElementById('ex-c').focus();return}
   if(e.target===ex||e.target.id==='ex-c')close();
   if(e.target.closest('#ex a[href*="wa.me/"]'))ex.classList.remove('on');
@@ -506,12 +511,12 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})
   </select></div>
   <div id="wf-emp"><label for="wf-n">Cantidad total de colaboradores</label>
   <input id="wf-n" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej.: 45">
-  <fieldset><legend>¿Necesitas otros paquetes o perfiles además de este?</legend><p class="hint">Opcional. Marca todos los que apliquen.</p>
-  <div class="pks" id="wf-pks"></div>
-  <input id="wf-otro" type="text" placeholder="Otro perfil o cargo (escríbelo)" style="margin-top:8px"></fieldset></div>
-  <label for="wf-from">¿Desde qué ciudad nos escribes?</label>
+  <fieldset><legend>¿Necesitas evaluar otros cargos o perfiles?</legend><p class="hint">Opcional. Escríbelos separados por coma.</p>
+  <div class="pks" id="wf-pks" hidden></div>
+  <input id="wf-otro" type="text" placeholder="Ej.: conductores, trabajo en alturas, administrativos"></fieldset></div>
+  <label for="wf-from">¿Desde qué ciudad nos escribes?</label><p class="hint" style="margin:-2px 0 6px">Digita la primera letra de la ciudad y elígela de la lista.</p>
   <input id="wf-from" type="text" list="wf-cities" autocomplete="address-level2" required placeholder="Ej.: Bogotá">
-  <label for="wf-to">¿En qué ciudad necesitas el servicio?</label>
+  <label for="wf-to">¿En qué ciudad necesitas el servicio?</label><p class="hint" style="margin:-2px 0 6px">Digita la primera letra de la ciudad y elígela de la lista.</p>
   <input id="wf-to" type="text" list="wf-cities" required placeholder="Ej.: Medellín">
   <label class="chk"><input id="wf-same" type="checkbox"> Es la misma ciudad desde la que escribo</label>
   <datalist id="wf-cities"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Cartagena</option><option>Santa Marta</option><option>Bucaramanga</option><option>Cúcuta</option><option>Ibagué</option><option>Villavicencio</option><option>Pereira</option><option>Manizales</option><option>Armenia</option><option>Neiva</option><option>Pasto</option><option>Popayán</option><option>Montería</option><option>Sincelejo</option><option>Valledupar</option><option>Tunja</option><option>Yopal</option><option>Arauca</option><option>Florencia</option><option>Mocoa</option><option>Leticia</option><option>Palmira</option><option>La Dorada</option><option>San José del Guaviare</option><option>Puerto Carreño</option><option>Puerto Inírida</option><option>Mitú</option></datalist>
@@ -537,7 +542,7 @@ document.addEventListener('click',e=>{
   svc.textContent=msg||'Solicitud por WhatsApp';go.style.display='none';err.textContent='';
   indep=/profesional independiente/i.test(msg);part=/pago particular/i.test(msg);
   const names=[...document.querySelectorAll('#tabs button')].map(b=>b.textContent.trim()).filter(n=>n&&!/independientes|particular/i.test(n)&&!msg.includes(n));
-  pks.innerHTML=names.map(n=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=n;l.append(i,' '+n);return l.outerHTML}).join('');
+  pks.innerHTML='';
   otro.value='';setInd();
   wf.classList.add('on');(part||act.value?from:act).focus();
 });
