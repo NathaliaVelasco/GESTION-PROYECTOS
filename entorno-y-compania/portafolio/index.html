@@ -44,7 +44,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <header class="top"><div class="in">
   <img class="logo-l" src="img/logo-h.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44">
   <img class="logo-d" src="img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44">
-  <nav class="nav" aria-label="Secciones"><a href="#evaluar">Evaluar</a><a href="#paquetes">Paquetes por cargo</a><a href="#cumplir">SG-SST</a><a href="#huoli">Huoli</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#evaluar">Evaluar</a><a href="#paquetes">Paquetes por cargo</a><a href="#cumplir">SG-SST</a><a href="#huoli">Huoli</a><a href="#jornadas">Jornadas</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
   <a class="btn wa" data-wa="Hola, quiero información sobre sus servicios." href="#contacto">Escríbenos</a>
 </div></header>
 
@@ -55,12 +55,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:900}.hero .lead{color:#dcefea}.hero .btn.ghost{color:#fff}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .shot{position:relative;margin:10px 30px 30px 10px}.shot>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:36px;display:block;box-shadow:0 24px 60px rgba(5,30,40,.35)}
-.float{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#2C4B5B;border-radius:999px;padding:6px 18px 6px 6px;font-weight:900;font-size:15px;box-shadow:0 10px 30px rgba(5,30,40,.25)}
-.float img{width:52px;height:52px}.f1{left:-18px;top:12%}.f2{right:-24px;top:46%}.f3{left:8%;bottom:-22px}
+.svcs{position:absolute;left:-26px;bottom:-24px;width:min(78%,340px);display:grid;gap:8px}
+.svcs b{display:block;background:#129365;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;font-weight:900;width:max-content;box-shadow:0 10px 30px rgba(5,30,40,.25)}
+.svcs a{display:flex;align-items:center;gap:10px;background:#fff;color:#2C4B5B;border-radius:999px;padding:5px 16px 5px 5px;font-weight:900;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 10px 30px rgba(5,30,40,.25)}
+.svcs a:hover{color:#129365}.svcs img{width:44px;height:44px;flex:none}
 .hero .stats{align-items:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:18px;overflow:hidden;margin-top:clamp(36px,5vw,56px);position:relative}
 .stats div{background:#1d5866;padding:18px 20px}.stats b{display:block;font-size:clamp(26px,3vw,36px);font-weight:900;white-space:nowrap}.stats span{font-size:14px;color:#d4ebe6}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:460px}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.float{font-size:13px;padding:4px 12px 4px 4px}.float img{width:36px;height:36px}.f1{left:-8px;top:6%}.f2{right:-8px;top:auto;bottom:22%}.f3{left:10%;bottom:-16px}}
+@media(max-width:600px){.shot{margin:10px 0 0}.svcs{position:relative;left:auto;bottom:auto;width:auto;margin-top:-50px;padding:0 10px}.svcs a{font-size:14px}.svcs img{width:36px;height:36px}}
 </style>
 <section class="band hero">
 <img class="wm" src="img/simbolo.webp" alt="">
@@ -72,9 +74,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   </div>
   <div class="shot">
     <img src="img/foto-2.webp" alt="Médica ocupacional evaluando a un trabajador en el centro médico" width="554" height="554">
-    <span class="float f1"><img src="img/i-evaluacion.webp" alt="">Evaluación ocupacional</span>
-    <span class="float f2"><img src="img/i-laboratorio.webp" alt="">Laboratorio clínico</span>
-    <span class="float f3"><img src="img/i-mev.webp" alt="">Medicina de estilo de vida</span>
+    <nav class="svcs" aria-label="Medicina del Trabajo">
+      <b>Medicina del Trabajo · abarca</b>
+      <a href="#evaluar"><img src="img/i-evaluacion.webp" alt="">Exámenes médicos ocupacionales</a>
+      <a href="#cumplir"><img src="img/i-bienestar.webp" alt="">Promoción y prevención de la salud</a>
+      <a href="#" data-exam="laboratorio"><img src="img/i-laboratorio.webp" alt="">Laboratorio clínico</a>
+      <a href="#cumplir"><img src="img/i-seguimiento.webp" alt="">Sistemas de vigilancia epidemiológica</a>
+      <a href="#" data-exam="vacunacion"><img src="img/i-proteccion.webp" alt="">Vacunación para adultos</a>
+    </nav>
   </div>
 </div>
 <div class="wrap stats" aria-label="Indicadores del último año">
@@ -95,6 +102,32 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <a class="door" href="#evaluar"><img class="ico" src="img/i-evaluacion.webp" alt=""><div><b>Evaluar a tu gente</b><span>Exámenes, pruebas, laboratorio y vacunas. Pídelos por WhatsApp.</span></div></a>
   <a class="door" href="#cumplir"><img class="ico" src="img/i-seguimiento.webp" alt=""><div><b>Cumplir y prevenir</b><span>Asesoría y capacitación en SG-SST con un asesor.</span></div></a>
   <a class="door hu" href="#huoli"><img class="ico" src="img/i-mev.webp" alt=""><div><b>Transformar el bienestar</b><span>Huoli, nuestro programa premium de estilo de vida.</span></div></a>
+</div></section>
+
+<style>
+#jornadas{background:linear-gradient(120deg,#2C4B5B,#0D627B);color:#fff;margin-top:clamp(40px,5vw,76px)}
+.jw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#jornadas h2{color:#fff}#jornadas .lead{color:#d2e6ea}
+.jp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jp img{width:100%;object-fit:cover;border-radius:22px;aspect-ratio:4/3}.jp img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.vals div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px}
+.vals img{width:48px;height:48px;flex:none}.vals b{display:block;font-size:16px}.vals span{font-size:14.5px;color:#d2e6ea}
+.req{font-size:14.5px;color:#d2e6ea;border-left:4px solid #3fc995;padding-left:14px;margin:0 0 18px}
+@media(max-width:900px){.jw{grid-template-columns:1fr}}@media(max-width:520px){.vals{grid-template-columns:1fr}}
+</style>
+<section class="band" id="jornadas"><div class="wrap jw">
+  <div><span class="tag">Valor agregado</span>
+    <h2 style="margin-top:12px">Jornadas extramurales: llevamos el centro médico a tu empresa</h2>
+    <p class="lead">Instalamos el consultorio en tus instalaciones cuando el espacio cumple los requisitos sanitarios. Tu equipo se evalúa sin salir del trabajo.</p>
+    <div class="vals">
+      <div><img src="img/i-evaluacion.webp" alt=""><p style="margin:0"><b>Exámenes en sitio</b><span>Valoración médica ocupacional y pruebas complementarias.</span></p></div>
+      <div><img src="img/i-laboratorio.webp" alt=""><p style="margin:0"><b>Laboratorio en la jornada</b><span>Toma de muestras el mismo día.</span></p></div>
+      <div><img src="img/i-auditiva.webp" alt=""><p style="margin:0"><b>Audiometría y optometría</b><span>Con los equipos y el personal de la IPS.</span></p></div>
+      <div><img src="img/i-proteccion.webp" alt=""><p style="margin:0"><b>Vacunación y capacitación</b><span>En la misma visita, según tu programa.</span></p></div>
+    </div>
+    <p class="req">Necesitamos un espacio privado con lavamanos y baño cercano, espacios independientes por servicio y, para audiometría, un lugar aislado del ruido.</p>
+    <a class="btn wa" data-wa="Hola, quiero programar una jornada extramural en mi empresa." href="#contacto">Programar una jornada</a></div>
+  <div class="jp"><img src="img/jornada-1.webp" alt="Jornada extramural de exámenes en las instalaciones de una empresa" width="560" height="443"><img src="img/jornada-2.webp" alt="Equipos de laboratorio instalados durante una jornada" width="560" height="443"></div>
 </div></section>
 
 <style>
@@ -127,6 +160,9 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);display:flex;flex-direction:column}
 .card .ico{margin-bottom:12px}.card p{color:var(--mut);margin:0 0 12px}.card ul{margin:0 0 16px;padding-left:18px}.card li{margin:3px 0}
 .card .more{margin-top:auto;color:var(--ve);font-weight:700;text-decoration:none}
+.exams{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px}.exams span{font-weight:900;color:var(--az);margin-right:4px}
+.exams button{display:flex;align-items:center;gap:10px;font:inherit;font-weight:700;color:#0D627B;background:var(--bg);border:2px solid #0D627B;border-radius:999px;padding:5px 18px 5px 5px;cursor:pointer;min-height:52px}
+.exams button:hover{background:#0D627B;color:#fff}.exams img{width:40px;height:40px}
 @media(max-width:860px){.caps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="band" id="evaluar"><div class="wrap">
@@ -137,6 +173,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     <div><img src="img/i-visual.webp" alt="">Visual</div><div><img src="img/i-auditiva.webp" alt="">Auditiva</div><div><img src="img/i-respiratoria.webp" alt="">Respiratoria</div>
     <div><img src="img/i-cardio.webp" alt="">Cardiorrespiratoria</div><div><img src="img/i-osteo.webp" alt="">Osteomuscular</div><div><img src="img/i-mental.webp" alt="">Salud mental</div>
   </div>
+  <div class="exams"><span>Conoce cada prueba:</span><button type="button" data-exam="optometria"><img src="img/i-visual.webp" alt="">Optometría</button><button type="button" data-exam="audiometria"><img src="img/i-auditiva.webp" alt="">Audiometría</button><button type="button" data-exam="vacunacion"><img src="img/i-proteccion.webp" alt="">Vacunación</button><button type="button" data-exam="laboratorio"><img src="img/i-laboratorio.webp" alt="">Laboratorio clínico</button></div>
   <div class="grid" id="evalcards"></div>
 </div></section>
 
@@ -263,9 +300,37 @@ details p{margin:0 0 16px;color:var(--mut)}details small{display:block;color:var
 @media(max-width:860px){#contacto .wrap{grid-template-columns:1fr}}
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line);text-align:center}
 </style>
+<style>
+.tst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.tst figure{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.stars{color:#e8a512;font-size:20px;letter-spacing:2px}.stars i{color:var(--line);font-style:normal}
+.tst blockquote{margin:10px 0 16px;font-size:16px;line-height:1.5}
+.tst figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--az)}.tst figcaption span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0D627B;color:#fff;font-weight:900}
+.tst small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+#confian{background:var(--soft)}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+.logos div{flex:0 1 200px;background:#fff;border:1px solid #e3e9e8;border-radius:16px;height:110px;display:grid;place-items:center;padding:14px}.logos img{max-height:80px;max-width:100%;width:auto;object-fit:contain}
+@media(max-width:960px){.tst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tst{grid-template-columns:1fr}}
+</style>
+<section class="band" id="testimonios"><div class="wrap">
+  <h2>La gente dice de nosotros</h2><p class="lead">Reseñas reales de usuarios en Google.</p>
+  <div class="tst">
+    <figure><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>«Atención bastante rápida, personal amable y eficiente, ¡totalmente recomendado! Fui esta mañana, no conocía esta IPS y quedé sorprendido.»</blockquote><figcaption><span>D</span><div>Daniel M.<small>Reseña en Google</small></div></figcaption></figure>
+    <figure><div class="stars" aria-label="4 de 5 estrellas">★★★★<i>★</i></div><blockquote>«Personal atento y con ganas de colaborar para la realización de los exámenes médicos. La atención de los profesionales en cada una de las pruebas siempre fue la mejor. Totalmente recomendado.»</blockquote><figcaption><span>D</span><div>David F.<small>Reseña en Google</small></div></figcaption></figure>
+    <figure><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>«Atención muy amable y dinámica, implementando todos los protocolos de bioseguridad.»</blockquote><figcaption><span>H</span><div>Héctor R.<small>Reseña en Google</small></div></figcaption></figure>
+    <figure><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>«Excelente servicio. Todo a tiempo. Priorizan en el usuario. Muchas gracias.»</blockquote><figcaption><span>A</span><div>Angelo P.<small>Reseña en Google</small></div></figcaption></figure>
+  </div>
+</div></section>
+<section class="band" id="confian"><div class="wrap">
+  <h2>Han confiado en nosotros</h2><p class="lead">Acompañamos organizaciones de salud, seguros, industria, transporte, hotelería, servicios financieros y más.</p>
+  <div class="logos">
+    <div><img src="img/clientes/adecco.webp" alt="Adecco"></div><div><img src="img/clientes/compensar.webp" alt="Compensar"></div><div><img src="img/clientes/directv.webp" alt="DIRECTV"></div>
+    <div><img src="img/clientes/colmena.webp" alt="Colmena Seguros"></div><div><img src="img/clientes/bolivar.webp" alt="Seguros Bolívar"></div><div><img src="img/clientes/arl-alfa.webp" alt="ARL Alfa"></div>
+    <div><img src="img/clientes/challenger.webp" alt="Challenger"></div><div><img src="img/clientes/aercaribe.webp" alt="Aer Caribe Cargo"></div><div><img src="img/clientes/sofitel.webp" alt="Sofitel Hotels and Resorts"></div>
+  </div>
+</div></section>
 <section class="band" id="contacto"><div class="wrap">
-  <div><h2>Empresas que confían en nosotros</h2><p class="lead">Acompañamos organizaciones de salud, educación, industria, servicios financieros y más.</p>
-    <div class="clients"><span>Icfes</span><span>Servioptica</span><span>Enaex</span><span>Fiduagraria</span><span>Delima Marsh</span></div></div>
+  <div><h2>Hablemos de tu empresa</h2><p class="lead">Cuéntanos qué necesitas: un examen puntual, una jornada en tus instalaciones o un programa completo de SST y bienestar.</p></div>
   <div class="contact"><h3>Hablemos</h3>
     <p>Centro médico: Transversal 19 A # 98-28, piso 4, Bogotá</p>
     <p>Correo: <a href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@entornoycia.co</a></p>
@@ -275,6 +340,37 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 </div></section>
 <footer>ENTORNO Y COMPAÑÍA · La IPS de las Buenas Empresas · Seguridad y Salud en el Trabajo desde 1997 · Cobertura en 68 ciudades y municipios</footer>
 
+<style>
+.ex{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,38,.55)}.ex.on{display:flex}
+.ex article{background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ex .eh{display:flex;gap:16px;align-items:center;padding:24px 26px 0}.ex .eh img{width:72px;height:72px}.ex h3{font-size:28px;margin:0}
+.ex .eb{padding:12px 26px 26px}.ex .eb p{color:var(--mut)}.ex .eb ul{columns:2;column-gap:24px;padding-left:20px}.ex .eb li{break-inside:avoid;margin:3px 0}
+.ex .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.ex .ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.ex .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ex .x{background:none;border:2px solid var(--line);color:var(--az)}
+@media(max-width:560px){.ex .eb ul{columns:1}}
+</style>
+<div class="ex" id="ex" role="dialog" aria-modal="true" aria-labelledby="ex-t"><article><div class="eh"><img id="ex-i" src="" alt=""><h3 id="ex-t"></h3></div><div class="eb" id="ex-b"></div></article></div>
+<script>
+{
+const EX={
+ optometria:{t:'Optometría',i:'visual',p:['Realizamos exámenes para el diagnóstico de agudeza visual, campimetría, percepción del color, motilidad ocular y formulación de corrección visual, para aptitud ocupacional y general.','Recomendaciones visuales y conceptos ajustados al cargo de cada uno de tus trabajadores.'],l:['Visiometría','Optometría','Monturas y lentes','Test de colores','Test de Farnsworth D-15'],w:'Hola, quiero información sobre optometría.'},
+ audiometria:{t:'Audiometría',i:'auditiva',p:['Evaluaciones de capacidad auditiva de tamizaje y diagnóstico clínico. Además, pruebas complementarias del sistema vestibular para oficios de trabajo en alturas y evaluación del sistema fonético para profesionales de la docencia, entre otros.'],l:['Audiometría aérea y clínica','Lavado de oído','Prueba de vértigo','Prueba de voz','Protectores auditivos a la medida'],f:['audiometria-1','audiometria-2'],w:'Hola, quiero información sobre audiometría.'},
+ vacunacion:{t:'Vacunación para adultos',i:'proteccion',p:['Contamos con registro PAI (Programa Ampliado de Inmunizaciones). Definimos el esquema según la matriz de riesgos, la edad de la población y el sector de tu empresa.'],l:['Tétanos','Fiebre amarilla','Influenza','Hepatitis A','Hepatitis B','Hepatitis A + B','Titulación de anticuerpos de hepatitis B','Triple viral (rubéola, sarampión y paperas)','Entre otras'],w:'Hola, quiero información sobre vacunación para adultos.'},
+ laboratorio:{t:'Laboratorio clínico',i:'laboratorio',p:['Diagnósticos con alta precisión, oportunidad y trazabilidad, con estrictos controles de calidad. El laboratorio está en las mismas instalaciones del centro médico y también atendemos en tu empresa o a domicilio.','La mayoría de resultados se entregan en 4 horas; alcohol en sangre a las 24 horas y las pruebas con cultivo en 3 días.'],l:['Hematología y química sanguínea','Parcial de orina y coprológicos','Pruebas hormonales y de tiroides','Alcohol y sustancias psicoactivas','Metales pesados e indicadores biológicos','Exámenes prequirúrgicos'],w:'Hola, quiero solicitar exámenes de laboratorio.'}};
+const ex=document.getElementById('ex'),eb=document.getElementById('ex-b');let back=null;
+const close=()=>{ex.classList.remove('on');back&&back.focus()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-exam]');
+  if(t){e.preventDefault();const d=EX[t.dataset.exam];if(!d)return;back=t;
+    document.getElementById('ex-t').textContent=d.t;document.getElementById('ex-i').src='img/i-'+d.i+'.webp';
+    eb.innerHTML=(d.f?`<div class="ph2">${d.f.map(x=>`<img src="img/${x}.webp" alt="">`).join('')}</div>`:'')+d.p.map(x=>`<p>${x}</p>`).join('')+`<ul>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn wa" data-wa="${d.w}" href="https://wa.me/573134130279?text=${encodeURIComponent(d.w)}">Pedir por WhatsApp</a><button type="button" class="btn x" id="ex-c">Cerrar</button></div>`;
+    ex.classList.add('on');document.getElementById('ex-c').focus();return}
+  if(e.target===ex||e.target.id==='ex-c')close();
+  if(e.target.closest('#ex a[href*="wa.me/"]'))ex.classList.remove('on');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ex.classList.contains('on'))close()});
+}
+</script>
 <script>
 {
 const WA='573134130279';
