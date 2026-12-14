@@ -258,7 +258,7 @@ if('IntersectionObserver'in window&&!rm)new IntersectionObserver(e=>{e.forEach(x
     <ul class="steps"><li>Solicitud por WhatsApp</li><li>Validación del caso</li><li>Redirección a la red de apoyo</li></ul>
     <p class="emg">Servicio por telemedicina, sujeto a validación previa.</p>
   </div>
-  <a class="btn wa" href="https://wa.me/573134130279?text=Hola%2C%20necesito%20solicitar%20el%20apoyo%20de%20atenci%C3%B3n%20prioritaria%20en%20salud%20mental%20por%20telemedicina%20para%20un%20colaborador." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> Solicitar apoyo por WhatsApp</a>
+  <a class="btn wa" data-direct href="https://wa.me/573134130279?text=Hola%2C%20necesito%20solicitar%20el%20apoyo%20de%20atenci%C3%B3n%20prioritaria%20en%20salud%20mental%20por%20telemedicina%20para%20un%20colaborador." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> Solicitar apoyo por WhatsApp</a>
   <div class="lineas">
     <h3>Líneas de ayuda gratuitas</h3>
     <div class="lg">
@@ -470,7 +470,7 @@ try{const s=JSON.parse(localStorage.getItem('eyc-wa')||'{}');if(s.a)act.value=s.
 same.addEventListener('change',()=>{if(same.checked)to.value=from.value;to.disabled=same.checked});
 from.addEventListener('input',()=>{if(same.checked)to.value=from.value});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href*="wa.me/"]');if(!a||a.id==='wf-go')return;
+  const a=e.target.closest('a[href*="wa.me/573134130279"]');if(!a||a.id==='wf-go'||a.hasAttribute('data-direct'))return;
   e.preventDefault();target=a.href;last=a;
   const msg=decodeURIComponent((target.split('text=')[1]||'').replace(/\+/g,' '));
   svc.textContent=msg||'Solicitud por WhatsApp';go.style.display='none';err.textContent='';
