@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perfilador de solicitudes · Entorno y Compañía</title>
-<meta name="claude:search" content="Herramienta interna para perfilar las solicitudes comerciales que llegan por chat, clasificarlas por tipo y asignarles una ruta de atención: rápida, asesorada o de cliente activo. Muestra con qué responder, un mensaje base para copiar y cómo cerrar, y guarda un histórico compartido con estados, seguimientos e indicadores. Es un formulario guiado con una tabla de registro, parecido a un CRM sencillo.">
+<meta name="claude:search" content="Herramienta interna para perfilar las solicitudes comerciales que llegan por chat, clasificarlas por tipo y asignarles una ruta de atención: rápida, asesorada o de cliente activo. Muestra con qué responder, un mensaje base para copiar y cómo cerrar, y guarda un histórico compartido con estados, seguimientos e indicadores, y puede enviar al solicitante un resumen de su solicitud. Es un formulario guiado con una tabla de registro, parecido a un CRM sencillo.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
@@ -65,6 +65,10 @@ main{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
 .aviso{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:14px;display:none}
 .aviso button{margin-top:8px}
 .nota{font-size:13px;color:var(--mute);margin-top:10px}
+.copia{margin-top:16px;padding:14px;border-radius:12px;background:var(--soft)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;margin:0;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:#129365}
+#copiaCorreo{margin-top:12px;max-width:420px}
 </style>
 <main>
 <p id="demo" hidden style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:14px"><strong>Versión de revisión.</strong> Aquí el histórico se guarda solo en este navegador y no lo ve el resto del equipo. La versión de trabajo, con el histórico compartido, es la de Claude.</p>
@@ -84,6 +88,8 @@ main{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
         <div class="campos" id="campos"></div>
         <div class="aviso" id="escalar">Esta empresa pide más de 5 personas o más de una ciudad: conviene pasarla a la ruta asesorada (E3) y enviar cotización.<br><button class="btn sec" id="aE3" type="button">Cambiar a E3</button></div>
         <div class="campos" style="margin-top:14px" id="comunes"></div>
+        <div class="copia"><label class="chk"><input type="checkbox" id="fCopia"> Enviar al solicitante una copia de su solicitud</label>
+          <div id="copiaCorreo" hidden><label for="fCorreoCopia" class="req">Correo del solicitante</label><input id="fCorreoCopia" type="email" placeholder="nombre@correo.com" autocomplete="off"></div></div>
         <p class="nota">No registre nombres de pacientes, datos clínicos ni datos de menores. Para personas, use solo una referencia del chat.</p>
       </div>
     </div>
@@ -109,6 +115,12 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--piz);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;display:none;z-index:9}
 </style>
     <aside class="card res" id="res" aria-live="polite">
+      <div id="copiaPanel" hidden style="margin-bottom:18px;padding:14px;border-radius:12px;background:var(--soft)">
+        <h4 style="margin-top:0">Copia para el solicitante</h4>
+        <p class="nota" id="copiaEstado" style="margin-top:0"></p>
+        <textarea id="copiaTxt" aria-label="Resumen para el solicitante"></textarea>
+        <div class="btns"><button class="btn sec" id="copiaCopiar" type="button">Copiar resumen</button><a class="btn sec" id="copiaMail" style="text-decoration:none;display:inline-flex;align-items:center" href="#">Abrir en el correo</a><button class="btn sec" id="copiaCerrar" type="button">Cerrar</button></div>
+      </div>
       <p class="vacio" id="resVacio">Elija para quién es el servicio y qué necesita. Aquí verá la ruta, con qué responder y cómo cerrar.</p>
       <div id="resLleno" hidden>
         <span class="ruta" id="rRuta"></span>
@@ -183,6 +195,10 @@ document.getElementById('logo').src = LOGO;
 const PORT = 'https://www.experienciasimone.com/entorno-y-compania/portafolio/';
 const WEB = 'https://entornoycia.co/';
 const CERT = 'https://entornoycia.simedi.com.co/certificado/';
+const PERS = 'https://www.experienciasimone.com/entorno-y-compania/personas/#necesitas';
+const PERS2 = 'https://www.experienciasimone.com/entorno-y-compania/personas/#tambien';
+const PAQ = PORT + '#paquetes', NEC = PORT + '#buscar';
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo (armar con el profesiograma)'];
 const RUTAS = { rapida: 'Ruta rápida', asesorada: 'Ruta asesorada', activo: 'Cliente activo' };
 const ESTADOS = ['Nueva', 'En curso', 'Cotizada', 'Agendada', 'Ganada', 'Perdida'];
 const CIIU = ['A · Agricultura, ganadería y pesca', 'B · Minas y canteras', 'C · Industria manufacturera', 'D · Electricidad y gas', 'E · Agua y residuos', 'F · Construcción', 'G · Comercio', 'H · Transporte y almacenamiento', 'I · Alojamiento y comida', 'J · Información y comunicaciones', 'K · Financieras y seguros', 'L · Inmobiliarias', 'M · Profesionales y científicas', 'N · Servicios administrativos', 'O · Administración pública', 'P · Educación', 'Q · Salud humana', 'R · Arte y entretenimiento', 'S · Otros servicios', 'T · Hogares empleadores', 'U · Organizaciones extraterritoriales'];
@@ -194,11 +210,21 @@ const MAIL = ['correo', 'Correo del contacto', 'email', 'nombre@empresa.com', 1]
 const CI = ['ciiu', 'Actividad económica (CIIU)', 'select', CIIU, 1];
 
 const TIPOS = {
-  P1: { n: 'Independiente o contratista', d: 'Examen para contrato, orden de servicio o ARL', r: 'rapida',
+  P1: { n: 'Independiente o contratista', d: 'Afiliación a la ARL o contrato de prestación de servicios', r: 'rapida',
     c: [['oficio', 'Oficio o actividad', 'text', 'Ej.: ingeniero de obra', 1], ['riesgo', 'Nivel de riesgo ARL', 'select', ['I', 'II', 'III', 'IV', 'V', 'No lo sabe'], 0], ['pruebas', 'Pruebas que pide la entidad', 'text', 'Ej.: optometría, audiometría', 0], ['modalidad', 'Modalidad', 'select', ['Sede', 'Telemedicina (validación previa)', 'Domicilio'], 1]],
-    h: [['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Portafolio: paquete Profesionales independientes', PORT], ['Precio particular por chat']],
+    h: [['Portafolio para personas: ARL y contrato de prestación de servicios', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Precio particular por chat']],
     k: ['Cita en sede, o telemedicina tras validación previa', 'Pago particular antes de la cita', 'Enviar el enlace de certificados y citas'],
     m: 'Con gusto le ayudamos. Para indicarle el examen correcto, ¿nos cuenta a qué se dedica y si la entidad que lo contrata le pidió alguna prueba adicional (por ejemplo, optometría o audiometría)? El examen preocupacional tiene una vigencia de hasta tres años y le sirve para todos sus contratos si se valora el riesgo más alto.' },
+  P6: { n: 'Persona con contrato laboral', d: 'Examen de ingreso que le pide la empresa', r: 'rapida',
+    c: [['cargo', 'Cargo al que ingresa', 'text', 'Ej.: auxiliar contable', 1], ['orden', 'Carta u orden de la empresa', 'select', ['La envió por chat', 'Pendiente de enviar'], 1], ['pruebas', 'Exámenes que pide la empresa', 'text', 'Ej.: optometría, laboratorio', 0]],
+    h: [['Portafolio para personas: contrato laboral', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Si la empresa no es cliente, ofrecer el portafolio empresarial', PORT]],
+    k: ['Cita en sede', 'Pago particular o a cargo de la empresa, según la orden', 'Concepto de aptitud para entregar a la empresa'],
+    m: '¡Felicitaciones por su nuevo trabajo! Para agendar su examen de ingreso, ¿nos comparte la carta u orden de la empresa con los exámenes que le pidieron y el cargo al que ingresa? Recuerde traer su documento de identidad y, si usa gafas, sus lentes.' },
+  P7: { n: 'Otros servicios particulares', d: 'Laboratorio, vacunación, optometría o audiometría', r: 'rapida',
+    c: [['servicio', 'Servicio', 'select', ['Laboratorio clínico', 'Vacunación', 'Optometría', 'Audiometría', 'Otro'], 1], ['detalle', 'Qué necesita', 'text', 'Ej.: hemograma, vacuna de tétanos', 0], ['modalidad', 'Modalidad', 'select', ['En sede', 'A domicilio'], 1]],
+    h: [['Portafolio para personas: también para ti', PERS2], ['Catálogo de WhatsApp: colección Laboratorio clínico'], ['Precio particular por chat']],
+    k: ['Cita en sede o a domicilio', 'Indicaciones de preparación (ayuno, descanso auditivo, lentes)', 'Resultados en línea'],
+    m: 'Con gusto. ¿Nos cuenta qué examen o vacuna necesita y si prefiere venir a la sede o que vayamos a su casa u oficina? Le confirmamos el valor, la preparación y el horario.' },
   P2: { n: 'Persona con cirugía programada', d: 'Exámenes prequirúrgicos con orden médica', r: 'rapida',
     c: [['orden', 'Orden médica', 'select', ['La envió por chat', 'Pendiente de enviar'], 1], ['fechaCx', 'Fecha de la cirugía', 'date', '', 1], ['modalidad', 'Toma de muestras', 'select', ['En sede', 'A domicilio'], 1]],
     h: [['Catálogo de WhatsApp: paquete Prequirúrgicos · pago particular'], ['Requisitos de preparación (ayuno)']],
@@ -219,28 +245,38 @@ const TIPOS = {
     h: [['Web: sección Huoli', WEB], ['Portafolio: Huoli', PORT], ['Llamada con el equipo Huoli']],
     k: ['Valoración inicial agendada', 'Seguimiento a los 3 días si no agenda'],
     m: '¡Qué bueno que quiera cuidarse! Huoli es nuestro programa de medicina de estilo de vida: empieza con una valoración y un plan a su medida. ¿Nos cuenta qué le gustaría mejorar y cuándo podemos llamarle para explicarle cómo funciona?' },
-  E1: { n: 'Gestión humana de cliente activo', d: 'Pocos exámenes con tarifa acordada', r: 'activo',
+  E1: { n: 'Gestión humana de cliente activo', d: 'Exámenes específicos · soy cliente', r: 'activo',
     c: [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1]],
-    h: [['Tarifa acordada con la empresa'], ['Agendamiento directo por WhatsApp'], ['Certificados con el usuario de la empresa', CERT]],
+    h: [['Tarifa vigente de la empresa'], ['Agendamiento directo por WhatsApp'], ['Certificados con el usuario de la empresa', CERT]],
     k: ['Citas confirmadas el mismo día', 'Certificados en línea', 'Soporte con un profesional de la salud'],
-    m: '¡Hola! Con gusto agendamos. ¿Nos confirma el número de personas, sus cargos y el tipo de examen? Aplicamos la tarifa acordada con su empresa y le enviamos las citas hoy mismo.' },
-  E2: { n: 'Empresa nueva, pedido pequeño', d: 'Uno a cinco exámenes, un perfil, una ciudad', r: 'rapida',
+    m: '¡Hola! Con gusto agendamos. ¿Nos confirma el número de personas, sus cargos y el tipo de examen? Aplicamos la tarifa vigente de su empresa y le enviamos las citas hoy mismo.' },
+  E2: { n: 'Empresa nueva, pedido pequeño', d: 'Empresa nueva: pocos exámenes puntuales', r: 'rapida',
     c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, ['cargos', 'Cargo o perfil', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CONT, MAIL],
     h: [['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización corta por correo, si la pide'], ['Portafolio: enlace general', PORT]],
     k: ['Orden de servicio y pago', 'Ofrecer la tarifa empresarial para próximos pedidos'],
     m: 'Gracias por pensar en nosotros. ¿Nos indica el nombre de la empresa, el cargo y cuántas personas necesita evaluar? Le compartimos el paquete por cargo y, si lo prefiere, se lo enviamos por correo.' },
+  E6: { n: 'Empresa que pide un paquete por cargo', d: 'Paquetes por cargo', r: 'rapida',
+    c: [EMP, CI, ['paquete', 'Paquete', 'select', PAQUETES, 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT, MAIL],
+    h: [['Portafolio: paquetes por cargo', PAQ], ['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización por correo si son varios cargos o ciudades']],
+    k: ['Confirmar el paquete con el profesiograma de la empresa', 'Orden de servicio y citas', 'Enviar el enlace de certificados'],
+    m: 'Gracias por pensar en nosotros. Aquí puede ver lo que incluye cada paquete por cargo: https://www.experienciasimone.com/entorno-y-compania/portafolio/#paquetes . ¿Para qué cargo lo necesita y cuántas personas son? Si tiene el profesiograma, lo ajustamos a él.' },
   E3: { n: 'Empresa con varios perfiles o ciudades', d: 'Ingresos, periódicos o jornada extramural', r: 'asesorada',
     c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Perfiles y cuántos por perfil', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['Sede', 'Jornada extramural', 'Mixta', 'Telemedicina (validación previa)'], 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT, MAIL],
     h: [['Plantilla de cotización horizontal, por correo'], ['Portafolio: enlace dentro de la cotización', PORT], ['Visita previa si es jornada extramural']],
     k: ['Seguimiento a los 2 y a los 7 días', 'Orden de servicio y cronograma', 'Crear el usuario de certificados de la empresa'],
     m: 'Gracias por pensar en nosotros. Para preparar la mejor propuesta, ¿nos indica cuántas personas necesita evaluar, para qué cargos y en qué ciudades? Si tiene el profesiograma, nos ayuda mucho. Le enviamos la cotización al correo que nos indique en máximo un día hábil.' },
+  E7: { n: 'Empresa con una necesidad de SST', d: 'Profesiograma, batería de riesgo psicosocial y otras necesidades', r: 'asesorada',
+    c: [EMP, CI, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', 'Última vez que se hizo', 'text', 'Ej.: 2024, nunca', 0], CONT, MAIL],
+    h: [['Portafolio: ¿qué necesitas cumplir?', NEC], ['Reunión corta con un asesor'], ['Cotización por correo']],
+    k: ['Cotización máximo 1 día hábil después de la reunión', 'Seguimiento a los 2 y a los 7 días', 'Cronograma de aplicación acordado'],
+    m: 'Gracias por su interés. Para cotizarle bien, ¿nos indica cuántos colaboradores tiene la empresa, su actividad económica y cuándo se hizo por última vez? Si le queda bien, agendamos una llamada corta con uno de nuestros asesores.' },
   E4: { n: 'Empresa que planea su presupuesto anual', d: 'Tarifas para el año, licitación o comparación', r: 'asesorada',
     c: [EMP, CI, ['planta', 'Planta total', 'number', '120', 1], ['examenesAno', 'Exámenes del año', 'text', 'Ingresos, periódicos y egresos esperados', 1], CONT, MAIL],
     h: [['Plantilla de tarifario horizontal, por correo'], ['Presupuesto calculado con su planta']],
     k: ['Reunión de revisión del tarifario', 'Firma de la tarifa del año'],
     m: 'Con gusto le enviamos nuestro tarifario empresarial. Si nos comparte su planta por cargo y cuántos ingresos, periódicos y egresos espera en el año, le devolvemos el presupuesto calculado.' },
   E5: { n: 'SG-SST, capacitación o bienestar', d: 'Asesoría SST, salud mental o Huoli Wellbeing', r: 'asesorada',
-    c: [EMP, ['necesidad', 'Necesidad principal', 'select', ['Asesoría SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], ['decide', 'Quién decide y para cuándo', 'text', 'Ej.: gerencia, en febrero', 0], CONT, MAIL],
+    c: [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], ['decide', 'Quién decide y para cuándo', 'text', 'Ej.: gerencia, en febrero', 0], CONT, MAIL],
     h: [['Portafolio: SG-SST o salud mental', PORT], ['Reunión de diagnóstico con un asesor'], ['Propuesta a la medida']],
     k: ['Propuesta enviada máximo 3 días hábiles después de la reunión', 'Seguimiento semanal'],
     m: 'Gracias por su interés. Para entender bien lo que necesita su empresa, le proponemos una reunión corta de diagnóstico con uno de nuestros asesores. ¿Qué día y hora le queda bien esta semana?' },
@@ -252,9 +288,9 @@ const TIPOS = {
 };
 
 const QUIEN = [
-  ['persona', 'Para la misma persona', 'Independiente, cirugía, salud mental, Huoli', ['P1', 'P2', 'P4', 'P5']],
+  ['persona', 'Para la misma persona', 'ARL, contratos, cirugía, laboratorio, Huoli', ['P1', 'P6', 'P2', 'P7', 'P4', 'P5']],
   ['hijo', 'Para su hijo(a)', 'Examen escolar o Huoli Family', ['P3', 'P5']],
-  ['empresa', 'Para una empresa', 'Gestión humana, SST, bienestar', ['E1', 'E2', 'E3', 'E4', 'E5']],
+  ['empresa', 'Para una empresa', 'Exámenes, paquetes, SST, bienestar', ['E1', 'E2', 'E6', 'E3', 'E7', 'E4', 'E5']],
   ['cliente', 'Ya es cliente: certificados o una inquietud', 'Soporte y PQRS', ['C']],
 ];
 const COMUNES = [['canal', 'Canal', 'select', ['WhatsApp', 'Correo', 'Teléfono', 'Formulario web o portafolio', 'Presencial'], 1], ['ciudadOrigen', 'Ciudad desde la que escribe', 'text', 'Ej.: Bogotá', 0], ['ciudadServicio', 'Ciudad donde se presta el servicio', 'text', 'Si son varias, sepárelas con comas', 1], ['referencia', 'Referencia del chat', 'text', 'Ej.: últimos 4 dígitos del WhatsApp', 0], ['atendio', 'Atendido por', 'text', 'Su nombre o rol', 0], ['notas', 'Notas', 'text', 'Sin datos clínicos', 0]];
@@ -280,7 +316,7 @@ $('f-canal').value = 'WhatsApp';
 $('f-atendio').value = ls.get('perfilador.atendio');
 
 function elegirQuien(q) {
-  st.quien = q; st.tipo = '';
+  st.quien = q; st.tipo = ''; $('copiaPanel').hidden = true;
   document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
   const tipos = QUIEN.find((x) => x[0] === q)[3];
   $('motivo').innerHTML = tipos.map((t) => `<button class="opt" type="button" data-t="${t}" aria-pressed="false"><strong>${esc(TIPOS[t].d)}</strong><span>${t} · ${esc(RUTAS[TIPOS[t].r])}</span></button>`).join('');
@@ -328,7 +364,7 @@ function actualizar() {
   $('pct').textContent = p + ' %'; $('barra').style.width = p + '%';
   const { campos, comunes } = leer();
   const varias = (comunes.ciudadServicio || '').includes(',');
-  $('escalar').style.display = st.tipo === 'E2' && (Number(campos.personas) > 5 || varias) ? 'block' : 'none';
+  $('escalar').style.display = ['E2', 'E6'].includes(st.tipo) && (Number(campos.personas) > 5 || varias) ? 'block' : 'none';
 }
 document.querySelector('#v-nueva').addEventListener('input', (e) => { if (e.target.matches('[data-k]')) actualizar(); });
 document.querySelector('#v-nueva').addEventListener('change', (e) => { if (e.target.matches('[data-k]')) actualizar(); });
@@ -342,10 +378,40 @@ function limpiar() {
   st = { quien: '', tipo: '' };
   document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   $('paso2').hidden = true; $('paso3').hidden = true; $('campos').innerHTML = '';
+  $('fCopia').checked = false; $('copiaCorreo').hidden = true; $('fCorreoCopia').value = '';
   document.querySelectorAll('#comunes [data-k]').forEach((e) => { if (!['canal', 'atendio'].includes(e.dataset.k)) e.value = ''; });
   mostrar(); window.scrollTo({ top: 0 });
 }
 $('limpiar').addEventListener('click', limpiar);
+
+const validoCorreo = (c) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+$('fCopia').addEventListener('change', () => {
+  $('copiaCorreo').hidden = !$('fCopia').checked;
+  const c = $('f-correo'); if ($('fCopia').checked && c && c.value && !$('fCorreoCopia').value) $('fCorreoCopia').value = c.value;
+});
+function resumen(tipo, campos, comunes) {
+  const t = TIPOS[tipo];
+  const lineas = Object.entries(campos).filter(([k]) => !['correo', 'contacto', 'nit', 'ciiu'].includes(k)).map(([k, v]) => '- ' + etiqueta(tipo, k) + ': ' + v);
+  return ['Hola. Gracias por escribir a Entorno y Compañía.', '', 'Este es el resumen de su solicitud del ' + new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ':', '', '- Servicio: ' + t.d, ...lineas, '- Ciudad del servicio: ' + (comunes.ciudadServicio || ''), '', (t.r === 'asesorada' ? 'Próximo paso: un asesor le contactará para preparar su propuesta.' : 'Próximo paso: le confirmamos los detalles y el horario por este mismo medio.'), '', 'Si necesita algo más, escríbanos:', 'WhatsApp +57 313 413 0279 · gestioncomercial@entornoycia.co', 'Certificados y citas: ' + CERT].join('\n');
+}
+function mostrarCopia(texto, correo, estado) {
+  $('copiaPanel').hidden = false; $('copiaTxt').value = texto; $('copiaEstado').textContent = estado;
+  $('copiaMail').href = 'mailto:' + encodeURIComponent(correo) + '?cc=gestioncomercial@entornoycia.co&subject=' + encodeURIComponent('Resumen de su solicitud · Entorno y Compañía') + '&body=' + encodeURIComponent(texto);
+}
+async function enviarCopia(texto, correo) {
+  const enClaude = !!(window.claude && window.claude.use);
+  if (!enClaude) {
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/gestioncomercial@entornoycia.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'Resumen de su solicitud · Entorno y Compañía', _cc: correo, _template: 'box', _captcha: 'false', Resumen: texto }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && String(j.success) === 'true') { mostrarCopia(texto, correo, 'Se envió el resumen a ' + correo + ' con copia a gestión comercial. Si no llega, use los botones.'); return; }
+    } catch (e) {}
+  }
+  mostrarCopia(texto, correo, 'Envíe esta copia a ' + correo + ': ábrala en su correo (va con copia a gestioncomercial@entornoycia.co) o copie el resumen y péguelo en el chat.');
+}
+$('copiaCopiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('copiaTxt').value); toast('Resumen copiado'); } catch (e) { $('copiaTxt').select(); toast('Seleccionado: use Ctrl+C'); } });
+$('copiaCerrar').addEventListener('click', () => { $('copiaPanel').hidden = true; });
 
 // ---------- base de datos ----------
 let db = null, filas = [], soloLectura = false;
@@ -368,8 +434,12 @@ $('guardar').addEventListener('click', async () => {
   ls.set('perfilador.atendio', comunes.atendio);
   const t = TIPOS[st.tipo];
   const doc = { tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, completo: completitud() === 100, estado: 'Nueva', seguimiento: t.r === 'asesorada' ? masDias(2) : '', fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
+  const quiereCopia = $('fCopia').checked, correoCopia = $('fCorreoCopia').value.trim();
+  if (quiereCopia && !validoCorreo(correoCopia)) { $('fCorreoCopia').focus(); toast('Revise el correo del solicitante'); return; }
+  doc.copia = quiereCopia;
+  const texto = quiereCopia ? resumen(st.tipo, campos, comunes) : '';
   const b = $('guardar'); b.disabled = true;
-  try { await col().add(doc); toast('Solicitud guardada en el histórico'); limpiar(); }
+  try { await col().add(doc); toast('Solicitud guardada en el histórico'); limpiar(); if (quiereCopia) enviarCopia(texto, correoCopia); }
   catch (e) {
     if (e && e.code === 'invalid_argument') { soloLectura = true; $('notaGuardar').textContent = 'Su acceso a esta herramienta es de solo lectura: pida a la administradora permiso de colaboradora para guardar.'; }
     else if (e && e.code === 'quota_exceeded') $('notaGuardar').textContent = 'El histórico llegó a su capacidad: exporte el CSV y pida archivar solicitudes antiguas.';
@@ -432,11 +502,11 @@ $('filas').addEventListener('change', async (e) => {
 });
 
 // exportar
-const CSVCOLS = [['fecha', 'Fecha'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['quien', 'Para quién'], ['canal', 'Canal'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['referencia', 'Referencia'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['atendio', 'Atendió'], ['notas', 'Notas']];
+const CSVCOLS = [['fecha', 'Fecha'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['quien', 'Para quién'], ['canal', 'Canal'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['referencia', 'Referencia'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Copia al solicitante'], ['atendio', 'Atendió'], ['notas', 'Notas']];
 function csv() {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const head = CSVCOLS.map((c) => q(c[1])).concat(q('Empresa'), q('Detalle'));
-  const rows = filtradas().map((d) => CSVCOLS.map(([k]) => q(k === 'ruta' ? RUTAS[d.ruta] : k === 'completo' ? (d.completo ? 'Sí' : 'No') : d[k])).concat(q(d.campos?.empresa), q(Object.entries(d.campos || {}).map(([k, v]) => etiqueta(d.tipo, k) + ': ' + v).join(' | '))).join(','));
+  const rows = filtradas().map((d) => CSVCOLS.map(([k]) => q(k === 'ruta' ? RUTAS[d.ruta] : k === 'completo' ? (d.completo ? 'Sí' : 'No') : k === 'copia' ? (d.copia ? 'Sí' : 'No') : d[k])).concat(q(d.campos?.empresa), q(Object.entries(d.campos || {}).map(([k, v]) => etiqueta(d.tipo, k) + ': ' + v).join(' | '))).join(','));
   return '﻿' + [head.join(','), ...rows].join('\n');
 }
 let downloads = null;
