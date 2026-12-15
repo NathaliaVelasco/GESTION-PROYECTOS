@@ -35,7 +35,7 @@ label{display:block;font-size:15px;font-weight:700;margin:0 0 6px}
   <img id="logo" alt="Entorno y Compañía">
   <div class="chips"><span>IPS especializada en SST desde 1997</span><span>Certificados en línea</span><span>68 ciudades y municipios</span></div>
   <h1>¡Hola! Cuéntanos qué necesitas</h1>
-  <p>En dos minutos nos dices para quién es el servicio y te respondemos por el canal que prefieras. Si es algo puntual, te agendamos el mismo día.</p>
+  <p>En dos minutos nos dices para quién es el servicio. Pídelo hoy: te respondemos por el canal que prefieras en máximo 24 horas hábiles, de lunes a viernes de 7:00 a. m. a 4:00 p. m.</p>
 </div></header>
 
 <style>
@@ -89,6 +89,8 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
       <div><label for="ciudadOrigen">Ciudad desde la que escribes</label><input id="ciudadOrigen" placeholder="Ej.: Bogotá"></div>
       <div><label for="ciudadServicio" class="req">Ciudad donde necesitas el servicio</label><input id="ciudadServicio" placeholder="Si son varias, sepáralas con comas"></div>
       <div><label for="asesor">¿Alguien de nuestro equipo ya te está asesorando?</label><input id="asesor" placeholder="Si es así, escribe su nombre"></div>
+      <div><label for="medio">¿Cómo nos conociste?</label>
+        <select id="medio"><option value="">Elige…</option><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>Página web</option><option>Portafolio</option><option>Recomendación</option><option>Ya soy cliente</option><option>Otro</option></select></div>
       <div><label for="notas">Notas (observaciones o recomendaciones)</label><input id="notas" placeholder="Algo que debamos tener en cuenta"></div>
     </div>
     <div class="sub">
@@ -138,7 +140,8 @@ const WA = '573134130279', MAILTO = 'gestioncomercial@entornoycia.co';
 const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
 const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
 const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
-const CIIU = ['ciiu', 'Actividad económica principal (CIIU)', 'select', ['A · Agricultura, ganadería y pesca', 'B · Minas y canteras', 'C · Industria manufacturera', 'D · Electricidad y gas', 'E · Agua y residuos', 'F · Construcción', 'G · Comercio', 'H · Transporte y almacenamiento', 'I · Alojamiento y comida', 'J · Información y comunicaciones', 'K · Financieras y seguros', 'L · Inmobiliarias', 'M · Profesionales y científicas', 'N · Servicios administrativos', 'O · Administración pública', 'P · Educación', 'Q · Salud humana', 'R · Arte y entretenimiento', 'S · Otros servicios', 'T · Hogares empleadores', 'U · Organizaciones extraterritoriales', 'No lo sé'], 1];
+const CIIU = ['ciiu', 'Actividad económica principal de la empresa', 'select', ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'], 1, 'Elige la que más se parece a lo que hace tu empresa. Nos ayuda a saber el nivel de riesgo y los exámenes que corresponden a cada cargo.'];
+const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0, 'Aparece en el certificado de afiliación a la ARL.'];
 // [codigo, título, descripción, campos]
 const OPC = {
   yo: [
@@ -146,7 +149,7 @@ const OPC = {
     ['P6', 'Me contrataron: exámenes de ingreso', 'La empresa me pidió exámenes', [['cargo', 'Cargo al que ingresas', 'text', 'Ej.: auxiliar contable', 1], ['pruebas', 'Exámenes que te pidió la empresa', 'text', 'Ej.: optometría, laboratorio', 0], ARCH('Foto de la carta u orden de la empresa')]],
     ['P2', 'Exámenes prequirúrgicos', 'Antes de una cirugía, con orden médica', [['fechaCx', 'Fecha de tu cirugía', 'date', '', 1], ['modalidad', '¿Dónde prefieres la toma de muestras?', 'select', ['En la sede', 'A domicilio'], 1], ARCH('Foto de la orden médica')]],
     ['P7', 'Laboratorio, vacunación, optometría o audiometría', 'Un examen o una vacuna', [['servicio', 'Servicio', 'select', ['Laboratorio clínico', 'Vacunación', 'Optometría', 'Audiometría', 'Otro'], 1], ['detalle', '¿Qué examen o vacuna necesitas?', 'text', 'Ej.: hemograma, vacuna de tétanos', 0], ['modalidad', '¿Dónde lo prefieres?', 'select', ['En la sede', 'A domicilio'], 1]]],
-    ['P5', 'Huoli: medicina de estilo de vida', 'Chequeo y plan para cuidarme', [['programa', 'Programa', 'select', ['Huoli Care', 'Aún no sé'], 1], ['interes', '¿Qué te gustaría mejorar?', 'text', 'Ej.: sueño, alimentación, estrés', 1]]],
+    ['P5', 'Huoli: medicina de estilo de vida', 'Para mí o para mi familia', [['programa', 'Programa', 'select', ['Huoli Care · para mí', 'Huoli Family · para mi familia', 'Aún no sé'], 1], ['interes', '¿Qué te gustaría mejorar?', 'text', 'Ej.: sueño, alimentación, estrés', 1]]],
     ['P4', 'Apoyo en salud mental', 'Hablar con un profesional', []],
   ],
   hijo: [
@@ -155,11 +158,11 @@ const OPC = {
   ],
   empresa: [
     ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1], CARGO]],
-    ['E2', 'Somos empresa nueva: pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, ['cargos', 'Cargo o perfil', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CARGO]],
-    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
-    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, CIIU, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesAno', 'Exámenes que esperan en el año', 'text', 'Ingresos, periódicos y egresos', 1], CARGO]],
+    ['E2', 'Somos empresa nueva: pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['cargos', 'Cargo', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CARGO]],
+    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
+    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesAno', 'Exámenes que esperan en el año', 'text', 'Ingresos, periódicos y egresos', 1], CARGO]],
     ['E5', 'Asesoría SG-SST, capacitación o bienestar', 'SST, salud mental, Huoli Wellbeing', [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], CARGO]],
   ],
   cliente: [
@@ -173,9 +176,10 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let st = { quien: '', op: null };
 
-function campo([id, et, ty, op, rq]) {
+function campo([id, et, ty, op, rq, ay]) {
   const lab = `<label for="c-${id}" class="${rq ? 'req' : ''}">${esc(et)}</label>`;
-  if (ty === 'select') return `<div>${lab}<select id="c-${id}" data-k="${id}"><option value="">Elige…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
+  const ayu = ay ? `<div class="ayuda">${esc(ay)}</div>` : '';
+  if (ty === 'select') return `<div${id === 'ciiu' ? ' style="grid-column:1/-1"' : ''}>${lab}<select id="c-${id}" data-k="${id}"><option value="">Elige…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select>${ayu}</div>`;
   if (ty === 'file') return `<div>${lab}<input id="c-${id}" type="file" accept="image/*,application/pdf"><div class="ayuda">${esc(op)}. También puedes enviarla luego por WhatsApp.</div></div>`;
   return `<div>${lab}<input id="c-${id}" data-k="${id}" type="${ty}" placeholder="${esc(op)}"${ty === 'number' ? ' min="0" inputmode="numeric"' : ''}></div>`;
 }
@@ -212,6 +216,17 @@ const codigo = () => { const d = new Date(); return 'ES-' + String(d.getFullYear
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 const val = (id) => $(id).value.trim();
 
+// Enlaces con tipo y origen: ?tipo=P3&origen=instagram
+(() => {
+  const q = new URLSearchParams(location.search);
+  const MEDIOS = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', web: 'Página web', portafolio: 'Portafolio', recomendacion: 'Recomendación', cliente: 'Ya soy cliente' };
+  const o = (q.get('origen') || '').toLowerCase();
+  if (MEDIOS[o]) $('medio').value = MEDIOS[o];
+  const t = (q.get('tipo') || '').toUpperCase(), quien = q.get('para');
+  if (!t) return;
+  const orden = quien && OPC[quien] ? [quien] : ['yo', 'hijo', 'empresa', 'cliente'];
+  for (const k of orden) { const i = OPC[k].findIndex((x) => x[0] === t); if (i >= 0) { elegirQuien(k); elegirOp(i); for (const [c, v] of q) { const el = $('c-' + c); if (el && el.tagName === 'SELECT' && [...el.options].some((o) => o.text === v)) el.value = v; } return; } }
+})();
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('err'); err.textContent = '';
@@ -234,10 +249,10 @@ $('form').addEventListener('submit', async (e) => {
   if (archivo) campos.archivo = 'Adjunto: ' + archivo.name;
 
   const cod = codigo();
-  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: val('wa4'), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: val('wa4'), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
   const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
   const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
-  const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefiere que le contacten por: ' + canal, reg.wa4 ? '- WhatsApp terminado en: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Le asesora: ' + reg.asesor : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
+  const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp terminado en: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
 
   const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   let ok = false;
@@ -262,7 +277,7 @@ $('form').addEventListener('submit', async (e) => {
   $('gResumen').textContent = resumen;
   if (ok) {
     $('gTitulo').textContent = '¡Listo! Recibimos tu solicitud';
-    $('gTexto').textContent = 'Te contactaremos por ' + ({ 'WhatsApp': 'WhatsApp', 'Correo electrónico': 'correo electrónico', 'Llamada telefónica': 'llamada' }[canal]) + ' en horario de atención' + (reg.copia ? ', y te enviamos una copia a ' + correo : '') + '. Si quieres avanzar ya, continúa por WhatsApp con este resumen' + (archivo ? '.' : '.');
+    $('gTexto').textContent = 'Te contactaremos por ' + ({ 'WhatsApp': 'WhatsApp', 'Correo electrónico': 'correo electrónico', 'Llamada telefónica': 'llamada' }[canal]) + ' en máximo 24 horas hábiles' + (reg.copia ? ', y te enviamos una copia a ' + correo : '') + '. Si quieres avanzar ya, continúa por WhatsApp con este resumen' + (archivo ? '.' : '.');
     $('gWa').textContent = 'Continuar por WhatsApp';
   } else {
     $('gTitulo').textContent = 'Casi listo: envíanosla por WhatsApp';

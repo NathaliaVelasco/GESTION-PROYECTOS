@@ -90,6 +90,7 @@ tr.det>td{background:var(--soft)}
     <div class="kpi rutas"><small>Por ruta (este mes)</small><div id="kRutas"></div></div>
     <div class="kpi"><small>Conversión (ganadas / cerradas)</small><strong id="kConv">—</strong></div>
     <div class="kpi alerta"><small>Seguimientos vencidos</small><strong id="kVenc">0</strong></div>
+    <div class="kpi rutas"><small>Cómo nos conocieron (este mes)</small><div id="kMedios"></div></div>
   </div>
   <div class="filtros">
     <div><label for="fBuscar">Buscar</label><input id="fBuscar" placeholder="Nombre, empresa, código, ciudad…"></div>
@@ -211,86 +212,90 @@ const PAQ = PORT + '#paquetes', NEC = PORT + '#buscar';
 const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo (armar con el profesiograma)'];
 const RUTAS = { rapida: 'Ruta rápida', asesorada: 'Ruta asesorada', activo: 'Cliente activo' };
 const ESTADOS = ['Nueva', 'En curso', 'Cotizada', 'Agendada', 'Ganada', 'Perdida'];
-const CIIU = ['A · Agricultura, ganadería y pesca', 'B · Minas y canteras', 'C · Industria manufacturera', 'D · Electricidad y gas', 'E · Agua y residuos', 'F · Construcción', 'G · Comercio', 'H · Transporte y almacenamiento', 'I · Alojamiento y comida', 'J · Información y comunicaciones', 'K · Financieras y seguros', 'L · Inmobiliarias', 'M · Profesionales y científicas', 'N · Servicios administrativos', 'O · Administración pública', 'P · Educación', 'Q · Salud humana', 'R · Arte y entretenimiento', 'S · Otros servicios', 'T · Hogares empleadores', 'U · Organizaciones extraterritoriales', 'No lo sé'];
+const CIIU = ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'];
 const EMP = ['empresa', 'Empresa', 'text', 'Razón social', 1];
 const CONT = ['contacto', 'Cargo del contacto', 'text', 'Ej.: analista de gestión humana', 1];
-const CI = ['ciiu', 'Actividad económica (CIIU)', 'select', CIIU, 1];
+const CI = ['ciiu', 'Actividad económica principal (CIIU)', 'select', CIIU, 1];
+const RI = ['riesgo', 'Nivel de riesgo ARL', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0];
+// Días hábiles hasta el seguimiento, según el tipo (ruta asesorada)
+const SEG = { P5: 3, E3: 2, E7: 2, E4: 2, E5: 5 };
+const MEDIOS = ['Instagram', 'LinkedIn', 'Facebook', 'Página web', 'Portafolio', 'Recomendación', 'Ya es cliente', 'Otro'];
 const TIPOS = {
   P1: { n: 'Independiente o contratista', d: 'Afiliación a la ARL o contrato de prestación de servicios', r: 'rapida',
     c: [['oficio', 'Oficio o actividad', 'text', 'Ej.: ingeniero de obra', 1], ['riesgo', 'Nivel de riesgo ARL', 'select', ['I', 'II', 'III', 'IV', 'V', 'No lo sabe'], 0], ['pruebas', 'Pruebas que pide la entidad', 'text', 'Ej.: optometría, audiometría', 0], ['modalidad', 'Modalidad', 'select', ['Sede', 'Telemedicina (validación previa)', 'Domicilio'], 1]],
     h: [['Portafolio para personas: ARL y contrato de prestación de servicios', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Precio particular por chat']],
     k: ['Cita en sede, o telemedicina tras validación previa', 'Pago particular antes de la cita', 'Enviar el enlace de certificados y citas'],
-    m: 'Con gusto le ayudamos. Para indicarle el examen correcto, ¿nos cuenta a qué se dedica y si la entidad que lo contrata le pidió alguna prueba adicional (por ejemplo, optometría o audiometría)? El examen preocupacional tiene una vigencia de hasta tres años y le sirve para todos sus contratos si se valora el riesgo más alto.' },
+    m: 'Con gusto te ayudamos. Para indicarte el examen correcto, ¿nos cuentas a qué te dedicas y si la entidad que te contrata te pidió alguna prueba adicional (por ejemplo, optometría o audiometría)? El examen preocupacional tiene una vigencia de hasta tres años y te sirve para todos tus contratos si se valora el riesgo más alto.' },
   P6: { n: 'Persona con contrato laboral', d: 'Examen de ingreso que le pide la empresa', r: 'rapida',
     c: [['cargo', 'Cargo al que ingresa', 'text', 'Ej.: auxiliar contable', 1], ['orden', 'Carta u orden de la empresa', 'select', ['La envió por chat', 'Pendiente de enviar'], 0], ['pruebas', 'Exámenes que pide la empresa', 'text', 'Ej.: optometría, laboratorio', 0]],
     h: [['Portafolio para personas: contrato laboral', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Si la empresa no es cliente, ofrecer el portafolio empresarial', PORT]],
     k: ['Cita en sede', 'Pago particular o a cargo de la empresa, según la orden', 'Concepto de aptitud para entregar a la empresa'],
-    m: '¡Felicitaciones por su nuevo trabajo! Para agendar su examen de ingreso, ¿nos comparte la carta u orden de la empresa con los exámenes que le pidieron y el cargo al que ingresa? Recuerde traer su documento de identidad y, si usa gafas, sus lentes.' },
+    m: '¡Felicitaciones por tu nuevo trabajo! Para agendar tu examen de ingreso, ¿nos compartes la carta u orden de la empresa con los exámenes que te pidieron y el cargo al que ingresas? Recuerda traer tu documento de identidad y, si usas gafas, tus lentes.' },
   P7: { n: 'Otros servicios particulares', d: 'Laboratorio, vacunación, optometría o audiometría', r: 'rapida',
     c: [['servicio', 'Servicio', 'select', ['Laboratorio clínico', 'Vacunación', 'Optometría', 'Audiometría', 'Otro'], 1], ['detalle', 'Qué necesita', 'text', 'Ej.: hemograma, vacuna de tétanos', 0], ['modalidad', 'Modalidad', 'select', ['En sede', 'A domicilio'], 1]],
     h: [['Portafolio para personas: también para ti', PERS2], ['Catálogo de WhatsApp: colección Laboratorio clínico'], ['Precio particular por chat']],
     k: ['Cita en sede o a domicilio', 'Indicaciones de preparación (ayuno, descanso auditivo, lentes)', 'Resultados en línea'],
-    m: 'Con gusto. ¿Nos cuenta qué examen o vacuna necesita y si prefiere venir a la sede o que vayamos a su casa u oficina? Le confirmamos el valor, la preparación y el horario.' },
+    m: 'Con gusto. ¿Nos cuentas qué examen o vacuna necesitas y si prefieres venir a la sede o que vayamos a tu casa u oficina? Te confirmamos el valor, la preparación y el horario.' },
   P2: { n: 'Persona con cirugía programada', d: 'Exámenes prequirúrgicos con orden médica', r: 'rapida',
     c: [['orden', 'Orden médica', 'select', ['La envió por chat', 'Pendiente de enviar'], 0], ['fechaCx', 'Fecha de la cirugía', 'date', '', 1], ['modalidad', 'Toma de muestras', 'select', ['En sede', 'A domicilio'], 1]],
     h: [['Catálogo de WhatsApp: paquete Prequirúrgicos · pago particular'], ['Requisitos de preparación (ayuno)']],
     k: ['Toma de muestras en sede o a domicilio', 'Pago particular', 'Resultados entregados antes de la fecha de la cirugía'],
-    m: 'Claro que sí. Para programar sus exámenes prequirúrgicos, ¿nos comparte una foto de la orden médica y la fecha de su cirugía? Así le confirmamos qué incluye, la preparación (por ejemplo, ayuno) y cuándo tendrá los resultados.' },
+    m: 'Claro que sí. Para programar tus exámenes prequirúrgicos, ¿nos compartes una foto de la orden médica y la fecha de tu cirugía? Así te confirmamos qué incluye, la preparación (por ejemplo, ayuno) y cuándo tendrás los resultados.' },
   P3: { n: 'Adulto responsable de un menor de edad', d: 'Examen médico escolar para la matrícula', r: 'rapida',
     c: [['vinculo', 'Relación con el menor de edad', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', 'Qué pide el colegio', 'text', 'Formato o lista de exámenes', 0], ['hijos', 'Número de menores', 'number', '1', 0]],
     h: [['Catálogo de WhatsApp: colección Regreso a clases (por crear)'], ['Lista de qué incluye el examen escolar']],
     k: ['Cita con el adulto responsable presente', 'Autorización del adulto responsable para los datos del menor', 'Certificado en el formato del colegio'],
-    m: '¡Qué bueno que se prepara para el regreso a clases! ¿Nos comparte la edad y el grado del niño, niña o adolescente y el formato o la lista que le pidió el colegio? Así le confirmamos qué incluye el examen y le damos una cita.' },
+    m: '¡Qué bueno que te preparas para el regreso a clases! ¿Nos compartes la edad y el grado del niño, niña o adolescente y el formato o la lista que pidió el colegio? Así te confirmamos qué incluye el examen y te damos una cita.' },
   P4: { n: 'Apoyo en salud mental', d: 'Atención prioritaria por telemedicina', r: 'rapida',
     c: [['contacto', 'Forma de contacto preferida', 'select', ['Este mismo chat', 'Llamada', 'Videollamada'], 0]],
     h: [['Redirección a la red de apoyo por telemedicina'], ['Si hay riesgo inmediato: línea 106 (gratuita, 24 horas) o 123']],
     k: ['Conexión con el profesional', 'Seguimiento solo con consentimiento'],
-    m: 'Gracias por escribirnos y por confiar en nosotros. Vamos a conectarle con un profesional de nuestra red de apoyo lo antes posible. Si en este momento siente que está en peligro, llame a la línea 106 (gratuita, las 24 horas) o al 123.' },
-  P5: { n: 'Persona interesada en Huoli', d: 'Chequeo de estilo de vida: Huoli Care o Family', r: 'asesorada',
+    m: 'Gracias por escribirnos y por confiar en nosotros. Vamos a conectarte con un profesional de nuestra red de apoyo lo antes posible. Si en este momento sientes que estás en peligro, llama a la línea 106 (gratuita, las 24 horas) o al 123.' },
+  P5: { n: 'Persona interesada en Huoli', d: 'Huoli Care para la persona o Huoli Family para su familia', r: 'asesorada',
     c: [['programa', 'Programa', 'select', ['Huoli Care', 'Huoli Family', 'Aún no sabe'], 1], ['interes', 'Qué quiere mejorar', 'text', 'Ej.: sueño, alimentación, estrés', 1], ['disponibilidad', 'Disponibilidad para una llamada', 'text', 'Ej.: martes en la tarde', 0]],
-    h: [['Web: sección Huoli', WEB], ['Portafolio: Huoli', PORT], ['Llamada con el equipo Huoli']],
+    h: [['Web: sección Huoli', WEB], ['Portafolio: Huoli', PORT], ['Llamada con el equipo comercial para explicar Huoli']],
     k: ['Valoración inicial agendada', 'Seguimiento a los 3 días si no agenda'],
-    m: '¡Qué bueno que quiera cuidarse! Huoli es nuestro programa de medicina de estilo de vida: empieza con una valoración y un plan a su medida. ¿Nos cuenta qué le gustaría mejorar y cuándo podemos llamarle para explicarle cómo funciona?' },
+    m: '¡Qué bueno que quieras cuidarte! Huoli es nuestro programa de medicina de estilo de vida: empieza con una valoración y un plan a tu medida, para ti (Huoli Care) o para tu familia (Huoli Family). ¿Nos cuentas qué te gustaría mejorar y cuándo podemos llamarte para explicarte cómo funciona?' },
   E1: { n: 'Gestión humana de cliente activo', d: 'Exámenes específicos · soy cliente', r: 'activo',
     c: [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1]],
     h: [['Tarifa vigente de la empresa'], ['Agendamiento directo por WhatsApp'], ['Certificados con el usuario de la empresa', CERT]],
     k: ['Citas confirmadas el mismo día', 'Certificados en línea', 'Soporte con un profesional de la salud'],
-    m: '¡Hola! Con gusto agendamos. ¿Nos confirma el número de personas, sus cargos y el tipo de examen? Aplicamos la tarifa vigente de su empresa y le enviamos las citas hoy mismo.' },
+    m: '¡Hola! Con gusto agendamos. ¿Nos confirmas el número de personas, sus cargos y el tipo de examen? Aplicamos la tarifa vigente de tu empresa y te enviamos las citas en máximo 24 horas hábiles.' },
   E2: { n: 'Empresa nueva, pedido pequeño', d: 'Empresa nueva: pocos exámenes puntuales', r: 'rapida',
-    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, ['cargos', 'Cargo o perfil', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CONT],
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['cargos', 'Cargo o perfil', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CONT],
     h: [['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización corta por correo, si la pide'], ['Portafolio: enlace general', PORT]],
     k: ['Orden de servicio y pago', 'Ofrecer la tarifa empresarial para próximos pedidos'],
-    m: 'Gracias por pensar en nosotros. ¿Nos indica el nombre de la empresa, el cargo y cuántas personas necesita evaluar? Le compartimos el paquete por cargo y, si lo prefiere, se lo enviamos por correo.' },
+    m: 'Gracias por pensar en nosotros. ¿Nos indicas el nombre de la empresa, su actividad económica, el cargo y cuántas personas necesitas evaluar? Te compartimos el paquete por cargo y, si lo prefieres, te lo enviamos por correo.' },
   E6: { n: 'Empresa que pide un paquete por cargo', d: 'Paquetes por cargo', r: 'rapida',
-    c: [EMP, CI, ['paquete', 'Paquete', 'select', PAQUETES, 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
+    c: [EMP, CI, RI, ['paquete', 'Paquete', 'select', PAQUETES, 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
     h: [['Portafolio: paquetes por cargo', PAQ], ['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización por correo si son varios cargos o ciudades']],
     k: ['Confirmar el paquete con el profesiograma de la empresa', 'Orden de servicio y citas', 'Enviar el enlace de certificados'],
-    m: 'Gracias por pensar en nosotros. Aquí puede ver lo que incluye cada paquete por cargo: https://www.experienciasimone.com/entorno-y-compania/portafolio/#paquetes . ¿Para qué cargo lo necesita y cuántas personas son? Si tiene el profesiograma, lo ajustamos a él.' },
-  E3: { n: 'Empresa con varios perfiles o ciudades', d: 'Ingresos, periódicos o jornada extramural', r: 'asesorada',
-    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Perfiles y cuántos por perfil', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['Sede', 'Jornada extramural', 'Mixta', 'Telemedicina (validación previa)'], 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
+    m: 'Gracias por pensar en nosotros. Aquí puedes ver lo que incluye cada paquete por cargo: https://www.experienciasimone.com/entorno-y-compania/portafolio/#paquetes . ¿Para qué cargo lo necesitas y cuántas personas son? Si tienes el profesiograma, lo ajustamos a él.' },
+  E3: { n: 'Empresa con varios cargos o ciudades', d: 'Varios cargos, ciudades o jornada en la empresa', r: 'asesorada',
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['Sede', 'Jornada extramural', 'Mixta', 'Telemedicina (validación previa)'], 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
     h: [['Plantilla de cotización horizontal, por correo'], ['Portafolio: enlace dentro de la cotización', PORT], ['Visita previa si es jornada extramural']],
     k: ['Seguimiento a los 2 y a los 7 días', 'Orden de servicio y cronograma', 'Crear el usuario de certificados de la empresa'],
-    m: 'Gracias por pensar en nosotros. Para preparar la mejor propuesta, ¿nos indica cuántas personas necesita evaluar, para qué cargos y en qué ciudades? Si tiene el profesiograma, nos ayuda mucho. Le enviamos la cotización al correo que nos indique en máximo un día hábil.' },
+    m: 'Gracias por pensar en nosotros. Para preparar la mejor propuesta, ¿nos indicas la actividad económica de la empresa, cuántas personas necesitas evaluar, para qué cargos y en qué ciudades? Si tienes el profesiograma, nos ayuda mucho. Te enviamos la cotización al correo que nos indiques en máximo un día hábil.' },
   E7: { n: 'Empresa con una necesidad de SST', d: 'Profesiograma, batería de riesgo psicosocial y otras necesidades', r: 'asesorada',
-    c: [EMP, CI, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', 'Última vez que se hizo', 'text', 'Ej.: 2024, nunca', 0], CONT],
-    h: [['Portafolio: ¿qué necesitas cumplir?', NEC], ['Reunión corta con un asesor'], ['Cotización por correo']],
+    c: [EMP, CI, RI, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', 'Última vez que se hizo', 'text', 'Ej.: 2024, nunca', 0], CONT],
+    h: [['Portafolio: ¿qué necesitas cumplir?', NEC], ['Llamada corta con el equipo comercial'], ['Cotización por correo']],
     k: ['Cotización máximo 1 día hábil después de la reunión', 'Seguimiento a los 2 y a los 7 días', 'Cronograma de aplicación acordado'],
-    m: 'Gracias por su interés. Para cotizarle bien, ¿nos indica cuántos colaboradores tiene la empresa, su actividad económica y cuándo se hizo por última vez? Si le queda bien, agendamos una llamada corta con uno de nuestros asesores.' },
+    m: 'Gracias por tu interés. Para cotizarte bien, ¿nos indicas cuántos colaboradores tiene la empresa, su actividad económica y cuándo se hizo por última vez? Si te queda bien, agendamos una llamada corta con nuestro equipo comercial.' },
   E4: { n: 'Empresa que planea su presupuesto anual', d: 'Tarifas para el año, licitación o comparación', r: 'asesorada',
-    c: [EMP, CI, ['planta', 'Planta total', 'number', '120', 1], ['examenesAno', 'Exámenes del año', 'text', 'Ingresos, periódicos y egresos esperados', 1], CONT],
+    c: [EMP, CI, RI, ['planta', 'Planta total', 'number', '120', 1], ['examenesAno', 'Exámenes del año', 'text', 'Ingresos, periódicos y egresos esperados', 1], CONT],
     h: [['Plantilla de tarifario horizontal, por correo'], ['Presupuesto calculado con su planta']],
     k: ['Reunión de revisión del tarifario', 'Firma de la tarifa del año'],
-    m: 'Con gusto le enviamos nuestro tarifario empresarial. Si nos comparte su planta por cargo y cuántos ingresos, periódicos y egresos espera en el año, le devolvemos el presupuesto calculado.' },
+    m: 'Con gusto te enviamos nuestro tarifario empresarial. Si nos compartes tu planta por cargo y cuántos ingresos, periódicos y egresos esperas en el año, te devolvemos el presupuesto calculado.' },
   E5: { n: 'SG-SST, capacitación o bienestar', d: 'Asesoría SST, salud mental o Huoli Wellbeing', r: 'asesorada',
     c: [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], ['decide', 'Quién decide y para cuándo', 'text', 'Ej.: gerencia, en febrero', 0], CONT],
-    h: [['Portafolio: SG-SST o salud mental', PORT], ['Reunión de diagnóstico con un asesor'], ['Propuesta a la medida']],
+    h: [['Portafolio: SG-SST o salud mental', PORT], ['Reunión de diagnóstico con el equipo comercial'], ['Propuesta a la medida']],
     k: ['Propuesta enviada máximo 3 días hábiles después de la reunión', 'Seguimiento semanal'],
-    m: 'Gracias por su interés. Para entender bien lo que necesita su empresa, le proponemos una reunión corta de diagnóstico con uno de nuestros asesores. ¿Qué día y hora le queda bien esta semana?' },
+    m: 'Gracias por tu interés. Para entender bien lo que necesita tu empresa, te proponemos una reunión corta de diagnóstico con nuestro equipo comercial. ¿Qué día y hora te quedan bien esta semana?' },
   C: { n: 'Cliente con una inquietud', d: 'Certificados, resultados, quejas o reclamos', r: 'activo',
     c: [['tipoC', 'Qué necesita', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], ['empresa', 'Empresa (si aplica)', 'text', 'Razón social', 0], ['detalle', 'Qué necesita resolver', 'text', 'Sin datos clínicos', 1]],
     h: [['Enlace de certificados y citas', CERT], ['Soporte con un profesional de la salud'], ['Registro como PQRS si es una queja']],
     k: ['Respuesta y cierre registrados', 'Medición de satisfacción'],
-    m: 'Gracias por escribirnos. Sus certificados se consultan aquí: https://entornoycia.simedi.com.co/certificado/ . Si necesita algo más, cuéntenos qué debe resolver y le ayudamos.' },
+    m: 'Gracias por escribirnos. Tus certificados se consultan aquí: https://entornoycia.simedi.com.co/certificado/ . Si necesitas algo más, cuéntanos qué debes resolver y te ayudamos.' },
 };
 
 const QUIEN = [
@@ -300,7 +305,8 @@ const QUIEN = [
   ['cliente', 'Certificados - PQR', 'Ya es cliente', ['C']],
 ];
 const COMUNES = [
-  ['canal', 'Canal de entrada', 'select', ['Teléfono', 'WhatsApp', 'Correo', 'Presencial', 'Formulario web'], 1],
+  ['canal', 'Canal de entrada', 'select', ['Teléfono', 'WhatsApp', 'Correo', 'Presencial', 'Formulario web', 'Mensaje directo de Instagram', 'Mensaje de LinkedIn', 'Mensaje de Facebook'], 1],
+  ['medio', '¿Cómo nos conoció?', 'select', MEDIOS, 0],
   ['nombre', 'Nombre de quien solicita', 'text', 'Nombre y apellido', 1],
   ['canalPref', 'Canal de comunicación preferido', 'select', ['WhatsApp', 'Correo electrónico', 'Llamada telefónica'], 1],
   ['wa4', '4 últimos dígitos del WhatsApp', 'text', 'Ej.: 0279', 0],
@@ -391,12 +397,12 @@ $('limpiar').addEventListener('click', limpiar);
 function resumenCliente(d) {
   const t = TIPOS[d.tipo];
   const lineas = Object.entries(d.campos || {}).filter(([k]) => !['contacto', 'nit', 'ciiu', 'archivo'].includes(k)).map(([k, v]) => '- ' + etiqueta(d.tipo, k) + ': ' + v);
-  return ['Hola' + (d.nombre ? ', ' + d.nombre.split(' ')[0] : '') + '. Gracias por escribir a Entorno y Compañía.', '', 'Este es el resumen de su solicitud del ' + new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ':', '', '- Servicio: ' + t.d, ...lineas, '- Ciudad del servicio: ' + (d.ciudadServicio || ''), '', t.r === 'asesorada' ? 'Próximo paso: un asesor le contactará para preparar su propuesta.' : 'Próximo paso: le confirmamos los detalles y el horario por ' + (d.canalPref || 'WhatsApp').toLowerCase() + '.', '', 'WhatsApp +57 313 413 0279 · gestioncomercial@entornoycia.co', 'Certificados y citas: ' + CERT].join('\n');
+  return ['Hola' + (d.nombre ? ', ' + d.nombre.split(' ')[0] : '') + '. Gracias por escribir a Entorno y Compañía.', '', 'Este es el resumen de tu solicitud del ' + new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ':', '', '- Servicio: ' + t.d, ...lineas, '- Ciudad del servicio: ' + (d.ciudadServicio || ''), '', t.r === 'asesorada' ? 'Próximo paso: nuestro equipo comercial te contactará en máximo 24 horas hábiles para preparar tu propuesta.' : 'Próximo paso: te confirmamos los detalles y el horario en máximo 24 horas hábiles por ' + (d.canalPref || 'WhatsApp').toLowerCase() + '.', '', 'WhatsApp +57 313 413 0279 · gestioncomercial@entornoycia.co', 'Certificados y citas: ' + CERT].join('\n');
 }
 function mostrarCopia(texto, correo) {
   $('copiaPanel').hidden = false; $('copiaTxt').value = texto;
   $('copiaEstado').textContent = 'Envíe esta copia a ' + correo + ': ábrala en su correo (va con copia a gestioncomercial@entornoycia.co) o copie el resumen.';
-  $('copiaMail').href = 'mailto:' + encodeURIComponent(correo) + '?cc=gestioncomercial@entornoycia.co&subject=' + encodeURIComponent('Resumen de su solicitud · Entorno y Compañía') + '&body=' + encodeURIComponent(texto);
+  $('copiaMail').href = 'mailto:' + encodeURIComponent(correo) + '?cc=gestioncomercial@entornoycia.co&subject=' + encodeURIComponent('Resumen de tu solicitud · Entorno y Compañía') + '&body=' + encodeURIComponent(texto);
 }
 $('copiaCopiar').addEventListener('click', () => copiar($('copiaTxt').value, $('copiaTxt')));
 $('copiaCerrar').addEventListener('click', () => { $('copiaPanel').hidden = true; });
@@ -430,7 +436,7 @@ $('guardar').addEventListener('click', async () => {
   const quiereCopia = $('fCopia').checked;
   if (quiereCopia && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(comunes.correo)) { $('f-correo').focus(); toast('Escriba el correo del solicitante'); return; }
   const t = TIPOS[st.tipo];
-  const d = { code: 'PC-' + hoy().slice(2).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), origen: 'panel', tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, copia: quiereCopia, estado: 'Nueva', seguimiento: t.r === 'asesorada' ? masDias(2) : '', fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
+  const d = { code: 'PC-' + hoy().slice(2).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), origen: 'panel', tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, copia: quiereCopia, estado: 'Nueva', seguimiento: SEG[st.tipo] ? masDias(SEG[st.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
   d.completo = completo(st.tipo, campos, d);
   $('guardar').disabled = true;
   const ok = await guardarDoc(d);
@@ -459,7 +465,7 @@ $('impGuardar').addEventListener('click', async () => {
   $('impGuardar').disabled = true; let n = 0;
   for (const r of pendientes) {
     const t = TIPOS[r.tipo];
-    const d = { code: r.code, origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: t.r === 'asesorada' ? masDias(2) : '', fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
+    const d = { code: r.code, origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
     d.completo = completo(r.tipo, d.campos, d);
     if (await guardarDoc(d)) n++; else break;
   }
@@ -481,7 +487,7 @@ const abiertos = new Set(); let pendiente = false;
 function detalle(d) {
   const t = TIPOS[d.tipo] || { n: d.tipo, h: [], k: [], m: '' };
   const datos = Object.entries(d.campos || {}).map(([k, v]) => `<p><strong>${esc(etiqueta(d.tipo, k))}:</strong> ${esc(v)}</p>`).join('');
-  const cont = ['nombre', 'canalPref', 'wa4', 'correo', 'ciudadOrigen', 'ciudadServicio', 'asesor', 'notas'].filter((k) => d[k]).map((k) => `<p><strong>${esc(ETQ_COMUNES[k])}:</strong> ${esc(d[k])}</p>`).join('');
+  const cont = ['nombre', 'canalPref', 'wa4', 'correo', 'ciudadOrigen', 'ciudadServicio', 'asesor', 'medio', 'notas'].filter((k) => d[k]).map((k) => `<p><strong>${esc(ETQ_COMUNES[k])}:</strong> ${esc(d[k])}</p>`).join('');
   return `<tr class="det"><td colspan="9"><div class="guia">
     <div><h4>${esc(d.tipo)} · ${esc(t.n)}</h4>${datos || '<p>Sin datos</p>'}<h4>Contacto</h4>${cont}${d.atendio ? `<p><strong>Atendió:</strong> ${esc(d.atendio)}</p>` : ''}${d.referencia ? `<p><strong>Referencia:</strong> ${esc(d.referencia)}</p>` : ''}<p class="origen">${d.origen === 'formulario' ? 'Llegó por el formulario web' : 'Registrada en el panel'} · Canal de entrada: ${esc(d.canal)} · Datos completos: ${d.completo ? 'sí' : 'no'}${d.copia ? ' · Pidió copia' : ''}</p></div>
     <div><h4>Responder con</h4><ul>${linkHerr(t.h)}</ul><h4>Mensaje base</h4><p>${esc(t.m)}</p><button class="link" type="button" data-msg="${esc(d.tipo)}">Copiar mensaje</button><h4>Cómo se cierra</h4><ul>${t.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -508,6 +514,9 @@ function kpis() {
   const cols = { rapida: '#129365', asesorada: '#0d627b', activo: '#2c4b5b' };
   const max = Math.max(1, ...Object.keys(RUTAS).map((r) => m.filter((d) => d.ruta === r).length));
   $('kRutas').innerHTML = Object.keys(RUTAS).map((r) => { const n = m.filter((d) => d.ruta === r).length; return `<div class="fila"><span>${RUTAS[r]}</span><div class="b"><div style="width:${(100 * n) / max}%;background:${cols[r]}"></div></div><b>${n}</b></div>`; }).join('');
+  const cm = {}; m.forEach((d) => { if (d.medio) cm[d.medio] = (cm[d.medio] || 0) + 1; });
+  const mm = Math.max(1, ...Object.values(cm));
+  $('kMedios').innerHTML = Object.keys(cm).length ? Object.entries(cm).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="fila"><span>${esc(k)}</span><div class="b"><div style="width:${(100 * n) / mm}%;background:#0d627b"></div></div><b>${n}</b></div>`).join('') : '<span class="origen">Sin datos aún</span>';
   const g = filas.filter((d) => d.estado === 'Ganada').length, p = filas.filter((d) => d.estado === 'Perdida').length;
   $('kConv').textContent = g + p ? Math.round((100 * g) / (g + p)) + ' %' : '—';
   $('kVenc').textContent = filas.filter((d) => d.seguimiento && d.seguimiento <= h && !['Ganada', 'Perdida'].includes(d.estado)).length;
@@ -526,7 +535,7 @@ $('filas').addEventListener('change', async (e) => {
 });
 
 // exportar
-const CSVCOLS = [['fecha', 'Fecha'], ['code', 'Código'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['origen', 'Origen'], ['canal', 'Canal de entrada'], ['nombre', 'Nombre'], ['canalPref', 'Canal preferido'], ['wa4', 'WhatsApp (4 dígitos)'], ['correo', 'Correo'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['asesor', 'Asesor'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Pidió copia'], ['notas', 'Notas']];
+const CSVCOLS = [['fecha', 'Fecha'], ['code', 'Código'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['origen', 'Origen'], ['canal', 'Canal de entrada'], ['nombre', 'Nombre'], ['canalPref', 'Canal preferido'], ['wa4', 'WhatsApp (4 dígitos)'], ['correo', 'Correo'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['asesor', 'Asesor'], ['medio', 'Cómo nos conoció'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Pidió copia'], ['notas', 'Notas']];
 function csv() {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const head = CSVCOLS.map((c) => q(c[1])).concat(q('Empresa'), q('Detalle'));

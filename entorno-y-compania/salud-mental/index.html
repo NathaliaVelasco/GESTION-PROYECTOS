@@ -47,7 +47,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <a class="home" href="#inicio" aria-label="Volver al inicio"><img class="logo-l" src="../portafolio/img/logo-h.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44"><img class="logo-d" src="../portafolio/img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44"></a>
   <nav class="nav" aria-label="Secciones"><a href="#programa">Programa</a><a href="#creativas">Metodologías</a><a href="#temas">Temas</a><a href="#enfoque">Huoli</a><a href="#arma">Arma tu programa</a><a href="#contacto">Contacto</a><a href="../portafolio/">Portafolio general</a></nav>
   <span class="soc top-soc"><a href="https://www.instagram.com/entornoyciaips/" target="_blank" rel="noopener" aria-label="Instagram de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/entorno-cia/posts/" target="_blank" rel="noopener" aria-label="LinkedIn de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.5 10v6.5M7.5 7.4v.1M11 16.5V10m0 3c0-1.8 1-3 2.6-3s2.4 1.1 2.4 3v3.5" fill="none" stroke="var(--sbg,#fff)" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://web.facebook.com/Entornoycia/" target="_blank" rel="noopener" aria-label="Facebook de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M13.2 20.5V13h2.4l.4-2.8h-2.8V8.6c0-.8.3-1.3 1.4-1.3H16V4.8a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v1.9H8V13h2.4v7.5" fill="var(--sbg,#fff)"/></svg></a></span>
-  <a class="btn wa" data-wa="Hola, quiero información sobre el portafolio de salud mental." href="#contacto">Escríbenos</a>
+  <a class="btn wa" data-wa="Hola, quiero información sobre el portafolio de salud mental." href="#contacto">Solicitar</a>
 </div></header>
 
 <style>
@@ -507,5 +507,50 @@ f.addEventListener('submit',e=>{
 }
 </script>
 
+<script>
+/* Los botones de solicitud llevan al formulario único, con el tipo ya elegido y el origen medido. */
+(() => {
+  const FORM = 'https://www.experienciasimone.com/entorno-y-compania/solicitud/';
+  const PAG = location.pathname.includes('/personas/') ? 'personas' : location.pathname.includes('/salud-mental/') ? 'salud' : 'empresas';
+  const tipo = (txt, need) => {
+    const t = (txt || '').toLowerCase();
+    if (PAG === 'personas') {
+      const N = { arl: 'P1', prestacion: 'P1', laboral: 'P6', prequirurgico: 'P2', escolar: 'P3' };
+      if (N[need]) return [N[need], ''];
+      if (t.includes('huoli')) return ['P5', 'yo'];
+      if (/laboratorio|vacuna|optometr|audiometr/.test(t)) return ['P7', ''];
+      return ['', 'yo'];
+    }
+    if (PAG === 'salud') return ['E5', ''];
+    if (/huoli care|huoli family/.test(t)) return ['P5', 'yo'];
+    if (/wellbeing|sg-sst|asesor/.test(t)) return ['E5', ''];
+    if (/paquete/.test(t)) return ['E6', ''];
+    if (/psicosocial|profesiograma|periódicos|post-incapacidad|seguimiento a recomendaciones|alcohol/.test(t)) return ['E7', ''];
+    if (/jornada|ingreso y egreso|ocupacionales/.test(t)) return ['E3', ''];
+    if (/laboratorio|vacuna|optometr|audiometr|examen médico ocupacional/.test(t)) return ['E2', ''];
+    return ['', 'empresa'];
+  };
+  const url = (txt, need, extra) => {
+    const [t, para] = tipo(txt, need), q = new URLSearchParams({ origen: 'portafolio' });
+    if (t) q.set('tipo', t);
+    if (para) q.set('para', para);
+    if (extra) for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    return FORM + '?' + q.toString();
+  };
+  const esUrgente = (a) => /apoyo|crisis/i.test(a.textContent + ' ' + (a.dataset.wa || '') + ' ' + decodeURIComponent(a.getAttribute('href') || '')) && !a.dataset.wa;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-wa], a#pk-go, a[href*="wa.me/573134130279?text="]');
+    if (!a || esUrgente(a)) return;
+    if (a.closest('#contacto') && /Escribir por WhatsApp/.test(a.textContent)) { e.preventDefault(); e.stopImmediatePropagation(); open('https://wa.me/573134130279', '_blank', 'noopener'); return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    let txt = a.dataset.wa || '';
+    if (!txt) { try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) {} }
+    let extra = null;
+    if (a.id === 'pk-go') { txt = 'paquete ' + txt; const h = a.parentElement && a.parentElement.querySelector('.ph h3'); if (h) extra = { paquete: h.textContent.trim() }; }
+    location.href = url(txt, a.dataset.need, extra);
+  }, true);
+  document.querySelectorAll('a[data-wa]').forEach((a) => { if (a.closest('#contacto') && /Escribir por WhatsApp/.test(a.textContent)) { a.href = 'https://wa.me/573134130279'; a.target = '_blank'; a.rel = 'noopener'; } else a.href = url(a.dataset.wa, a.dataset.need); });
+})();
+</script>
 </body>
 </html>
