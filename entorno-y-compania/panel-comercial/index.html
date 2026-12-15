@@ -152,7 +152,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
         <h2 style="margin-top:22px"><i>4</i>Contacto</h2>
         <div class="campos" id="comunes"></div>
         <div class="sub"><label class="chk"><input type="checkbox" id="fCopia"> Enviar al solicitante una copia de su solicitud</label></div>
-        <p class="nota">No registre diagnósticos ni datos clínicos. Para menores de edad, registre solo los datos del acudiente.</p>
+        <p class="nota">No registre diagnósticos ni datos clínicos. Para menores de edad, registre los datos del adulto responsable y su relación con el menor.</p>
       </div>
     </div>
     <aside class="card res" aria-live="polite">
@@ -236,11 +236,11 @@ const TIPOS = {
     h: [['Catálogo de WhatsApp: paquete Prequirúrgicos · pago particular'], ['Requisitos de preparación (ayuno)']],
     k: ['Toma de muestras en sede o a domicilio', 'Pago particular', 'Resultados entregados antes de la fecha de la cirugía'],
     m: 'Claro que sí. Para programar sus exámenes prequirúrgicos, ¿nos comparte una foto de la orden médica y la fecha de su cirugía? Así le confirmamos qué incluye, la preparación (por ejemplo, ayuno) y cuándo tendrá los resultados.' },
-  P3: { n: 'Madre, padre o acudiente', d: 'Examen médico escolar para la matrícula', r: 'rapida',
-    c: [['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', 'Qué pide el colegio', 'text', 'Formato o lista de exámenes', 0], ['hijos', 'Número de hijos', 'number', '1', 0]],
+  P3: { n: 'Adulto responsable de un menor de edad', d: 'Examen médico escolar para la matrícula', r: 'rapida',
+    c: [['vinculo', 'Relación con el menor de edad', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', 'Qué pide el colegio', 'text', 'Formato o lista de exámenes', 0], ['hijos', 'Número de menores', 'number', '1', 0]],
     h: [['Catálogo de WhatsApp: colección Regreso a clases (por crear)'], ['Lista de qué incluye el examen escolar']],
-    k: ['Cita con el acudiente presente', 'Autorización del acudiente para los datos del menor', 'Certificado en el formato del colegio'],
-    m: '¡Qué bueno que se prepara para el regreso a clases! ¿Nos comparte la edad y el grado de su hijo(a) y el formato o la lista que le pidió el colegio? Así le confirmamos qué incluye el examen y le damos una cita.' },
+    k: ['Cita con el adulto responsable presente', 'Autorización del adulto responsable para los datos del menor', 'Certificado en el formato del colegio'],
+    m: '¡Qué bueno que se prepara para el regreso a clases! ¿Nos comparte la edad y el grado del niño, niña o adolescente y el formato o la lista que le pidió el colegio? Así le confirmamos qué incluye el examen y le damos una cita.' },
   P4: { n: 'Apoyo en salud mental', d: 'Atención prioritaria por telemedicina', r: 'rapida',
     c: [['contacto', 'Forma de contacto preferida', 'select', ['Este mismo chat', 'Llamada', 'Videollamada'], 0]],
     h: [['Redirección a la red de apoyo por telemedicina'], ['Si hay riesgo inmediato: línea 106 (gratuita, 24 horas) o 123']],
@@ -295,7 +295,7 @@ const TIPOS = {
 
 const QUIEN = [
   ['persona', 'Para la persona', 'A título personal: ARL, contratos, cirugía, laboratorio, Huoli', ['P1', 'P6', 'P2', 'P7', 'P4', 'P5']],
-  ['hijo', 'Para su hijo(a)', 'Examen escolar o Huoli Family', ['P3', 'P5']],
+  ['hijo', 'Para un niño, niña o adolescente', 'Menor de edad a su cargo', ['P3', 'P5']],
   ['empresa', 'Para una empresa', 'Exámenes, paquetes, SST, bienestar', ['E1', 'E2', 'E6', 'E3', 'E7', 'E4', 'E5']],
   ['cliente', 'Certificados - PQR', 'Ya es cliente', ['C']],
 ];
@@ -471,7 +471,7 @@ $('impGuardar').addEventListener('click', async () => {
 $('fTipo').innerHTML += Object.keys(TIPOS).map((k) => `<option value="${k}">${k} · ${esc(TIPOS[k].n)}</option>`).join('');
 $('fEstado').innerHTML += ESTADOS.map((x) => `<option>${x}</option>`).join('');
 ['fBuscar', 'fRuta', 'fTipo', 'fEstado'].forEach((id) => $(id).addEventListener('input', pintar));
-const quienTxt = (d) => [d.nombre, d.campos?.empresa].filter(Boolean).join(' · ') || ({ persona: 'Persona', hijo: 'Acudiente', cliente: 'Cliente' }[d.quien] || '') + (d.referencia ? ' · ' + d.referencia : '');
+const quienTxt = (d) => [d.nombre, d.campos?.empresa].filter(Boolean).join(' · ') || ({ persona: 'Persona', hijo: 'Adulto responsable', cliente: 'Cliente' }[d.quien] || '') + (d.referencia ? ' · ' + d.referencia : '');
 function filtradas() {
   const q = $('fBuscar').value.toLowerCase(), r = $('fRuta').value, t = $('fTipo').value, e = $('fEstado').value;
   return filas.filter((d) => (!r || d.ruta === r) && (!t || d.tipo === t) && (!e || d.estado === e) &&

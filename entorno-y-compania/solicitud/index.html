@@ -150,8 +150,8 @@ const OPC = {
     ['P4', 'Apoyo en salud mental', 'Hablar con un profesional', []],
   ],
   hijo: [
-    ['P3', 'Examen médico escolar', 'Para la matrícula en el colegio', [['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', '¿Qué exámenes pide el colegio?', 'text', 'Ej.: medicina general, visiometría', 0], ['hijos', '¿Para cuántos hijos?', 'number', '1', 0], ARCH('Foto de la lista o formato del colegio')]],
-    ['P5', 'Huoli Family', 'Bienestar para toda la familia', [['programa', 'Programa', 'select', ['Huoli Family'], 1], ['interes', '¿Qué les gustaría mejorar como familia?', 'text', 'Ej.: alimentación, sueño', 1]]],
+    ['P3', 'Examen médico escolar', 'Para la matrícula en el colegio', [['vinculo', '¿Cuál es tu relación con el menor de edad?', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', '¿Qué exámenes pide el colegio?', 'text', 'Ej.: medicina general, visiometría', 0], ['hijos', '¿Para cuántos niños, niñas o adolescentes?', 'number', '1', 0], ARCH('Foto de la lista o formato del colegio')]],
+    ['P5', 'Huoli Family', 'Bienestar para toda la familia', [['vinculo', '¿Cuál es tu relación con el menor de edad?', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['programa', 'Programa', 'select', ['Huoli Family'], 1], ['interes', '¿Qué les gustaría mejorar como familia?', 'text', 'Ej.: alimentación, sueño', 1]]],
   ],
   empresa: [
     ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1], CARGO]],
@@ -166,7 +166,7 @@ const OPC = {
     ['C', 'Certificados, resultados o una inquietud', 'Ya me atendieron', [['tipoC', '¿Qué necesitas?', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], ['empresa', 'Empresa (si aplica)', 'text', 'Razón social', 0], ['detalle', 'Cuéntanos qué necesitas resolver', 'text', 'Sin datos de salud', 1]]],
   ],
 };
-const QUIEN = [['yo', 'Para mí', 'A título personal'], ['hijo', 'Para mi hijo o hija', 'Examen escolar o Huoli Family'], ['empresa', 'Para mi empresa', 'Exámenes, paquetes, SST, bienestar'], ['cliente', 'Certificados - PQR', 'Ya soy cliente']];
+const QUIEN = [['yo', 'Para mí', 'A título personal'], ['hijo', 'Para un niño, niña o adolescente', 'Menor de edad a mi cargo'], ['empresa', 'Para mi empresa', 'Exámenes, paquetes, SST, bienestar'], ['cliente', 'Certificados - PQR', 'Ya soy cliente']];
 const QMAP = { yo: 'persona', hijo: 'hijo', empresa: 'empresa', cliente: 'cliente' };
 
 const $ = (id) => document.getElementById(id);
