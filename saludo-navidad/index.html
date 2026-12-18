@@ -48,6 +48,10 @@ mark{background:var(--green);color:var(--ink);padding:0 .22em;border-radius:4px;
 h1{font-size:clamp(34px,5.4vw,52px)}
 .hero .lead{color:var(--mint)}
 .limite{margin-top:24px;background:var(--mint);color:var(--ink);border-radius:14px;padding:16px 20px;max-width:640px}.limite b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:640px;scroll-margin-top:16px}
+.menu a{display:flex;align-items:center;min-height:54px;padding:8px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none}
+.menu a:hover{background:var(--soft)}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-weight:600;color:var(--teal)}
 .pick{margin-top:28px}.pick p{font-weight:600;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips button{min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--mint);background:none;font-weight:600}
@@ -70,7 +74,8 @@ h1{font-size:clamp(34px,5.4vw,52px)}
       <div>
         <h1>Graba tu saludo de Navidad para nuestros distribuidores</h1>
         <p class="lead">Entre todos armamos un solo mensaje de 17 partes. Aquí encuentras tu texto, cómo grabarlo con el celular y la palabra que vas a mostrar en un papel.</p>
-        <p class="limite"><b>Envía tu video hoy, viernes 18 de diciembre, antes de las 8:00 p. m.</b>Por WhatsApp, como documento, al <a href="https://wa.me/573217738039">+57 321 773 8039</a>, o por correo a <a href="mailto:proyectos@experienciasimone.com">proyectos@<wbr>experienciasimone.com</a>.</p>
+        <p class="limite"><b>Envía tu video hoy, viernes 18 de diciembre, antes de las 8:00&nbsp;p.&nbsp;m.</b>Por WhatsApp, como documento, al <a href="https://wa.me/573217738039">+57 321 773 8039</a>, o por correo a <a href="mailto:proyectos@experienciasimone.com">proyectos@<wbr>experienciasimone.com</a>.</p>
+        <nav class="menu" id="menu" aria-label="Secciones del instructivo"><a href="#texto">1. Texto de grabación</a><a href="#guion">2. Guion técnico</a><a href="#visual">3. Elemento visual</a><a href="#palabras">4. Palabras</a></nav>
         <div class="pick"><p id="pl">Toca tu nombre para ver tu parte</p><div class="chips" id="chips" role="group" aria-labelledby="pl"></div></div>
         <div class="mine" id="mine" aria-live="polite" hidden></div>
       </div>
@@ -102,6 +107,7 @@ h1{font-size:clamp(34px,5.4vw,52px)}
   <p class="q">¿Cuál es el mejor regalo que podemos compartir esta Navidad?</p>
   <ol class="parts" id="parts"></ol>
   <p class="fin"><span>Cierre grupal, ya grabado el 17 de diciembre</span>¡Feliz Navidad y Año Nuevo!</p>
+  <a class="up" href="#menu">Volver al menú</a>
 </div></section>
 
 <style>
@@ -134,6 +140,7 @@ h1{font-size:clamp(34px,5.4vw,52px)}
     <li><b>Di tu frase</b><span>Habla mirando a la cámara, con el papel siempre visible.</span></li>
     <li><b>Espera otra vez</b><span>Sonríe, quédate quieto unos segundos y detén la grabación.</span></li>
   </ol></div>
+  <a class="up" href="#menu">Volver al menú</a>
 </div></section>
 
 <style>
@@ -166,10 +173,12 @@ h1{font-size:clamp(34px,5.4vw,52px)}
       <li><span>Revisa el video: la palabra debe leerse <b>al derecho</b>. Si sale invertida, desactiva el efecto espejo de la cámara frontal o graba con la trasera.</span></li>
     </ol>
   </div>
+  <a class="up" href="#menu">Volver al menú</a>
 </div></section>
-<section class="pal"><div class="w">
-  <h2>La palabra de cada persona</h2>
+<section class="pal" id="palabras"><div class="w">
+  <h2>4. La palabra de cada persona</h2>
   <ul class="sheets" id="sheets"></ul>
+  <a class="up" href="#menu">Volver al menú</a>
 </div></section>
 <style>
 .ses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
