@@ -146,7 +146,6 @@ h1{font-size:clamp(34px,5.4vw,52px)}
 <style>
 .vg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:36px;align-items:center}
 .vg video{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:var(--deep)}
-.vid{position:relative}.vid button{position:absolute;left:16px;right:16px;bottom:72px;min-height:52px;border:0;border-radius:99px;background:var(--green);color:var(--ink);font-weight:800}
 .vg figcaption{margin-top:12px;font-size:15px}
 .vg ol{counter-reset:s;display:grid;gap:18px}
 .vg li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:18px}
@@ -157,13 +156,12 @@ h1{font-size:clamp(34px,5.4vw,52px)}
 .sheets li.me .paper{outline:5px solid var(--teal)}
 @media(max-width:720px){.vg{grid-template-columns:1fr}.vg figure{max-width:300px}}
 @media(max-width:500px){.sheets{grid-template-columns:1fr 1fr;gap:22px 16px}.sheets .paper{--fs:27px!important}}
-.vid button[hidden]{display:none}
 </style>
 <section id="visual"><div class="w">
   <h2>3. Elemento visual: tu palabra en papel</h2>
   <p class="lead">Escribe a mano, sobre una hoja blanca, la palabra resaltada en tu texto. Solo esa palabra.</p>
   <div class="vg">
-    <figure><div class="vid"><video id="vid" src="img/ejemplo-guiado.mp4" poster="img/ejemplo.jpg" width="720" height="1280" preload="metadata" playsinline controls aria-label="Video de ejemplo con voz: muestra la toma paso a paso, con subtítulos"></video><button type="button" id="play">▶&#xFE0E; Ver el ejemplo con sonido</button></div><figcaption>Ejemplo con la frase de Felipe Vargas. Video de referencia con voces generadas por computador.</figcaption></figure>
+    <figure><video src="img/ejemplo-pasos.mp4" poster="img/ejemplo.jpg" width="720" height="1280" autoplay muted loop playsinline controls aria-label="Video de ejemplo sin sonido, con los cinco pasos de la toma escritos en pantalla"></video><figcaption>Ejemplo con la frase de Felipe Vargas. Lee los pasos en pantalla: el video no tiene sonido.</figcaption></figure>
     <ol>
       <li><span>Usa una <b>hoja blanca y limpia</b>, sin líneas, en horizontal.</span></li>
       <li><span>Escribe con <b>marcador negro grueso</b>, en mayúsculas, con letra grande y centrada.</span></li>
@@ -250,8 +248,6 @@ const show=()=>{
   $("mine").innerHTML=`<h3>${p.n}, te corresponde la parte ${p.k}</h3><p class="say">${p.t}</p><div class="do">${paper(p,44)}<div><b>Escribe esto a mano en una hoja blanca</b><br>y sostenla a la altura del pecho mientras hablas.<br><a href="#visual">Ver el video de ejemplo</a></div></div>`;
   $("mine").scrollIntoView({block:"nearest"});
 };
-$("play").onclick=()=>{const v=$("vid");v.muted=false;v.play().catch(()=>{})};
-$("vid").onplay=()=>{$("play").hidden=true};$("vid").onended=()=>{$("play").hidden=false};
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(location.hash==="#"+b.dataset.id)show();else location.hash=b.dataset.id};
 addEventListener("hashchange",show);show();
 }
