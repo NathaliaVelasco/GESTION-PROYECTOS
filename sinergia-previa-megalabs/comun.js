@@ -10,7 +10,7 @@ const F=[
 const AR=['Gerencia General','Comercial','Marketing','Promoción','Médica','Personas y Cultura','Finanzas','Compliance','Operaciones / cadena de suministro','Fuerza de ventas en campo'];
 const IN=[['Velocidad de penetración de las 24 marcas','Penetración de las 24 marcas'],['Cobertura y frecuencia en médicos clave (IE/PX)','Cobertura y frecuencia'],['Rotación en anaquel y punto de venta','Rotación en anaquel'],['Tiempos de respuesta en procesos comerciales','Tiempos de respuesta'],['Calidad de la relación con el médico (un único representante, Proyecto Evolución)','Relación con el médico']];
 const ES=['Burocracia y tiempos de aprobación','Comunicación lenta o incompleta entre oficina y campo','Resistencia a cambiar procesos','Demasiadas prioridades al mismo tiempo','Herramientas o sistemas que frenan','Roles poco claros en la nueva estructura'];
-const MOM=['Responder Sinergia Previa','Descubrir a mi equipo','La llegada y el registro','El mural de las huellas','Conocer a mis compañeros'];
+const MOM=['Descubrir a mi equipo','El mural de las huellas','El Espejo','Los paneles de la plenaria','El rompecabezas de mi equipo'];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=v=>String(v).replace('.',',');
 const API={url:'https://tovzbcwwdxueejgidoze.supabase.co/rest/v1/rpc/',key:'sb_publishable_yPT5OX_98FUcFyLzy4QFAg_cvBdOvCW'},TOTAL=300,POR=20;
 async function rpc(f,d={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const q=await fetch(API.url+f,{method:'POST',signal:c.signal,headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify(d)});if(!q.ok)throw Error(q.status);return await q.json()}finally{clearTimeout(t)}}
@@ -24,7 +24,7 @@ function muestra(){if(MU)return MU;let s=2027;const z=()=>(s=s*16807%2147483647)
  for(let i=0;i<190;i++){const l=i%5===4&&i<175,o=[],q=l?[5,6,6,5,3,7]:[5,7,10,8,3,4];for(let k=0;k<3;k++){const j=w(q);o.push(j);q[j]=0}const a=w(l?[1,4,4,3,3,1,1,3,4,8]:[1,5,9,3,6,1,1,6,9,1]);
   R.push({rol:l?'lider':'campo',m:1+w(l?[0,0,1,2,4,7,12,18,12,6]:[1,2,4,7,13,19,23,20,11,6]),o,a,i:w([[3,2,2,3,2],[3,3,3,5,2],[9,3,3,2,3],[3,5,4,2,2],[2,6,1,1,9],[1,1,1,3,2],[1,1,1,4,1],[1,1,1,10,1],[2,1,10,3,1],[4,6,4,3,6]][a]),e:w(l?[5,5,5,9,3,5]:[10,12,4,8,5,5]),c:w([7,5,9,4,5,6,6,3,4,6,5,5]),id:'m'+i,d:false})}
  const vis=new Set;R.forEach(r=>{if(!vis.has(r.c)&&vis.size<8){vis.add(r.c);r.d=true}});
- return MU={P,R,EQ,V:{n:84,ver:true,promedio:4.4,notas:[1,2,7,26,48],gustos:[12,31,9,18,14],comentarios:['Me encantó raspar y descubrir a mi equipo.','Más tiempo en el mural.','Excelente energía desde la llegada.']}}}
+ return MU={P,R,EQ,V:{n:84,ver:true,promedio:4.4,notas:[1,2,7,26,48],gustos:[24,13,18,10,19],comentarios:['Me encantó raspar y descubrir a mi equipo.','Más tiempo en el mural.','Excelente energía desde la llegada.']}}}
 const media=l=>l.length?Math.round(l.reduce((a,r)=>a+r.m,0)/l.length*10)/10:null;
 /* misma forma que devuelve la función sinergia_final */
 function finalMuestra(){const{R,EQ}=muestra(),C=R.filter(r=>r.rol==='campo'),L=R.filter(r=>r.rol==='lider'),cu=(k,n)=>Array.from({length:n},(_,g)=>{const x=R.filter(r=>r[k]===g).length;return x<5?null:x}),pt=l=>F.map((_,g)=>l.reduce((a,r)=>{const p=r.o.indexOf(g);return a+(p<0?0:3-p)},0)),du={},pa={};
