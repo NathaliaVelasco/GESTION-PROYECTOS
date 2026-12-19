@@ -168,6 +168,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 .note{font-size:14px;color:var(--soft)}
 .fld{display:grid;gap:6px;font-weight:600}
 .fld input,textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;font-size:17px;font-weight:500}
+.fld input::placeholder{color:#6a8b88}.mal{color:#a12a22;font-size:15px;line-height:1.35}
+.fld input[aria-invalid=true]{border-color:#c5372c;background:#fdf1f0}
 .fld input:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px #00795c33}
 textarea{min-height:92px;resize:vertical;display:block}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
@@ -181,11 +183,13 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bot
 .tv{display:flex;align-items:baseline;gap:14px;min-height:76px}
 .tv b{font:800 76px/1 "Barlow Condensed",sans-serif;color:var(--green)}
 .tv span{font-weight:700;font-size:19px}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#04383c,#0aa79e 55%,#97f6ef)}
-input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#04383c,#0aa79e 55%,#97f6ef)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
-input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:56px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#f2695c 0 20%,#f0a030 20% 40%,#f0de2b 40% 60%,#a5d03c 60% 80%,#43b95f 80%)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#f2695c 0 20%,#f0a030 20% 40%,#f0de2b 40% 60%,#a5d03c 60% 80%,#43b95f 80%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-19px;border-radius:50%;background:var(--cara) center/100%;border:0;box-shadow:0 3px 10px #03272c55}
+input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;background:var(--cara) center/100%;border:0}
+.fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;margin:0 2px 4px}
+.fila i{width:38px;height:38px;background:center/100% no-repeat;opacity:.55;transition:transform .2s,opacity .2s}.fila i.si{opacity:1;transform:scale(1.18)}
 .nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:0 2px}
 .nums button{min-height:44px;font:700 20px/1 "Barlow Condensed",sans-serif;padding:0;border-radius:8px}
 .nums button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -413,13 +417,13 @@ const V=[
  <section style="display:grid;gap:14px"><h2 style="font-size:30px">Carrera de equipos</h2><p class="note">Porcentaje de los 20 integrantes que ya completó la encuesta. Cifras de ejemplo.</p>
  <ol class="race">${T.map((t,i)=>[t,AV[i]]).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<li><div class="pic"><img src="${t.tn}" alt=""></div><span>${t.n}<i><b style="width:${v/POR_EQUIPO*100}%;background:${t.c}"></b></i></span><em>${Math.round(v/POR_EQUIPO*100)}%</em></li>`).join('')}</ol></section></div>`},
 ()=>`<div class="step"><h1 tabindex="-1">Antes de sumergirte, cuéntanos quién eres</h1>
- <label class="fld" for="correo">Correo corporativo<input id="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" value="${esc(S.correo)}"></label>
- <label class="fld" for="nombre">Nombre completo<input id="nombre" autocomplete="name" maxlength="90" value="${esc(S.nombre)}"></label>
+ <div class="fld"><label for="correo">Correo corporativo</label><input id="correo" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="nombre.apellido@empresa.com" aria-describedby="e-correo" value="${esc(S.correo)}"><p class="mal" id="e-correo" role="alert" hidden></p></div>
+ <div class="fld"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="90" placeholder="Nombre y apellido" aria-describedby="e-nombre" value="${esc(S.nombre)}"><p class="mal" id="e-nombre" role="alert" hidden></p></div>
  <fieldset><legend id="lg">¿Tú eres...?</legend><div class="two" role="radiogroup" aria-labelledby="lg">${sal('rol="campo"',S.rol==='campo','Trabajo en campo','opt role')}${sal('rol="lider"',S.rol==='lider','Soy líder / soporte','opt role')}</div></fieldset>
  <p class="note">Usamos tu correo y tu nombre solo para revelar tu equipo y asignarte 5 puntos. Tus respuestas se guardan separadas de tu identidad.</p></div>`,
 ()=>`<div class="step"><h1 tabindex="-1">${S.rol==='lider'?'Si los 24 lanzamientos llegaran mañana, ¿qué tan lista está tu área para respaldar al equipo de campo desde el día uno?':'Si los 24 lanzamientos llegaran mañana a tu ecosistema, ¿qué tan listo/a te sientes para que conquisten el mercado desde el día uno?'}</h1>
  <div class="tv" id="tv"></div>
- <div><input type="range" id="marea" min="1" max="10" step="1" value="${S.marea||5}" aria-label="Termómetro de marea, de 1 a 10">
+ <div class="caras"><div class="fila" aria-hidden="true">${[0,1,2,3,4].map(k=>`<i data-c="${k}" style="background-image:${esc(cara(k))}"></i>`).join('')}</div><input type="range" id="marea" min="1" max="10" step="1" value="${S.marea||5}" aria-label="Termómetro de marea, de 1 a 10">
  <div class="nums">${Array.from({length:10},(_,i)=>`<button type="button" data-n="${i+1}">${i+1}</button>`).join('')}</div>
  <div class="ends"><span>Marea revuelta</span><span>Mar en calma</span></div></div></div>`,
 ()=>`<div class="step"><h1 tabindex="-1">¿Qué debemos acelerar para que cada lanzamiento gane desde el día uno?</h1><p class="lead">Arrastra y ordena tus 3 prioridades. También puedes tocarlas en orden.</p><div class="slots" id="slots"></div><div class="opts" id="pool"></div></div>`,
@@ -441,8 +445,28 @@ const V=[
  <button class="btn sec" data-ini>Volver al inicio</button></div>`}
 ];
 const BOT=['','Bajar a 10 m','Bajar a 15 m','Bajar a 20 m','Bajar a 30 m','Descubrir mi equipo'];
+/* Validación de identidad. Comprueba la forma del dato; que la persona exista se verifica contra el listado de equipos. */
+function malCorreo(v){v=v.trim().toLowerCase();
+  if(!v)return 'Escribe tu correo corporativo.';
+  if(!v.includes('@'))return 'Esto no es un correo: le falta la @. Ejemplo: nombre.apellido@empresa.com.';
+  if(/\s/.test(v))return 'El correo no puede tener espacios.';
+  if(!/^[a-z0-9](?:[a-z0-9_+-]|\.(?!\.))*[a-z0-9_]?@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(v)||/\.@/.test(v))return 'Revisa el correo: parece incompleto o tiene un carácter que no corresponde.';
+  if(/\.(con|cmo|comm|ocm|vom)$/.test(v))return 'Revisa el final del correo. ¿Quisiste escribir .com?';
+  return ''}
+function malNombre(v){v=v.trim();const w=v.split(/\s+/);
+  if(!v)return 'Escribe tu nombre y tu apellido.';
+  if(v.includes('@'))return 'Aquí va tu nombre, no tu correo.';
+  if(/\d/.test(v))return 'El nombre no puede tener números.';
+  if(!/^[\p{L}\p{M}'’.\- ]+$/u.test(v))return 'Usa solo letras en tu nombre.';
+  const pal=w.filter(x=>(x.match(/\p{L}/gu)||[]).length>1);
+  if(pal.length<2)return 'Escribe tu nombre y al menos un apellido, sin iniciales.';
+  const base=pal.map(x=>x.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''));
+  if(base.some(x=>/(.)\1\1/.test(x)||(x.length>2&&!/[aeiouy]/.test(x))||/[bcdfghjklmnpqrstvwxz]{6}/.test(x)||/asdf|qwer|zxcv|hjkl/.test(x))||new Set(base).size<2||base.every(x=>/^(nombre|apellido|completo|prueba|test|usuario|anonimo|ninguno|nadie|xx+)$/.test(x)))return 'Ese nombre no parece real. Escríbelo como aparece en tu correo corporativo.';
+  return ''}
+const VAL={correo:malCorreo,nombre:malNombre};
+function marca(id){const m=VAL[id](S[id]),i=$('#'+id),e=$('#e-'+id);if(!i)return m;i.setAttribute('aria-invalid',!!m);e.textContent=m;e.hidden=!m;return m}
 function falta(p=S.p){
-  if(p===1){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.correo.trim()))return 'Escribe tu correo corporativo completo, por ejemplo nombre@empresa.com.';if(S.nombre.trim().split(/\s+/).length<2)return 'Escribe tu nombre y tu apellido.';if(!S.rol)return 'Elige si trabajas en campo o eres líder / soporte.'}
+  if(p===1){if(malCorreo(S.correo)||malNombre(S.nombre))return 'Revisa los datos marcados en rojo.';if(!S.rol)return 'Elige si trabajas en campo o eres líder / soporte.'}
   if(p===2&&!S.marea)return 'Mueve el termómetro para marcar tu respuesta.';
   if(p===3&&S.orden.length<3)return `Te falta ordenar ${3-S.orden.length} ${S.orden.length===2?'prioridad':'prioridades'}.`;
   if(p===4&&S.area<0)return 'Elige el área aliada.';if(p===4&&S.ind<0)return 'Elige el indicador que moverían juntos.';
@@ -457,7 +481,10 @@ function pinta(foco=true){
   if(foco){scrollTo(0,0);$('.step h1')?.focus({preventScroll:true})}
 }
 const ir=p=>{S.p=p;pinta()};
-function mareaUI(){const v=S.marea;$('#tv').innerHTML=v?`<b>${v}</b><span>${v<4?'Marea revuelta':v<8?'Oleaje moderado':'Mar en calma'}</span>`:'<span class="lead">Mueve el termómetro y mira cómo cambia el mar</span>';
+/* cinco caras propias: de marea revuelta (roja) a mar en calma (verde) */
+const CC=['#f2695c','#f0a030','#f0de2b','#a5d03c','#43b95f'];
+const cara=k=>{const b=['M15 33c2-9 16-9 18 0Z','M15 33c4-6 14-6 18 0','M16 31h16','M15 29c4 6 14 6 18 0','M14 27h20c-2 11-18 11-20 0Z'][k],l=k%4===0;return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${CC[k]}" stroke="#053b3a" stroke-width="3"/><circle cx="17" cy="19" r="2.8" fill="#053b3a"/><circle cx="31" cy="19" r="2.8" fill="#053b3a"/><path d="${b}" fill="${l?'#053b3a':'none'}" stroke="#053b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`).replace(/'/g,'%27')}")`};
+function mareaUI(){const v=S.marea,c=v?Math.ceil(v/2)-1:2;$('#marea').style.setProperty('--cara',cara(c));document.querySelectorAll('.fila i').forEach((e,k)=>e.classList.toggle('si',!!v&&k===c));$('#tv').innerHTML=v?`<b>${v}</b><span>${v<4?'Marea revuelta':v<8?'Oleaje moderado':'Mar en calma'}</span>`:'<span class="lead">Mueve el termómetro y mira cómo cambia el mar</span>';
   if(v)$('#marea').value=v;document.querySelectorAll('.nums button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===v));oleaje()}
 const GR='<svg width="16" height="22" viewBox="0 0 16 22" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="4" cy="11" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="12" cy="18" r="2"/></svg>';
 function ordenUI(){
@@ -475,7 +502,9 @@ document.addEventListener('click',e=>{
   if(b.id==='revbtn'){const t=$('#tools');t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden);$('#t-paso').value=S.p;return}
   if('sig' in d)return ir(1);
   if(b.id==='atras')return ir(S.p-1);
-  if(b.id==='sig'){const f=falta();if(f){err=f;return barra()}return S.p<5?ir(S.p+1):revelar()}
+  if(b.id==='sig'){const f=falta();if(S.p===1){const x=marca('correo'),y=marca('nombre');if(x||y)$(x?'#correo':'#nombre').focus()}if(f){err=f;return barra()}
+    if(S.p===1){S.correo=S.correo.trim().toLowerCase();S.nombre=S.nombre.trim().replace(/\s+/g,' ');if(S.nombre===S.nombre.toLowerCase()||S.nombre===S.nombre.toUpperCase())S.nombre=S.nombre.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase())}
+    if(S.p<5)return ir(S.p+1);for(let k=1;k<5;k++)if(falta(k))return ir(k);return revelar()}
   if('ini' in d){S=vacio();return ir(0)}
   if(d.rol){if(S.rol!==d.rol)S.orden=[];S.rol=d.rol}
   if(d.n){S.marea=+d.n;mareaUI()}
@@ -489,13 +518,14 @@ document.addEventListener('click',e=>{
   if('inv' in d)invitar();if('ins' in d)insignia();
   barra();foto();
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='correo')S.correo=t.value;if(t.id==='nombre')S.nombre=t.value;if(t.id==='com'){S.com=t.value;comUI()}if(t.id==='marea'){S.marea=+t.value;mareaUI()}barra();foto()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id in VAL){S[t.id]=t.value;if(t.getAttribute('aria-invalid')==='true')marca(t.id)}if(t.id==='com'){S.com=t.value;comUI()}if(t.id==='marea'){S.marea=+t.value;mareaUI()}barra();foto()});
 document.addEventListener('pointerup',e=>{if(e.target.id==='marea'&&!S.marea){S.marea=+e.target.value;mareaUI();barra()}});
 document.addEventListener('keydown',e=>{
   if(!$('#tab').hidden&&!/SELECT|INPUT/.test(e.target.tagName)){if(e.key==='ArrowRight'||e.key==='PageDown')tabIr(tp+1);if(e.key==='ArrowLeft'||e.key==='PageUp')tabIr(tp-1);return}
   if(e.key==='Enter'&&e.target.matches('#correo,#nombre'))$('#sig').click();
   if(/^Arrow/.test(e.key)&&e.target.getAttribute('role')==='radio'){e.preventDefault();const l=[...e.target.parentNode.querySelectorAll('[role=radio]')];l[(l.indexOf(e.target)+(/Right|Down/.test(e.key)?1:-1)+l.length)%l.length].focus()}
 });
+document.addEventListener('focusout',e=>{if(e.target.id in VAL&&e.target.value.trim()&&!$('#revbtn').contains(e.relatedTarget))marca(e.target.id)});
 /* arrastrar: con ratón toda la tarjeta; con el dedo, desde los puntos */
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c||e.button||e.target.closest('.up')||(e.pointerType!=='mouse'&&!e.target.closest('.grip')))return;arr={c,x:e.clientX,y:e.clientY,i:+c.dataset.f,g:null}});
 document.addEventListener('pointermove',e=>{if(!arr)return;const{c,x,y}=arr;
@@ -521,9 +551,9 @@ function tarjeta(fin){
   const t=T[S.res.equipo-1];
   $('#stage').innerHTML=`<div class="rasca"><h1 tabindex="-1">Raspa y descubre tu equipo</h1><div class="ticket"><div class="premio"><img src="${t.img}" alt=""><p>${t.n}</p></div><canvas aria-hidden="true"></canvas></div><button class="btn" id="abrir">Revelar sin raspar</button></div>`;
   const c=$('.ticket canvas'),x=c.getContext('2d',{willReadFrequently:true}),r=Math.min(devicePixelRatio,2),w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;x.scale(r,r);
-  const g=x.createLinearGradient(0,0,w,h);[[0,'#ff2f9c'],[.45,'#e6007a'],[.55,'#ff6bb8'],[.7,'#e6007a'],[1,'#b8005f']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(0,0,w,h);
-  x.strokeStyle='#ffffff38';x.lineWidth=3;for(let j=0;j<14;j++){x.beginPath();for(let i=0;i<=w;i+=6)x.lineTo(i,j*h/13+Math.sin(i/w*12+j)*8);x.stroke()}
-  x.fillStyle='#fff';x.textAlign='center';x.font=`800 ${w*.34}px "Barlow Condensed",sans-serif`;x.fillText('?',w/2,h*.5);x.font=`700 ${w*.105}px "Barlow Condensed",sans-serif`;x.fillText('Raspa aquí',w/2,h*.68);
+  const g=x.createLinearGradient(0,0,w,h);[[0,'#f3f5f6'],[.35,'#dde2e5'],[.5,'#fafbfb'],[.68,'#dbe0e3'],[1,'#c6cdd1']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='#ffffffb0';x.lineWidth=3;for(let j=0;j<14;j++){x.beginPath();for(let i=0;i<=w;i+=6)x.lineTo(i,j*h/13+Math.sin(i/w*12+j)*8);x.stroke()}
+  x.fillStyle='#053b3a';x.textAlign='center';x.font=`800 ${w*.34}px "Barlow Condensed",sans-serif`;x.fillText('?',w/2,h*.5);x.font=`700 ${w*.105}px "Barlow Condensed",sans-serif`;x.fillText('Raspa aquí',w/2,h*.68);
   let p=null,ya=false,n=0;
   const abre=()=>{if(ya)return;ya=true;c.classList.add('fuera');$('.ticket').classList.add('listo');$('.rasca h1').textContent='¡Este es tu equipo!';live.textContent=`Tu equipo es ${t.n}.`;const b=$("#abrir");b.textContent='Conocer a mi equipo';b.onclick=fin;b.focus({preventScroll:true})};
   const pos=e=>{const q=c.getBoundingClientRect();return[(e.clientX-q.left)*w/q.width,(e.clientY-q.top)*h/q.height]};
