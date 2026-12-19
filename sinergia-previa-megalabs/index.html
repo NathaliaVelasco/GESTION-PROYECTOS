@@ -173,6 +173,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 .fld input:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px #00795c33}
 textarea{min-height:92px;resize:vertical;display:block}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.hd{display:grid;gap:10px;background:var(--mint);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.4}.hd .ok{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}.hd input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--green)}.hd em{font-style:normal;color:var(--soft)}.hd.falta{outline:2px solid #c5372c}.hd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:3px}.hd dl{margin:0}.hd dt{font-weight:700}.hd dd{margin:0 0 10px;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{min-height:52px;width:100%;padding:10px 14px;border-radius:14px;background:var(--mint);border:2px solid var(--mint);text-align:left;font-weight:600;line-height:1.3}
 .opt:hover{border-color:var(--line)}
@@ -345,7 +346,7 @@ let AV=[16,12,14,11,13,15,9,12,14,17,10,13,12,8,11]; /* ejemplo: respuestas por 
 
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vacio=()=>({p:0,correo:'',nombre:'',rol:'',marea:0,orden:[],area:-1,ind:-1,esp:-1,com:'',apr:0,res:null});
+const vacio=()=>({autoriza:false,copia:false,p:0,correo:'',nombre:'',rol:'',marea:0,orden:[],area:-1,ind:-1,esp:-1,com:'',apr:0,res:null});
 let S=vacio(), forzar='', err='';
 const app=$('#app'), view=$('#view'), live=$('#live');
 const ink=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.2?'#03272c':'#fff'};
@@ -353,14 +354,14 @@ const ink=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v
 /* ============ SERVICIO (demostración o cPanel) ============ */
 const vistos={};
 async function enviar(){
-  const cuerpo={participante:{correo:S.correo.trim().toLowerCase(),nombre:S.nombre.trim()},respuestas:{rol:S.rol,marea:S.marea,corrientes:S.orden,area:S.area,indicador:S.ind,esponja:S.esp,compromiso:S.com.trim()}};
+  const cuerpo={participante:{correo:S.correo.trim().toLowerCase(),nombre:S.nombre.trim(),autoriza:S.autoriza,copia:S.copia},respuestas:{rol:S.rol,marea:S.marea,corrientes:S.orden,area:S.area,indicador:S.ind,esponja:S.esp,compromiso:S.com.trim()}};
   if(PUB&&!forzar){const q=await rpc('sinergia_enviar',{p_participante:cuerpo.participante,p_respuestas:cuerpo.respuestas});if(q.error)throw q.error;return q}
   const c=cuerpo.participante.correo;
   if(vistos[c]&&!forzar)return {...vistos[c],repetido:true};
   let e=forzar==='no'?0:+forzar; if(!forzar){let h=0;for(const k of c)h=(h*31+k.charCodeAt())>>>0;e=h%15+1}
   if(e)AV[e-1]=Math.min(POR_EQUIPO,AV[e-1]+1);
   const n=AV.reduce((a,b)=>a+b,0)+(e?0:1);
-  return vistos[c]={equipo:e,numero:n,avance:e?AV[e-1]:0};
+  return vistos[c]={copia:S.copia,equipo:e,numero:n,avance:e?AV[e-1]:0};
 }
 
 /* ============ ESCENA ============ */
@@ -422,7 +423,9 @@ const V=[
  <div class="fld"><label for="correo">Correo corporativo</label><input id="correo" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="nombre.apellido@empresa.com" aria-describedby="e-correo" value="${esc(S.correo)}"><p class="mal" id="e-correo" role="alert" hidden></p></div>
  <div class="fld"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="90" placeholder="Nombre y apellido" aria-describedby="e-nombre" value="${esc(S.nombre)}"><p class="mal" id="e-nombre" role="alert" hidden></p></div>
  <fieldset><legend id="lg">¿Tú eres...?</legend><div class="two" role="radiogroup" aria-labelledby="lg">${sal('rol="campo"',S.rol==='campo','Trabajo en campo','opt role')}${sal('rol="lider"',S.rol==='lider','Soy líder / soporte','opt role')}</div></fieldset>
- <p class="note">Usamos tu correo y tu nombre solo para revelar tu equipo y asignarte 5 puntos. Tus respuestas se guardan separadas de tu identidad.</p></div>`,
+ <div class="hd"><label class="ok"><input type="checkbox" id="autoriza" ${S.autoriza?'checked':''}><span>Autorizo que mi nombre y mi correo se usen <b>únicamente para este congreso</b>. No se usarán para ningún otro propósito.</span></label>
+ ${!PUB||EST?.copias?`<label class="ok"><input type="checkbox" id="copia" ${S.copia?'checked':''}><span>Quiero recibir una copia de mis respuestas en mi correo. <em>Opcional</em></span></label>`:''}
+ <details><summary>Cómo cuidamos tus datos</summary><dl><dt>Qué pedimos</dt><dd>Solo tu nombre y tu correo corporativo.</dd><dt>Para qué</dt><dd>Revelar tu equipo, asignarte 5 puntos y, si la pides, enviarte la copia de tus respuestas.</dd><dt>Quién los ve</dt><dd>El equipo organizador del congreso, incluido el que administra la app del evento.</dd><dt>Tus respuestas</dt><dd>Se guardan aparte de tu nombre y se presentan en conjunto. Tu compromiso puede proyectarse, sin tu nombre. Si pides la copia, tus respuestas quedan junto a tu correo solo hasta enviarla.</dd><dt>Tus derechos</dt><dd>Puedes pedir que consultemos, corrijamos o borremos tus datos escribiendo a ${CONTACTO}.</dd></dl></details></div></div>`,
 ()=>`<div class="step"><h1 tabindex="-1">${S.rol==='lider'?'Si los 24 lanzamientos llegaran mañana, ¿qué tan lista está tu área para respaldar al equipo de campo desde el día uno?':'Si los 24 lanzamientos llegaran mañana a tu ecosistema, ¿qué tan listo/a te sientes para que conquisten el mercado desde el día uno?'}</h1>
  <div class="tv" id="tv"></div>
  <div class="caras"><div class="fila" aria-hidden="true">${[0,1,2,3,4].map(k=>`<i data-c="${k}" style="background-image:${esc(cara(k))}"></i>`).join('')}</div><input type="range" id="marea" min="1" max="10" step="1" value="${S.marea||5}" aria-label="Termómetro de marea, de 1 a 10">
@@ -443,6 +446,7 @@ const V=[
  <div class="shout">La frase de poder de tu equipo<b>${t.g}</b></div>
  <dl class="prof"><div><dt>Esencia</dt><dd>${t.es}</dd></div><div><dt>Cómo se nota</dt><dd>${t.co}</dd></div><div><dt>Valor ancla</dt><dd>${t.v}</dd></div></dl>
  <div class="win5"><h2>${r.repetido?'Ya tenías tus primeros 5 puntos':'¡Ganaste tus primeros 5 puntos!'}</h2><p>Eres el buzo n.º ${r.numero} de ${TOTAL}. Tu equipo ${t.n} lleva ${Math.round(r.avance/POR_EQUIPO*100)}% de inmersión.</p><div class="crew" role="img" aria-label="${r.avance} de 20 integrantes">${Array.from({length:20},(_,i)=>`<i class="${i<r.avance?'on':''}"></i>`).join('')}</div></div>
+ ${r.copia&&!r.repetido?`<p>Te enviaremos la copia de tus respuestas a <b>${esc(S.correo)}</b>.</p>`:''}
  <div class="acts"><button class="btn" data-inv>Invitar a mi equipo</button><button class="btn sec" data-ins>Ver mi insignia</button></div><div id="extra"></div>
  <button class="btn sec" data-ini>Volver al inicio</button></div>`}
 ];
@@ -468,7 +472,7 @@ function malNombre(v){v=v.trim();const w=v.split(/\s+/);
 const VAL={correo:malCorreo,nombre:malNombre};
 function marca(id){const m=VAL[id](S[id]),i=$('#'+id),e=$('#e-'+id);if(!i)return m;i.setAttribute('aria-invalid',!!m);e.textContent=m;e.hidden=!m;return m}
 function falta(p=S.p){
-  if(p===1){if(malCorreo(S.correo)||malNombre(S.nombre))return 'Revisa los datos marcados en rojo.';if(!S.rol)return 'Elige si trabajas en campo o eres líder / soporte.'}
+  if(p===1){if(malCorreo(S.correo)||malNombre(S.nombre))return 'Revisa los datos marcados en rojo.';if(!S.rol)return 'Elige si trabajas en campo o eres líder / soporte.';if(!S.autoriza)return 'Para continuar, autoriza el uso de tu nombre y tu correo para el congreso.'}
   if(p===2&&!S.marea)return 'Mueve el termómetro para marcar tu respuesta.';
   if(p===3&&S.orden.length<3)return `Te falta ordenar ${3-S.orden.length} ${S.orden.length===2?'prioridad':'prioridades'}.`;
   if(p===4&&S.area<0)return 'Elige el área aliada.';if(p===4&&S.ind<0)return 'Elige el indicador que moverían juntos.';
@@ -505,7 +509,7 @@ document.addEventListener('click',e=>{
   if(b.id==='revbtn'){const t=$('#tools');t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden);$('#t-paso').value=S.p;return}
   if('sig' in d)return ir(1);
   if(b.id==='atras')return ir(S.p-1);
-  if(b.id==='sig'){const f=falta();if(S.p===1){const x=marca('correo'),y=marca('nombre');if(x||y)$(x?'#correo':'#nombre').focus()}if(f){err=f;return barra()}
+  if(b.id==='sig'){const f=falta();if(S.p===1){const x=marca('correo'),y=marca('nombre');if(x||y)$(x?'#correo':'#nombre').focus();$('.hd').classList.toggle('falta',!S.autoriza);if(!x&&!y&&S.rol&&!S.autoriza)$('.hd').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}if(f){err=f;return barra()}
     if(S.p===1){S.correo=S.correo.trim().toLowerCase();S.nombre=S.nombre.trim().replace(/\s+/g,' ');if(S.nombre===S.nombre.toLowerCase()||S.nombre===S.nombre.toUpperCase())S.nombre=S.nombre.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase())}
     if(S.p<5)return ir(S.p+1);for(let k=1;k<5;k++)if(falta(k))return ir(k);return revelar()}
   if('ini' in d){S=vacio();ir(0);return estado()}
@@ -521,7 +525,7 @@ document.addEventListener('click',e=>{
   if('inv' in d)invitar();if('ins' in d){evento('insignia');insignia()}
   barra();foto();
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id in VAL){S[t.id]=t.value;if(t.getAttribute('aria-invalid')==='true')marca(t.id)}if(t.id==='com'){S.com=t.value;comUI()}if(t.id==='marea'){S.marea=+t.value;mareaUI()}barra();foto()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='autoriza'){S.autoriza=t.checked;$('.hd').classList.remove('falta')}if(t.id==='copia')S.copia=t.checked;if(t.id in VAL){S[t.id]=t.value;if(t.getAttribute('aria-invalid')==='true')marca(t.id)}if(t.id==='com'){S.com=t.value;comUI()}if(t.id==='marea'){S.marea=+t.value;mareaUI()}barra();foto()});
 document.addEventListener('pointerup',e=>{if(e.target.id==='marea'&&!S.marea){S.marea=+e.target.value;mareaUI();barra()}});
 document.addEventListener('keydown',e=>{
   if(!$('#tab').hidden&&!/SELECT|INPUT/.test(e.target.tagName)){if(e.key==='ArrowRight'||e.key==='PageDown')tabIr(tp+1);if(e.key==='ArrowLeft'||e.key==='PageUp')tabIr(tp-1);return}
@@ -616,7 +620,7 @@ const cierra=()=>{$('#tools').hidden=true;$('#revbtn').setAttribute('aria-expand
 $('#t-eq').onchange=e=>forzar=e.target.value;
 $('#t-tab').onclick=()=>{cierra();location.hash=location.hash==='#tablero'?'encuesta':'tablero'};
 $('#t-ir').onclick=async()=>{cierra();if(location.hash==='#tablero')location.hash='encuesta';const p=+$('#t-paso').value,r=$('#t-rol').value;corrida++;app.classList.remove('full');
-  if(S.rol!==r){S.rol=r;S.orden=[]}if(p>1){S.correo=S.correo||'ana.ejemplo@megalabs.com';S.nombre=S.nombre||'Ana Ejemplo'}
+  if(S.rol!==r){S.rol=r;S.orden=[]}if(p>1){S.correo=S.correo||'ana.ejemplo@megalabs.com';S.nombre=S.nombre||'Ana Ejemplo';S.autoriza=true}
   if(p===6){S.marea=S.marea||7;if(S.orden.length<3)S.orden=[2,3,1];if(S.area<0)S.area=2;if(S.ind<0)S.ind=0;if(S.esp<0)S.esp=1;S.com=S.com||'Compartir con mi equipo lo que aprendo en cada visita';S.p=5;pinta();return revelar()}
   S.res=null;ir(p)};
 
