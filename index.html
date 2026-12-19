@@ -197,8 +197,8 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 /* Equipo */
 .team { border-top: 1px solid var(--line); overflow: hidden; }
 .team-head { display: grid; gap: 16px; max-width: 720px; margin-bottom: clamp(28px, 4vw, 48px); }
-.team-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
-.member { height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 20px; box-shadow: 0 10px 24px -18px rgba(54,58,18,.45); transform: rotate(var(--tilt, 0deg)); transition: transform .3s ease, box-shadow .3s ease; }
+.team-grid { list-style: none; margin: 0; padding: 0; display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.member { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 20px; box-shadow: 0 10px 24px -18px rgba(54,58,18,.45); transform: rotate(var(--tilt, 0deg)); transition: transform .3s ease, box-shadow .3s ease; }
 .team-grid li:nth-child(4n+1) .member { --tilt: -1.4deg; }
 .team-grid li:nth-child(4n+2) .member { --tilt: 1deg; }
 .team-grid li:nth-child(4n+3) .member { --tilt: -.6deg; }
@@ -348,6 +348,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
       <a href="#como-medimos">Cómo medimos</a>
       <a href="#clientes">Clientes</a>
       <a href="#testimonios">Testimonios</a>
+      <a href="#equipo">Equipo</a>
       <a href="diagnostico/">Diagnóstico</a>
     </nav>
     <a class="btn btn-wa wa-link" href="https://wa.me/573217738039" target="_blank" rel="noopener">
@@ -639,7 +640,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
     </div>
   </section>
 
-  <section class="team wash" id="equipo" hidden>
+  <section class="team wash" id="equipo">
     <div class="wrap">
       <div class="team-head">
         <p class="eyebrow">Nuestro equipo</p>
@@ -648,17 +649,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
       </div>
       <ul class="team-grid">
         <li><article class="member"><img src="img/equipo/nathalia.webp" alt="Ilustración en acuarela de Nathalia" width="560" height="560" loading="lazy"><p class="member-role">Fundadora y directora</p><p class="member-bio">Diseñadora gráfica y educadora. Desde 2013 diseña cada experiencia de Simoné y la lleva al lenguaje de cada empresa.</p></article></li>
-        <li><article class="member"><img src="img/equipo/adriana.webp" alt="Ilustración en acuarela de Adriana" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/arath.webp" alt="Ilustración en acuarela de Arath" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/carolina.webp" alt="Ilustración en acuarela de Carolina" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/ivan.webp" alt="Ilustración en acuarela de Iván" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/nicolas.webp" alt="Ilustración en acuarela de Nicolás" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/paola.webp" alt="Ilustración en acuarela de Paola" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
-        <li><article class="member"><img src="img/equipo/ruth.webp" alt="Ilustración en acuarela de Ruth" width="560" height="560" loading="lazy"><p class="member-role">Rol por confirmar</p><p class="member-bio">Aquí va el perfil corto: lo que hace en Simoné y lo que aporta a cada experiencia.</p></article></li>
+        <li><article class="member"><img src="img/equipo/adriana.webp" alt="Ilustración en acuarela de Adriana" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/arath.webp" alt="Ilustración en acuarela de Arath" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/carolina.webp" alt="Ilustración en acuarela de Carolina" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/ivan.webp" alt="Ilustración en acuarela de Iván" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/nicolas.webp" alt="Ilustración en acuarela de Nicolás" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/paola.webp" alt="Ilustración en acuarela de Paola" width="560" height="560" loading="lazy"></article></li>
+        <li><article class="member"><img src="img/equipo/ruth.webp" alt="Ilustración en acuarela de Ruth" width="560" height="560" loading="lazy"></article></li>
       </ul>
     </div>
   </section>
-  <script>if (/[?&]vista=equipo\b/.test(location.search)) document.getElementById('equipo').hidden = false;</script>
 
   <section class="close" id="contacto">
     <div class="wrap close-grid">
