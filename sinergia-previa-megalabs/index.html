@@ -303,10 +303,10 @@ td{text-align:center;border-radius:6px;height:clamp(28px,min(2.7vw,4.4vh),46px);
 <script>
 {
 /* ============ CONFIGURACIÓN ============
-   API: dirección del servicio en cPanel. Vacío = modo demostración (no guarda nada).
-   Envío previsto: POST {participante:{correo,nombre}, respuestas:{...}}. El servidor guarda
-   ambos bloques en tablas separadas, sin llave común, para que no se sepa quién respondió qué. */
-const API='', CONTACTO='el contacto del evento (por definir)', ENLACE='https://www.experienciasimone.com/sinergia-previa-megalabs/', TOTAL=300, POR_EQUIPO=20;
+   Los datos se guardan en Supabase (tablas sinergia_*). La clave "anon" es pública por diseño: solo permite
+   llamar a las funciones sinergia_estado, sinergia_enviar y sinergia_evento; no da acceso a las tablas.
+   Identidad y respuestas van a tablas distintas, sin llave común. Dentro de Claude funciona en demostración. */
+const API={url:'https://tovzbcwwdxueejgidoze.supabase.co/rest/v1/rpc/',key:'sb_publishable_yPT5OX_98FUcFyLzy4QFAg_cvBdOvCW'}, CONTACTO='el contacto del evento (por definir)', ENLACE='https://www.experienciasimone.com/sinergia-previa-megalabs/', TOTAL=300, POR_EQUIPO=20;
 
 const T=[
 ['El Delfín del Pacífico','#00897B','Comunicación fluida, velocidad de respuesta, agilidad comercial y dinamismo.','Comparte lo que ve en el ecosistema en tiempo real. Responde rápido y se mueve en bloque.','Adaptabilidad','¡Vemos antes, llegamos primero!'],
@@ -339,6 +339,8 @@ const METAS=[[100,'Cada visita cuenta.'],[200,'Cada conversación transforma.'],
 const PASOS=['Bienvenida','Identificación','Inmersión 1: termómetro de marea','Inmersión 2: tus 3 corrientes','Inmersión 3: tu dupla de sinergia','Inmersión 4: la esponja','Descubre tu equipo'];
 const PROF=[0,0,10,15,20,30,30];
 const PUB=!window.claude&&!/^(localhost|127\.)/.test(location.hostname),REV=location.hash==='#revision'||location.hash==='#tablero';
+const rpc=async(f,d={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const q=await fetch(API.url+f,{method:'POST',signal:c.signal,headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify(d)});if(!q.ok)throw 0;return q.status===204?null:await q.json()}finally{clearTimeout(t)}};
+let EST=null; /* estado real: {total,equipos} */
 let AV=[16,12,14,11,13,15,9,12,14,17,10,13,12,8,11]; /* ejemplo: respuestas por equipo */
 
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -352,7 +354,7 @@ const ink=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v
 const vistos={};
 async function enviar(){
   const cuerpo={participante:{correo:S.correo.trim().toLowerCase(),nombre:S.nombre.trim()},respuestas:{rol:S.rol,marea:S.marea,corrientes:S.orden,area:S.area,indicador:S.ind,esponja:S.esp,compromiso:S.com.trim()}};
-  if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});if(!r.ok)throw 0;return r.json()}
+  if(PUB&&!forzar){const q=await rpc('sinergia_enviar',{p_participante:cuerpo.participante,p_respuestas:cuerpo.respuestas});if(q.error)throw q.error;return q}
   const c=cuerpo.participante.correo;
   if(vistos[c]&&!forzar)return {...vistos[c],repetido:true};
   let e=forzar==='no'?0:+forzar; if(!forzar){let h=0;for(const k of c)h=(h*31+k.charCodeAt())>>>0;e=h%15+1}
@@ -406,16 +408,16 @@ const oleaje=()=>{if(!raf)raf=requestAnimationFrame(ola)};
 const sal=(id,sel,txt,cls='opt')=>`<button type="button" class="${cls}" role="radio" aria-checked="${sel}" data-${id}>${txt}</button>`;
 const cortos=n=>n.replace(/^(El|La) /,'');
 const V=[
-()=>{const n=AV.reduce((a,b)=>a+b,0);return `<div class="step">
+()=>{const av=PUB?EST?.equipos:AV,n=PUB?EST?.total:AV.reduce((a,b)=>a+b,0);return `<div class="step">
  <img class="logo" src="img/megalabs.svg" alt="Megalabs" width="190" height="40">
  <h1 tabindex="-1">Sinergia Previa</h1>
  <p>En el arrecife ninguna especie avanza sola. Cada visita, cada aprobación y cada conversación depende de que campo y oficina se muevan en la misma dirección. En 2027, la sinergia es nuestra forma de trabajar.</p>
  <p>En 2027 el arrecife crece: llegan 24 nuevas marcas y una nueva forma de organizarnos. Antes de llegar a Salinitas, descubre tu equipo y cuéntanos cómo lo ves. <b>Son 4 inmersiones y 3 minutos.</b></p>
  <button class="btn" data-sig>Comenzar la inmersión</button>
- <section class="count"><p><strong>${n}</strong> de ${TOTAL} buzos ya están en el arrecife</p><div class="track"><b style="width:${n/TOTAL*100}%"></b></div>
+ ${av?`<section class="count"><p><strong>${n}</strong> de ${TOTAL} buzos ya están en el arrecife</p><div class="track"><b style="width:${Math.min(100,n/TOTAL*100)}%"></b></div>
  <div class="goals">${METAS.map(([m,f])=>`<div class="${n>=m?'ok':''}"><b>${m}</b>${n>=m?f:'Aquí se revela una frase del manifiesto'}</div>`).join('')}</div></section>
- <section style="display:grid;gap:14px"><h2 style="font-size:30px">Carrera de equipos</h2><p class="note">Porcentaje de los 20 integrantes que ya completó la encuesta. Cifras de ejemplo.</p>
- <ol class="race">${T.map((t,i)=>[t,AV[i]]).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<li><div class="pic"><img src="${t.tn}" alt=""></div><span>${t.n}<i><b style="width:${v/POR_EQUIPO*100}%;background:${t.c}"></b></i></span><em>${Math.round(v/POR_EQUIPO*100)}%</em></li>`).join('')}</ol></section></div>`},
+ <section style="display:grid;gap:14px"><h2 style="font-size:30px">Carrera de equipos</h2><p class="note">Porcentaje de los 20 integrantes que ya completó la encuesta.${PUB?'':' Cifras de ejemplo.'}</p>
+ <ol class="race">${T.map((t,i)=>[t,av[i]]).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<li><div class="pic"><img src="${t.tn}" alt=""></div><span>${t.n}<i><b style="width:${v/POR_EQUIPO*100}%;background:${t.c}"></b></i></span><em>${Math.round(v/POR_EQUIPO*100)}%</em></li>`).join('')}</ol></section>`:''}</div>`},
 ()=>`<div class="step"><h1 tabindex="-1">Antes de sumergirte, cuéntanos quién eres</h1>
  <div class="fld"><label for="correo">Correo corporativo</label><input id="correo" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="nombre.apellido@empresa.com" aria-describedby="e-correo" value="${esc(S.correo)}"><p class="mal" id="e-correo" role="alert" hidden></p></div>
  <div class="fld"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="90" placeholder="Nombre y apellido" aria-describedby="e-nombre" value="${esc(S.nombre)}"><p class="mal" id="e-nombre" role="alert" hidden></p></div>
@@ -480,6 +482,7 @@ function pinta(foco=true){
   arrecife(S.p===6?4:Math.max(0,S.p-2)); camara(); ({2:mareaUI,3:ordenUI,4:duoUI,5:comUI})[S.p]?.(); barra(); foto();
   if(foco){scrollTo(0,0);$('.step h1')?.focus({preventScroll:true})}
 }
+const estado=async()=>{if(!PUB)return;try{EST=await rpc('sinergia_estado');if(S.p===0&&!app.hidden)pinta(false)}catch{}};
 const ir=p=>{S.p=p;pinta()};
 /* cinco caras propias: de marea revuelta (roja) a mar en calma (verde) */
 const CC=['#f2695c','#f0a030','#f0de2b','#a5d03c','#43b95f'];
@@ -505,7 +508,7 @@ document.addEventListener('click',e=>{
   if(b.id==='sig'){const f=falta();if(S.p===1){const x=marca('correo'),y=marca('nombre');if(x||y)$(x?'#correo':'#nombre').focus()}if(f){err=f;return barra()}
     if(S.p===1){S.correo=S.correo.trim().toLowerCase();S.nombre=S.nombre.trim().replace(/\s+/g,' ');if(S.nombre===S.nombre.toLowerCase()||S.nombre===S.nombre.toUpperCase())S.nombre=S.nombre.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase())}
     if(S.p<5)return ir(S.p+1);for(let k=1;k<5;k++)if(falta(k))return ir(k);return revelar()}
-  if('ini' in d){S=vacio();return ir(0)}
+  if('ini' in d){S=vacio();ir(0);return estado()}
   if(d.rol){if(S.rol!==d.rol)S.orden=[];S.rol=d.rol}
   if(d.n){S.marea=+d.n;mareaUI()}
   if(d.up){const k=+d.up;[S.orden[k-1],S.orden[k]]=[S.orden[k],S.orden[k-1]];return ordenUI()}
@@ -515,7 +518,7 @@ document.addEventListener('click',e=>{
   if(d.esp){S.esp=+d.esp;S.apr=0;$('#stage').innerHTML=esponja()}
   if(b.getAttribute('role')==='radio'){b.parentNode.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===b))}
   if(b.id==='sponge'&&S.esp>=0&&S.apr<3){S.apr++;$('#stage').innerHTML=esponja();if(!calm)for(let i=0;i<10;i++){const o=document.createElement('i');o.className='drop';o.style.cssText=`left:calc(50% + ${(i-5)*13}px);top:${46+i%3*5}%;--dx:${(i-5)*6}px;animation-delay:${i%4*.05}s`;$('#stage').append(o);setTimeout(()=>o.remove(),1100)}$('#sponge').focus({preventScroll:true})}
-  if('inv' in d)invitar();if('ins' in d)insignia();
+  if('inv' in d)invitar();if('ins' in d){evento('insignia');insignia()}
   barra();foto();
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id in VAL){S[t.id]=t.value;if(t.getAttribute('aria-invalid')==='true')marca(t.id)}if(t.id==='com'){S.com=t.value;comUI()}if(t.id==='marea'){S.marea=+t.value;mareaUI()}barra();foto()});
@@ -536,10 +539,11 @@ const suelta=()=>{if(!arr)return;const a=arr;arr=null;if(!a.g)return;a.g.remove(
 document.addEventListener('pointerup',suelta);document.addEventListener('pointercancel',suelta);
 
 /* ============ REVELACIÓN ============ */
+const evento=e=>{if(PUB&&S.res?.token)rpc('sinergia_evento',{p_token:S.res.token,p_evento:e}).catch(()=>setTimeout(()=>rpc('sinergia_evento',{p_token:S.res?.token,p_evento:e}).catch(()=>{}),4000))};
 const espera=ms=>new Promise(r=>setTimeout(r,ms));let corrida=0;
 async function revelar(){
   const b=$('#sig');b.disabled=true;b.textContent='Enviando...';
-  try{S.res=await enviar()}catch{b.disabled=false;b.textContent=BOT[5];err='No pudimos enviar tus respuestas. Revisa tu conexión y vuelve a intentarlo; no se borró nada.';$('#err').textContent=err;$('#err').hidden=false;return}
+  try{S.res=await enviar()}catch(x){if(x==='correo'||x==='nombre'){ir(1);err='Revisa tu '+x+' y vuelve a enviar.';$('#err').textContent=err;$('#err').hidden=false;return}b.disabled=false;b.textContent=BOT[5];err=x==='cerrada'?'La encuesta ya está cerrada y no recibe más respuestas.':'No pudimos enviar tus respuestas. Revisa tu conexión y vuelve a intentarlo; no se borró nada.';$('#err').textContent=err;$('#err').hidden=false;return}
   const id=++corrida;let hecho=false;const fin=()=>{if(hecho)return;hecho=true;corrida++;app.classList.remove('full');plantados=-1;ir(6)};
   S.p=6;app.dataset.p=6;app.classList.add('full');scrollTo(0,0);camara();foto();
   $('#stage').innerHTML='<p class="caption">El arrecife crece: 24 nuevas marcas</p><button class="skip">Saltar animación</button>';$('.skip').onclick=fin;$('.skip').focus();
@@ -555,7 +559,7 @@ function tarjeta(fin){
   x.strokeStyle='#ffffffb0';x.lineWidth=3;for(let j=0;j<14;j++){x.beginPath();for(let i=0;i<=w;i+=6)x.lineTo(i,j*h/13+Math.sin(i/w*12+j)*8);x.stroke()}
   x.fillStyle='#053b3a';x.textAlign='center';x.font=`800 ${w*.34}px "Barlow Condensed",sans-serif`;x.fillText('?',w/2,h*.5);x.font=`700 ${w*.105}px "Barlow Condensed",sans-serif`;x.fillText('Raspa aquí',w/2,h*.68);
   let p=null,ya=false,n=0;
-  const abre=()=>{if(ya)return;ya=true;c.classList.add('fuera');$('.ticket').classList.add('listo');$('.rasca h1').textContent='¡Este es tu equipo!';live.textContent=`Tu equipo es ${t.n}.`;const b=$("#abrir");b.textContent='Conocer a mi equipo';b.onclick=fin;b.focus({preventScroll:true})};
+  const abre=()=>{if(ya)return;ya=true;evento('raspo');c.classList.add('fuera');$('.ticket').classList.add('listo');$('.rasca h1').textContent='¡Este es tu equipo!';live.textContent=`Tu equipo es ${t.n}.`;const b=$("#abrir");b.textContent='Conocer a mi equipo';b.onclick=fin;b.focus({preventScroll:true})};
   const pos=e=>{const q=c.getBoundingClientRect();return[(e.clientX-q.left)*w/q.width,(e.clientY-q.top)*h/q.height]};
   const raya=e=>{const q=pos(e);x.globalCompositeOperation='destination-out';x.lineWidth=w*.17;x.lineCap=x.lineJoin='round';x.strokeStyle='#000';x.beginPath();x.moveTo(...(p||q));x.lineTo(q[0]+.1,q[1]);x.stroke();p=q;
     if(++n%6===0){const d=x.getImageData(0,0,c.width,c.height).data;let v=0,k=0;for(let i=3;i<d.length;i+=4*97){k++;if(d[i]<40)v++}if(v/k>.5)abre()}};
@@ -602,7 +606,7 @@ const P=[
 let tp=0;
 function tabIr(k){tp=Math.max(0,Math.min(6,k));$('#tab').innerHTML=(tp===6?`<div class="fin"><div class="reef">${COR24}</div></div>`:'')+`<div class="pan">${P[tp]()}</div><div class="nav"><button data-a ${tp?'':'hidden'}>Anterior</button><div class="dots">${P.map((_,i)=>`<button data-k="${i}" aria-label="Panel ${i+1}" aria-current="${i===tp}"><i></i></button>`).join('')}</div><button class="nx" data-s>${tp<6?'Siguiente':'Volver al primero'}</button></div>`;scrollTo(0,0)}
 $('#tab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('a' in b.dataset)tabIr(tp-1);else if('s' in b.dataset)tabIr(tp<6?tp+1:0);else tabIr(+b.dataset.k)});
-function ruta(){const t=location.hash==='#tablero';$('#tab').hidden=!t;app.hidden=t;$('#revtxt').textContent=t?'Tablero de la plenaria, con 276 respuestas simuladas':PUB?'Versión de prueba: no guarda tus respuestas':'Prototipo para revisión, con datos de ejemplo';$('#revbtn').hidden=PUB&&!REV;$('#t-tab').textContent=t?'Volver a la encuesta':'Ver el tablero de la plenaria';if(t)tabIr(tp);else{camara();oleaje()}}
+function ruta(){const t=location.hash==='#tablero';$('#tab').hidden=!t;app.hidden=t;$('#revtxt').textContent=t?'Tablero de la plenaria, con 276 respuestas simuladas':PUB?'Versión de prueba: tus respuestas se guardan para probar':'Prototipo para revisión, con datos de ejemplo';$('#revbtn').hidden=PUB&&!REV;$('#t-tab').textContent=t?'Volver a la encuesta':'Ver el tablero de la plenaria';if(t)tabIr(tp);else{camara();oleaje()}}
 addEventListener('hashchange',ruta);
 
 /* ============ HERRAMIENTAS DE REVISIÓN ============ */
@@ -618,7 +622,7 @@ $('#t-ir').onclick=async()=>{cierra();if(location.hash==='#tablero')location.has
 
 /* ============ ARRANQUE ============ */
 function foto(){try{window.claude?.hot?.snapshot?.(()=>({S,tp}))}catch{}}
-const inicia=d=>{if(d?.S){S={...vacio(),...d.S};tp=d.tp||0;if(S.p===6&&!S.res)S.p=5}pinta(false);ruta()};
+const inicia=d=>{if(d?.S){S={...vacio(),...d.S};tp=d.tp||0;if(S.p===6&&!S.res)S.p=5}pinta(false);ruta();estado()};
 const h=window.claude?.hot;h?.ready?h.ready(inicia):inicia(h?.data);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(app.hidden)return;camara();const n=plantados;plantados=99;if(!app.classList.contains('full'))arrecife(n);oleaje()},120)});
 document.addEventListener('visibilitychange',oleaje);

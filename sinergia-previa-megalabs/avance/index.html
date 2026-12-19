@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avance Sinergia Previa</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="../img/t1.webp">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:400 800;font-display:swap;src:url(../fonts/montserrat.woff2)}
+:root{color-scheme:light;--ink:#053b3a;--soft:#3d6866;--mint:#e1f3ee;--line:#b9dcd4;--green:#00795c;--deep:#04383c;--sun:#f0de2b;--mag:#e6007a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}h2{font-size:34px}p{margin:0}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--mag);outline-offset:3px}[hidden]{display:none!important}
+.in{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.btn{min-height:46px;border:0;border-radius:23px;padding:8px 20px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.btn.s{background:var(--mint);color:var(--ink)}
+#puerta{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--deep) url(../img/mar.webp) center/cover}
+#puerta form{width:min(100%,420px);background:#fff;border-radius:22px;padding:28px;display:grid;gap:16px}#puerta h1{font-size:40px}
+input,select{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:#fff;font-size:16px;width:100%}
+#mal{color:#a12a22;font-weight:600}
+header{background:var(--deep);color:#eafffb;padding:26px 0 34px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-size:14px}.top .btn{background:#0d5c60;min-height:44px}
+.kp{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:24px;margin-top:22px;align-items:end}
+.kp b{display:block;font:800 clamp(44px,5.4vw,76px)/.95 "Barlow Condensed",sans-serif}.kp div:first-child b{font-size:clamp(76px,10vw,140px);color:var(--sun)}
+.barra{height:16px;border-radius:8px;background:#0d5c60;margin-top:22px;overflow:hidden}.barra i{display:block;height:100%;background:var(--sun);border-radius:8px}
+section{padding:40px 0 0}.cab{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.ley{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}.ley span{display:flex;gap:8px;align-items:center}
+.d{width:16px;height:16px;border-radius:50%;border:2px solid #9cc7bd;display:inline-block;flex:none}.d.r{background:var(--c,#00897b);border-color:var(--c,#00897b)}.d.b{background:radial-gradient(circle,#fff 0 3px,transparent 3.6px),var(--c,#00897b);border-color:var(--ink)}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:4px 44px}
+.eq div.f{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.eq img{width:52px;height:52px;border-radius:13px;grid-row:span 2}.eq strong{font-size:16px}.eq em{font:700 26px/1 "Barlow Condensed",sans-serif;text-align:right}
+.eq .ds{display:grid;grid-template-columns:repeat(20,minmax(0,15px));gap:3px}.eq .ds .d{width:100%;height:auto;aspect-ratio:1}.eq small{font-size:14px;color:var(--soft);text-align:right}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 44px}.res h3{margin:0 0 12px;font-size:17px}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.rk i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--mint)}.rk i b{display:block;height:100%;border-radius:5px;background:var(--green)}
+.gr{font:800 84px/.9 "Barlow Condensed",sans-serif;color:var(--green)}
+.fil{display:grid;grid-template-columns:2fr 1.3fr 1.3fr;gap:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;overflow-wrap:anywhere}td small{display:block;color:var(--soft);font-size:13px}
+.si{color:var(--green);font-weight:700}.no{color:var(--soft)}.nota{font-size:14px;color:var(--soft);max-width:75ch}.vac{background:var(--mint);border-radius:16px;padding:22px}
+footer{padding:36px 0 60px}
+@media(max-width:760px){.eq .ds{grid-template-columns:repeat(10,minmax(0,15px))}.kp{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;font-size:14px}.kp div:first-child{grid-column:1/-1}.fil{grid-template-columns:1fr}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 8px 2px 0}td:first-child{grid-column:1/-1}td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:500}.d{width:14px;height:14px}}
+</style></head><body>
+<div id="puerta"><form id="f"><img src="../img/megalabs.svg" alt="Megalabs" width="170"><h1>Avance de Sinergia Previa</h1><label>Clave del tablero<input id="clave" type="password" autocomplete="current-password" style="margin-top:6px"></label><p id="mal" role="alert" hidden></p><button class="btn" id="entrar">Ver el avance</button><button class="btn s" type="button" id="demo">Verlo con datos de ejemplo</button></form></div>
+<main id="m" hidden></main>
+<script>
+{
+const API={url:'https://tovzbcwwdxueejgidoze.supabase.co/rest/v1/rpc/',key:'sb_publishable_yPT5OX_98FUcFyLzy4QFAg_cvBdOvCW'},TOTAL=300,POR=20;
+const T=[["El Delfín del Pacífico", "#00897B"], ["El Coral Guardián", "#E4572E"], ["La Mantarraya", "#1F3A68"], ["El Pez Cirujano", "#2F80ED"], ["El Faro del Arrecife", "#F2C14E"], ["La Estrella de Mar", "#8E44AD"], ["El Pulpo del Pacífico", "#D6246E"], ["El Pez Vela", "#3F51B5"], ["El Caballito de Mar", "#F29CB7"], ["El Pez Payaso", "#F57C00"], ["La Tortuga Carey", "#6D4C41"], ["La Anémona", "#9CCC65"], ["El Halcón Marino", "#26C6DA"], ["El Nautilus", "#C8A27A"], ["La Perla del Pacífico", "#B8C5D6"]].map((t,i)=>({id:i+1,n:t[0],c:t[1]}));
+const F=[
+['Ciencia','Dominar la ciencia de cada molécula','Capacitación médica previa de alto nivel'],
+['Mensaje','Argumentos claros para cada perfil (médico, dermo, farmacia)','Estrategia y mensajes por perfil listos antes del lanzamiento'],
+['Material','Muestra médica y material promocional a tiempo','Aprobaciones de Compliance y material en tiempo récord'],
+['Disponibilidad','Producto disponible y rotando en farmacia','Stock garantizado y distribución ágil'],
+['Datos y digital','Herramientas digitales de impacto para la visita','Datos de DDD y rotación compartidos con campo'],
+['Foco','Saber qué marcas priorizar en cada visita','Priorización clara del portafolio y metas por marca']];
+const AR=['Gerencia General','Comercial','Marketing','Promoción','Médica','Personas y Cultura','Finanzas','Compliance','Operaciones / cadena de suministro','Fuerza de ventas en campo'];
+const ES=['Burocracia y tiempos de aprobación','Comunicación lenta o incompleta entre oficina y campo','Resistencia a cambiar procesos','Demasiadas prioridades al mismo tiempo','Herramientas o sistemas que frenan','Roles poco claros en la nueva estructura'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=v=>String(v).replace('.',',');
+let clave='',D=null,demo=false,reloj=0,orden='avance',fil={q:'',e:'',s:''};
+const hora=t=>new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function ejemplo(){let s=7;const z=()=>(s=s*16807%2147483647)/2147483647,N=['Ana','Luis','Carla','Mateo','Sofía','Jorge','Elena','Pablo','Lucía','Andrés'],A=['Ramírez','Gómez','Castillo','Mejía','Portillo','Rivas','Aguilar','Flores'],P=[];
+ [16,12,14,11,13,15,9,12,14,17,10,13,12,8,11].forEach((n,e)=>{for(let i=0;i<n;i++){const t=Date.now()-z()*4e8,r=z()<.95;P.push({nombre:N[z()*10|0]+' '+A[z()*8|0],correo:`persona${P.length+1}@ejemplo.com`,equipo:e+1,completo:t,raspo:r?t+3e4:null,insignia:r&&z()<.7?t+9e4:null})}});P.sort((a,b)=>b.completo-a.completo).forEach((p,i)=>p.n=P.length-i);
+ return{hora:Date.now(),abierta:true,respuestas:187,listado:0,pendientes:[],personas:P,resultados:{promedio:6.6,altos:58,roles:[{rol:'campo',n:152,promedio:6.3},{rol:'lider',n:35,promedio:7.5}],corrientes:[[2,231],[3,205],[1,198],[0,166],[5,172],[4,150]].map(([i,n])=>({i,n})).sort((a,b)=>b.n-a.n),esponjas:[[1,46],[0,44],[3,38],[4,23],[5,21],[2,15]].map(([i,n])=>({i,n})),areas:[[8,39],[2,34],[4,29],[7,26],[1,20]].map(([i,n])=>({i,n})),compromisos:['Responder a campo en menos de 24 horas','Estudiar las 24 marcas antes del primer día de visitas','Reportar cada quiebre de stock el mismo día']}}}
+async function trae(){const q=await fetch(API.url+'sinergia_avance',{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify({p_clave:clave})});if(!q.ok)throw 0;return q.json()}
+async function carga(){try{const d=demo?ejemplo():await trae();if(d.error)return d.error;D=d;pinta();return ''}catch{if(D){const e=$('#act');if(e)e.textContent='Sin conexión. Muestra los datos de las '+hora(D.hora)}return 'red'}}
+function pinta(){
+ const P=D.personas,ins=P.filter(p=>p.insignia).length,ras=P.filter(p=>p.raspo).length,R=D.resultados;
+ const E=T.map(t=>{const x=P.filter(p=>p.equipo===t.id);return{...t,x:x.length,i:x.filter(p=>p.insignia).length,r:x.filter(p=>p.raspo).length}}),con=E.filter(e=>e.x).length,sin=E.filter(e=>!e.x);
+ const L=[...E].sort(orden==='avance'?(a,b)=>b.x-a.x||b.i-a.i||a.id-b.id:(a,b)=>a.id-b.id),foco=document.activeElement?.id,cur=foco==='q'?$('#q').selectionStart:0;
+ const rk=(l,tx)=>`<ol class="rk">${l.map(o=>`<li><span>${esc(tx(o.i))}</span><strong>${o.n}</strong><i><b style="width:${o.n/l[0].n*100}%"></b></i></li>`).join('')}</ol>`;
+ $('#m').innerHTML=`<header><div class="in"><div class="top"><span id="act">${demo?'Datos de ejemplo. ':''}Actualizado ${hora(D.hora)} · Se renueva solo cada 30 segundos.</span><span><button class="btn" id="ya">Actualizar ahora</button> <button class="btn" id="sal">Salir</button></span></div>
+ <div class="kp"><div><h1 style="font-size:30px">Ya respondieron</h1><b>${P.length}</b>de ${TOTAL} personas, ${Math.round(P.length/TOTAL*100)}%</div><div><b>${ras}</b>rasparon la tarjeta</div><div><b>${ins}</b>abrieron su insignia${P.length?`, ${Math.round(ins/P.length*100)}% de quienes respondieron`:''}</div><div><b>${con}</b>de 15 equipos ya empezaron</div></div><div class="barra"><i style="width:${Math.min(100,P.length/TOTAL*100)}%"></i></div></div></header>
+ <div class="in"><section><div class="cab"><div><h2>Avance por equipo</h2><p class="nota" style="margin-top:6px">${P.length?sin.length>5?`${sin.length} equipos todavía no tienen respuestas.`:sin.length?'Sin respuestas todavía: '+sin.map(e=>e.n).join(', ')+'.':'Todos los equipos tienen al menos una respuesta.':'Aún no hay respuestas.'}</p></div><label>Ordenar por<select id="ord"><option value="avance">Más avance</option><option value="num">Número de equipo</option></select></label></div>
+ <div class="ley" style="margin-bottom:8px"><span><i class="d b"></i>Respondió y abrió su insignia</span><span><i class="d r"></i>Respondió</span><span><i class="d"></i>Falta</span></div>
+ <div class="eq">${L.map(e=>`<div class="f" style="--c:${e.c}"><img src="../img/t${e.id}.webp" alt=""><strong>${e.id}. ${e.n}</strong><em>${e.x} de ${POR}</em><span class="ds" aria-hidden="true">${Array.from({length:Math.max(POR,e.x)},(_,k)=>`<i class="d ${k<e.i?'b':k<e.x?'r':''}"></i>`).join('')}</span><small>${e.i} ${e.i===1?'insignia':'insignias'}</small></div>`).join('')}</div></section>
+ <section><div class="cab"><h2>Resultados hasta ahora</h2></div>${R?`<div class="res"><div><h3>Confianza ante los 24 lanzamientos</h3><p class="gr">${Math.round(R.altos/D.respuestas*100)}%</p><p>marca 8, 9 o 10. Promedio: ${nf(R.promedio)} sobre 10.</p><p style="margin-top:8px">${R.roles.map(r=>`${r.rol==='campo'?'Campo':'Líderes y soporte'}: ${r.promedio==null?'menos de 5 respuestas':nf(r.promedio)} (${r.n} ${r.n===1?'persona':'personas'})`).join('<br>')}</p></div><div><h3>Prioridades, en puntos</h3>${rk(R.corrientes,i=>F[i][0])}</div><div><h3>Esponjas por eliminar, en personas</h3>${rk(R.esponjas,i=>ES[i])}</div><div><h3>Áreas aliadas más buscadas, en personas</h3>${rk(R.areas.slice(0,5),i=>AR[i])}</div><div><h3>Compromisos recibidos</h3><details><summary style="cursor:pointer;min-height:44px">Leer los ${R.compromisos.length} compromisos</summary><ul style="padding-left:20px;margin:0">${R.compromisos.map(c=>`<li style="margin-bottom:8px">${esc(c)}</li>`).join('')}</ul></details></div></div>`:`<p class="vac">Los resultados aparecen a partir de 5 respuestas, para que no se pueda saber quién respondió qué. Van ${D.respuestas}.</p>`}</section>
+ <section><div class="cab"><h2>Personas</h2><button class="btn s" id="csv">${'Descargar participación (CSV)'}</button></div>
+ <div class="fil"><input id="q" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar por nombre o correo" value="${esc(fil.q)}"><select id="fe" aria-label="Equipo"><option value="">Todos los equipos</option>${T.map(t=>`<option value="${t.id}">${t.id}. ${t.n}</option>`).join('')}<option value="0">Sin equipo</option></select><select id="fs" aria-label="Estado"><option value="">Todos los estados</option><option value="i">Abrió su insignia</option><option value="n">No ha abierto su insignia</option>${D.listado?'<option value="p">No ha respondido</option>':''}</select></div><div id="tb"></div>
+ <p class="nota" style="margin-top:14px">Esta lista muestra quién participó, nunca qué respondió. ${D.listado?'':'Cuando se cargue el Excel de equipos, aquí también se verá quién falta por responder.'}</p></section><footer></footer></div>`;
+ $('#ord').value=orden;$('#fe').value=fil.e;$('#fs').value=fil.s;tabla();
+ $('#ord').onchange=e=>{orden=e.target.value;pinta();$('#ord').focus()};$('#fe').onchange=e=>{fil.e=e.target.value;tabla()};$('#fs').onchange=e=>{fil.s=e.target.value;tabla()};$('#q').oninput=e=>{fil.q=e.target.value;tabla()};
+ $('#ya').onclick=async e=>{e.target.textContent='Actualizando...';await carga();const b=$('#ya');b.textContent='Actualizar ahora';b.focus()};$('#sal').onclick=()=>{try{sessionStorage.removeItem('sinergia')}catch{}location.reload()};$('#csv').onclick=csv;
+ if(foco&&$('#'+foco)){$('#'+foco).focus({preventScroll:true});if(foco==='q')$('#q').setSelectionRange(cur,cur)}
+}
+const nom=e=>e?T[e-1].n:'Sin equipo';
+function tabla(){const q=fil.q.trim().toLowerCase(),l=(fil.s==='p'?D.pendientes:D.personas).filter(p=>(!q||(p.nombre+' '+p.correo).toLowerCase().includes(q))&&(!fil.e||(p.equipo||0)===+fil.e)&&(fil.s==='i'?p.insignia:fil.s==='n'?!p.insignia:true));
+ $('#tb').innerHTML=l.length?`<table><thead><tr><th>Persona</th><th>Equipo</th><th>Respondió</th><th>Raspó</th><th>Insignia</th></tr></thead><tbody>${l.map(p=>`<tr><td><strong>${esc(p.nombre)}</strong><small>${esc(p.correo)}</small></td><td>${nom(p.equipo)}</td><td data-l="Respondió">${p.completo?hora(p.completo):'<span class="no">No</span>'}</td><td data-l="Raspó">${p.raspo?'<span class="si">Sí</span>':'<span class="no">No</span>'}</td><td data-l="Insignia">${p.insignia?'<span class="si">Abierta</span>':'<span class="no">Sin abrir</span>'}</td></tr>`).join('')}</tbody></table>`:`<p class="vac">${D.personas.length?'Nadie coincide con esos filtros.':'Aquí aparecerá cada persona cuando termine la encuesta.'}</p>`}
+function csv(){const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},f=[['Correo corporativo','Nombre completo','Equipo','Nombre del equipo','Puntos','Respondió','Abrió insignia'],...D.personas.map(p=>[p.correo,p.nombre,p.equipo||'',nom(p.equipo),5,hora(p.completo),p.insignia?'Sí':'No'])].map(x=>x.map(c).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+f],{type:'text/csv'}));a.download='Participacion-Sinergia-Previa'+(demo?'-EJEMPLO':'')+'.csv';a.click()}
+async function entra(k,ej){clave=k;demo=ej;const b=$('#entrar');b.disabled=true;b.textContent='Abriendo...';const e=await carga();b.disabled=false;b.textContent='Ver el avance';
+ if(e){const m=$('#mal');m.hidden=false;m.textContent=e==='clave'?'La clave no es correcta. Revisa mayúsculas y guiones.':'No se pudo conectar. Revisa tu internet y vuelve a intentarlo.';try{sessionStorage.removeItem('sinergia')}catch{}return}
+ if(!ej)try{sessionStorage.setItem('sinergia',k)}catch{}$('#puerta').hidden=true;$('#m').hidden=false;clearInterval(reloj);if(!ej)reloj=setInterval(()=>{if(!document.hidden)carga()},30000)}
+$('#f').onsubmit=e=>{e.preventDefault();entra($('#clave').value.trim().toUpperCase(),false)};$('#demo').onclick=()=>entra('',true);
+let g;try{g=sessionStorage.getItem('sinergia')}catch{}if(g)entra(g,false);
+}
+</script></body></html>
