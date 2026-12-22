@@ -79,7 +79,7 @@ nav .scroll a:hover{opacity:1;text-decoration:underline}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .soft{background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
-.card{background:var(--bg);border-radius:18px;padding:24px}
+.card{background:var(--soft);border-radius:18px;padding:24px}
 .card .k{font-size:14px;font-weight:700;color:var(--a);margin-bottom:6px}
 .card p{color:var(--mute);margin:0;font-size:16px}
 .pts{margin-top:24px;display:flex;height:64px;border-radius:14px;overflow:hidden;font-weight:800}
@@ -163,6 +163,15 @@ dialog#jg::backdrop{background:#0a1f1dcc}
 .route .ph img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block}
 .route .ph span{position:absolute;left:0;right:0;bottom:0;background:var(--a);color:#1b1203;font:800 12px Figtree,sans-serif;padding:5px 4px;text-align:center}
 .route .ph:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.vg figure{margin:0;border-radius:16px;overflow:hidden;position:relative}
+.vg img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.vg figcaption{position:absolute;left:10px;bottom:10px;background:var(--a);color:#1b1203;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px}
+.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.ab article{background:var(--bg);border-radius:18px;padding:24px;border-top:6px solid var(--b)}
+.ab .k{font-size:14px;font-weight:700;color:var(--a);margin-bottom:6px}
+.ab ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:16px}.ab li{margin-bottom:6px}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--bd);color:#fff}
 footer .in{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer h2{margin:0}
@@ -234,7 +243,11 @@ footer h2{margin:0}
       <div>
         <h2>Una sola idea, contada por cuatro canales</h2>
         <p class="lead">Las palabras del rompecabezas son los compromisos ambientales, que a su vez son las preguntas de la evaluación y el contenido de la tarjeta. La persona lo escucha, lo toca, lo lee y responde sobre lo mismo.</p>
-        <figure class="kit"><img src="img/rompecabezas.jpg" alt="Rompecabezas coloreado con las palabras conciencia, ahorro, compra verde, metas, clima, cumplimiento, economía circular, mejora continua y prevención" loading="lazy"></figure>
+        <div class="vg">
+          <figure><img src="img/v1.jpg" alt="Manos coloreando las piezas del rompecabezas" loading="lazy"><figcaption>Se colorea</figcaption></figure>
+          <figure><img src="img/v2.jpg" alt="Celular con el instructivo digital del rompecabezas" loading="lazy"><figcaption>Se consulta</figcaption></figure>
+          <figure><img src="img/v3.jpg" alt="Mediadora guiando la actividad en un puesto de trabajo" loading="lazy"><figcaption>Se conversa</figcaption></figure>
+        </div>
       </div>
       <div>
         <h3>Cómo se ganan los 100 puntos</h3>
@@ -302,9 +315,13 @@ footer h2{margin:0}
       <p class="note" style="margin:18px 0 0">Las cifras de esta vista son ilustrativas y no corresponden a los resultados de ningún cliente.</p>
     </div>
 
-    <h3 style="margin-top:44px;font-size:26px">Cómo se alinea con los lineamientos de educación ambiental</h3>
-    <p class="note" style="margin-bottom:6px">Referencia: lineamientos de capacitación de la SDA, Política Pública Distrital de Educación Ambiental (Decreto 675 de 2011) y Decreto 1076 de 2015. Conviene confirmar los requisitos vigentes con la autoridad en cada caso.</p>
-    <div class="scroll"><table class="al stack" id="al"><thead><tr><th>Requisito</th><th>Cómo lo cubre Ecoeficiencia 360</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <h3 style="margin-top:44px;font-size:26px">Cómo se alinea con lo que pide la autoridad ambiental</h3>
+    <div class="ab">
+      <article><div class="k">Soportes para auditoría</div><h3>Evidencia lista para presentar</h3><ul><li>Contenido programático con temas, tiempos y perfil de las mediadoras</li><li>Evaluación de eficacia: entrada y salida por tema y área</li><li>Asistencia validada y registro fotográfico</li></ul></article>
+      <article><div class="k">Ejes de la SDA</div><h3>Los temas que se exigen</h3><ul><li>Consumo sostenible: residuos, agua y energía</li><li>Protección del agua y cambio climático</li><li>Riesgos y biodiversidad con un bloque territorial opcional</li></ul></article>
+      <article><div class="k">Enfoques y normatividad</div><h3>Hecho a la medida de cada empresa</h3><ul><li>Contenidos desde la política y los datos reales de la organización</li><li>Lenguaje claro para planta y oficinas</li><li>Normatividad del sector y producción más limpia (Decreto 1076 de 2015)</li></ul></article>
+    </div>
+    <p class="note" style="margin-top:14px">Referencia: lineamientos de la SDA, Decreto 675 de 2011 y Decreto 1076 de 2015. Para la certificación de la SDA (10 horas) el formato se amplía a un ciclo. Conviene confirmar los requisitos vigentes en cada caso.</p>
   </div>
 </section>
 
@@ -392,29 +409,6 @@ document.getElementById('c2').innerHTML=c2.map(([t,v])=>`<div class="br" style="
 const c3h=['Política','Energía','Residuos'],c3=[['Administrativa',6,9,22],['Producción',11,8,21],['Mantenimiento',9,14,12],['Servicios',13,10,18]];
 const shade=v=>`background:color-mix(in srgb,var(--a) ${Math.min(100,v*4)}%,#fff);color:${v>15?'#1b1203':'#14211f'}`;
 document.getElementById('c3').innerHTML='<tr><th></th>'+c3h.map(x=>`<th>${x}</th>`).join('')+'</tr>'+c3.map(([a,...v])=>`<tr><th>${a}</th>${v.map(x=>`<td style="${shade(x)}">${x} %</td>`).join('')}</tr>`).join('');
-const OK='<span class="st ok">Cubre</span>',PA='<span class="st pa">Se complementa</span>',NA='<span class="st na">Opcional</span>';
-const al=[
- ['Soportes documentales'],
- ['Cronograma y contenido programático','Ficha de la conferencia por bloques y minutos, objetivos, temas y perfil de las mediadoras.',OK],
- ['Listado de asistencia','Registro digital con nombre completo y grupo de trabajo, validado con la clave del mediador. Para auditoría se agrega documento, cargo y firma, en el formulario o en planilla.',PA],
- ['Evaluación de eficacia','Puerta de entrada y evaluación final con las mismas preguntas: muestra cuánto aprendió cada tema y cada área.',OK],
- ['Registro fotográfico','Fotografía profesional de la conferencia, las pausas activas y los puestos de trabajo.',OK],
- ['Ejes temáticos de la SDA'],
- ['Consumo sostenible y responsable','Separación en la fuente, residuos, posconsumo y uso eficiente de agua y energía.',OK],
- ['Cambio climático','Huella, emisiones y la relación entre energía, agua, residuos y clima.',OK],
- ['Protección del agua','Programa de uso eficiente del agua de la organización, fugas y aprovechamiento de lluvia.',OK],
- ['Gestión de riesgos','Residuos peligrosos, rotulado, kits para derrames y elementos de protección.',PA],
- ['Estructura ecológica y biodiversidad','Se integra un bloque territorial sobre los humedales, cerros o corredores cercanos a la sede.',PA],
- ['Empresas: Decreto 1076 de 2015'],
- ['Normatividad aplicable y producción más limpia','Política ambiental, plan de residuos peligrosos, ISO 14001 y metas de eficiencia de la propia empresa.',OK],
- ['Requisitos operativos'],
- ['Grupos de al menos 10 personas','Conferencias de hasta 60 personas y pausas activas por área.',OK],
- ['80 % de asistencia y 10 horas para certificación SDA','Ecoeficiencia 360 es una formación de sensibilización. Si el cliente busca certificación, se amplía a un ciclo de 10 horas.',NA],
- ['Enfoques transversales'],
- ['Ambiental y territorial','Los contenidos salen de los documentos y los datos reales de cada organización.',OK],
- ['Diferencial y de género','Lenguaje claro y formatos para planta y oficinas, en sala y en el puesto de trabajo.',OK]
-];
-document.querySelector('#al tbody').innerHTML=al.map(r=>r.length==1?`<tr class="g"><td colspan="3">${r[0]}</td></tr>`:`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const jg=[['portada','Portada: arma la Política Ambiental en tus manos'],['kit','Qué trae el kit y el papel ecológico'],['antes','Paso 1: antes de empezar'],['armar','Paso 2: el rompecabezas se arma pieza a pieza'],['tarjeta','Paso 3: la tarjeta guía'],['palabras','Paso 4: 9 palabras, 9 compromisos'],['aporta','Las 6 actitudes ambientales'],['reto','Reto en sala con temporizador'],['llevalo','Paso 5: llévalo contigo']];
 const D=document.getElementById('jg'),S=document.getElementById('jgs'),N=document.getElementById('jgn');
