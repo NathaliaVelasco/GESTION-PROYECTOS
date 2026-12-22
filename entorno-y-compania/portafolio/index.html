@@ -216,7 +216,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <div class="door-h"><h2>Paquetes por cargo</h2><span class="tag">Listos para pedir</span></div>
   <p class="lead">Elige el cargo y mira lo que incluye la evaluación. Cada paquete se ajusta al profesiograma de tu empresa.</p>
   <div class="pk"><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></div>
-  <p class="note">¿Tu cargo no está aquí? También evaluamos con énfasis en riesgo eléctrico, riesgo químico, sector educación y otros. Armamos el paquete a partir del profesiograma.</p>
+  <p class="note">¿Tu cargo no está aquí? También evaluamos con énfasis en riesgo químico, sector educación y otros. Armamos el paquete a partir del profesiograma.</p>
   <p class="note">¿Te escribe un contratista, un independiente o alguien que necesita exámenes por su cuenta? Compártele el <a href="../personas/" style="color:var(--ve);font-weight:700">portafolio para personas</a>.</p>
 </div></section>
 
@@ -454,6 +454,9 @@ const packs=[
  {id:'confinados',i:'respiratoria',n:'Alturas y espacios confinados',d:'Para trabajos en alturas y espacios confinados.',l:['Examen médico ocupacional','Optometría','Audiometría','Prueba de vértigo','Prueba neuropsiquiátrica','Glicemia','Perfil lipídico','Espirometría','Hemograma tipo IV']},
  {id:'alimentos',i:'nutricion',n:'Manipuladores de alimentos',d:'Personal que manipula alimentos.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico','Manejo médico antiparasitario']},
  {id:'generales',i:'proteccion',n:'Servicios generales y doméstico',d:'Aseo, servicios generales y servicio doméstico.',l:['Examen médico ocupacional','KOH de uñas','Frotis faríngeo con cultivo','Coprológico']},
+ {id:'electrico',i:'electrico',n:'Riesgo eléctrico',d:'Electricistas, técnicos y personal que interviene redes o equipos energizados.',l:['Examen médico ocupacional con énfasis en riesgo eléctrico','Optometría con visión de colores','Audiometría','Valoración psicológica para riesgo eléctrico','Electrocardiograma','Glicemia','Perfil lipídico']},
+ {id:'psv',i:'vial',n:'PSV · Seguridad vial',d:'Conductores y actores viales de tu Plan Estratégico de Seguridad Vial (PESV).',l:['Examen médico ocupacional con énfasis en conductor','Optometría','Audiometría','Prueba psicosensométrica','Prueba de alcohol y sustancias psicoactivas','Glicemia','Perfil lipídico']},
+ {id:'huoli-paquete',i:'bienestar',n:'Salud y bienestar integral (Huoli)',d:'Para equipos que quieren ir más allá del examen, con Medicina de Estilo de Vida.',l:['Examen médico ocupacional','Valoración de riesgo cardiovascular','Tamizaje cardiometabólico (glicemia y perfil lipídico)','Valoración nutricional','Prueba psicosocial de vulnerabilidad al estrés','Plan de hábitos con los 6 pilares de Huoli']},
 ];
 const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 tabs.innerHTML=packs.map((p,k)=>`<button type="button" role="tab" id="t-${p.id}" aria-selected="${k?'false':'true'}" data-k="${k}"><img src="${ic(p.i)}" alt="">${p.n}</button>`).join('');
