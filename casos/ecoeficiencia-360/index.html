@@ -143,6 +143,20 @@ nav .scroll a:hover{opacity:1;text-decoration:underline}
 .al tr.g td{background:var(--bg);font-weight:800;font-size:14px}
 .st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;white-space:nowrap}
 .st.ok{background:var(--b);color:#fff}.st.pa{background:var(--a);color:#1b1203}.st.na{background:var(--line);color:var(--ink)}
+.tags button{font:700 14px Figtree,sans-serif;background:var(--a);color:#1b1203;border:0;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.tags button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+dialog#jg{border:0;padding:0;border-radius:22px;width:min(980px,94vw);max-height:92vh;background:var(--bd);color:#fff;overflow:hidden}
+dialog#jg::backdrop{background:#0a1f1dcc}
+.jh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px}
+.jh h3{margin:0;font-size:20px}.jh p{margin:2px 0 0;font-size:14px;opacity:.85}
+.jx{width:44px;height:44px;border-radius:50%;border:2px solid #fff8;background:transparent;color:#fff;font:800 22px Figtree,sans-serif;cursor:pointer;flex:none}
+.jt{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px}
+.jt figure{flex:0 0 min(300px,72vw);margin:0;scroll-snap-align:center}
+.jt img{width:100%;max-height:62vh;object-fit:contain;object-position:top;border-radius:18px;border:6px solid #0b1c1b;background:#0b1c1b}
+.jt figcaption{font-size:14px;padding:8px 2px 0;opacity:.9}
+.jf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 20px 18px}
+.jf button{width:48px;height:48px;border-radius:50%;border:0;background:var(--a);color:#1b1203;font:800 22px Figtree,sans-serif;cursor:pointer}
+.jx:focus-visible,.jf button:focus-visible{outline:3px solid var(--l);outline-offset:2px}
 footer{background:var(--bd);color:#fff}
 footer .in{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer h2{margin:0}
@@ -331,6 +345,12 @@ footer h2{margin:0}
   </div>
 </section>
 
+<dialog id="jg" aria-labelledby="jgt">
+  <div class="jh"><div><h3 id="jgt">Así se ve el instructivo digital</h3><p>Imágenes de la experiencia en el celular. Es una vista de muestra, no para jugar.</p></div><button type="button" class="jx" id="jgx" aria-label="Cerrar">×</button></div>
+  <div class="jt" id="jgs" tabindex="0" aria-label="Pantallas del instructivo"></div>
+  <div class="jf"><button type="button" id="jgp" aria-label="Pantalla anterior">‹</button><span class="note" style="color:#fff;opacity:.85" id="jgn"></span><button type="button" id="jgnx" aria-label="Pantalla siguiente">›</button></div>
+</dialog>
+
 <footer class="band">
   <div class="in">
     <div>
@@ -354,7 +374,7 @@ const route=[
  ['Ranking','Cierre el último día de actividades','Un ranking individual con reglas claras de cierre y desempate. Las 20 personas con mejor puntaje ganan un taller de bienestar: un reconocimiento que cuida a quien cuida el planeta.',['Top 20','Taller de bienestar']],
  ['Informe de resultados','Entrega a la gerencia','La organización recibe un informe con la participación por área, los aciertos y errores por tema, la comparación entre la puerta de entrada y la evaluación final, y los temas críticos que conviene reforzar.',['Evidencia para auditoría','Decisiones por dependencia']]
 ];
-document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>`<span>${x}</span>`).join('')}</div></div>${im?`<figure><img src="img/${im}.jpg" alt="${alt}" loading="lazy"></figure>`:''}</li>`).join('');
+document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>x=='Instructivo digital'?`<button type="button" class="jgo">Ver el instructivo digital</button>`:`<span>${x}</span>`).join('')}</div></div>${im?`<figure><img src="img/${im}.jpg" alt="${alt}" loading="lazy"></figure>`:''}</li>`).join('');
 
 const gal=[['g1','La conferencia «En deuda con el planeta»'],['g2','Pausa activa en equipo'],['g14','Cada pieza es un compromiso'],['g7','Mediación en los puestos de trabajo'],['g11','Visita a las oficinas de producción'],['g3','La tarjeta que acompaña el kit'],['planta','Jornada en la planta'],['g17','Armar y colorear el kit'],['g13','La conferencista frente al grupo'],['g5','Kit, tarjeta y colores sobre la mesa'],['g12','Pausa activa en la bodega'],['g6','El instructivo digital del rompecabezas'],['g16','Colorear también es aprender'],['g4','Visita a las oficinas'],['g15','Concentración y color'],['g9','Concentración en el puesto de trabajo'],['g10','Armar, colorear y conversar'],['g8','Las palabras que se quedan']];
 document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
@@ -389,6 +409,19 @@ const al=[
  ['Diferencial y de género','Lenguaje claro y formatos para planta y oficinas, en sala y en el puesto de trabajo.',OK]
 ];
 document.querySelector('#al tbody').innerHTML=al.map(r=>r.length==1?`<tr class="g"><td colspan="3">${r[0]}</td></tr>`:`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const jg=[['portada','Portada: arma la Política Ambiental en tus manos'],['kit','Qué trae el kit y el papel ecológico'],['antes','Paso 1: antes de empezar'],['armar','Paso 2: el rompecabezas se arma pieza a pieza'],['tarjeta','Paso 3: la tarjeta guía'],['palabras','Paso 4: 9 palabras, 9 compromisos'],['aporta','Las 6 actitudes ambientales'],['reto','Reto en sala con temporizador'],['llevalo','Paso 5: llévalo contigo']];
+const D=document.getElementById('jg'),S=document.getElementById('jgs'),N=document.getElementById('jgn');
+S.innerHTML=jg.map(([f,c],i)=>`<figure><img src="img/juego/${f}.jpg" alt="Pantalla del instructivo digital: ${c}" loading="lazy"><figcaption>${i+1} de ${jg.length} · ${c}</figcaption></figure>`).join('');
+const jw=()=>S.querySelector('figure').offsetWidth+16;
+const jmv=d=>S.scrollBy({left:d*jw(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const jupd=()=>{N.textContent=`${Math.min(jg.length,Math.round(S.scrollLeft/jw())+1)} de ${jg.length}`};
+S.addEventListener('scroll',jupd);
+document.getElementById('jgp').addEventListener('click',()=>jmv(-1));document.getElementById('jgnx').addEventListener('click',()=>jmv(1));
+document.getElementById('jgx').addEventListener('click',()=>D.close());
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
+D.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();jmv(1)}if(e.key=='ArrowLeft'){e.preventDefault();jmv(-1)}});
+document.addEventListener('click',e=>{if(e.target.closest('.jgo')){D.showModal();S.scrollLeft=0;jupd();document.getElementById('jgx').focus()}});
 
 const comp=[
  ['Para escuchar','Conferencia','Datos robustos y datos cotidianos, con un tono esperanzador y no catastrofista.'],
