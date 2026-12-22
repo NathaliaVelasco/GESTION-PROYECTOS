@@ -157,6 +157,12 @@ dialog#jg::backdrop{background:#0a1f1dcc}
 .jf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 20px 18px}
 .jf button{width:48px;height:48px;border-radius:50%;border:0;background:var(--a);color:#1b1203;font:800 22px Figtree,sans-serif;cursor:pointer}
 .jx:focus-visible,.jf button:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.route figure.dual{position:relative;overflow:visible;background:none}
+.route figure.dual>img{border-radius:16px}
+.route .ph{position:absolute;right:-6px;bottom:-22px;width:34%;min-width:96px;border:0;padding:0;background:#0b1c1b;border-radius:16px;border:5px solid #0b1c1b;box-shadow:0 10px 24px #0005;cursor:pointer;overflow:hidden}
+.route .ph img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block}
+.route .ph span{position:absolute;left:0;right:0;bottom:0;background:var(--a);color:#1b1203;font:800 12px Figtree,sans-serif;padding:5px 4px;text-align:center}
+.route .ph:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 footer{background:var(--bd);color:#fff}
 footer .in{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer h2{margin:0}
@@ -374,7 +380,7 @@ const route=[
  ['Ranking','Cierre el último día de actividades','Un ranking individual con reglas claras de cierre y desempate. Las 20 personas con mejor puntaje ganan un taller de bienestar: un reconocimiento que cuida a quien cuida el planeta.',['Top 20','Taller de bienestar']],
  ['Informe de resultados','Entrega a la gerencia','La organización recibe un informe con la participación por área, los aciertos y errores por tema, la comparación entre la puerta de entrada y la evaluación final, y los temas críticos que conviene reforzar.',['Evidencia para auditoría','Decisiones por dependencia']]
 ];
-document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>x=='Instructivo digital'?`<button type="button" class="jgo">Ver el instructivo digital</button>`:`<span>${x}</span>`).join('')}</div></div>${im?`<figure><img src="img/${im}.jpg" alt="${alt}" loading="lazy"></figure>`:''}</li>`).join('');
+document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>x=='Instructivo digital'?`<button type="button" class="jgo">Ver el instructivo digital</button>`:`<span>${x}</span>`).join('')}</div></div>${im?`<figure class="${i==2?'dual':''}"><img src="img/${im}.jpg" alt="${alt}" loading="lazy">${i==2?`<button type="button" class="ph jgo" aria-label="Ver las pantallas del instructivo digital"><img src="img/juego/portada.jpg" alt=""><span>Ver juego digital</span></button>`:''}</figure>`:''}</li>`).join('');
 
 const gal=[['g1','La conferencia «En deuda con el planeta»'],['g2','Pausa activa en equipo'],['g14','Cada pieza es un compromiso'],['g7','Mediación en los puestos de trabajo'],['g11','Visita a las oficinas de producción'],['g3','La tarjeta que acompaña el kit'],['planta','Jornada en la planta'],['g17','Armar y colorear el kit'],['g13','La conferencista frente al grupo'],['g5','Kit, tarjeta y colores sobre la mesa'],['g12','Pausa activa en la bodega'],['g6','El instructivo digital del rompecabezas'],['g16','Colorear también es aprender'],['g4','Visita a las oficinas'],['g15','Concentración y color'],['g9','Concentración en el puesto de trabajo'],['g10','Armar, colorear y conversar'],['g8','Las palabras que se quedan']];
 document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
