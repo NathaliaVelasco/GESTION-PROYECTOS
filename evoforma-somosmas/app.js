@@ -185,6 +185,6 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 for (const t of document.querySelectorAll('.stack')) { const h = [...t.rows[0].cells].map(c => c.textContent.split(' (')[0]); for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { c.dataset.l = h[i]; if (!c.firstElementChild || c.childNodes.length > 1) { const s = document.createElement('span'); s.append(...c.childNodes); c.append(s); } }); }
 const nav = document.querySelector('.top nav');
 const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) for (const a of nav.children) { const on = a.dataset.nav === e.target.id; a.classList.toggle('on', on); if (on) nav.scrollTo({left: a.offsetLeft - nav.offsetLeft - 40}); } }, {rootMargin: '-30% 0px -65% 0px'});
-for (const s of document.querySelectorAll('.st')) spy.observe(s);
+for (const s of document.querySelectorAll('.st, #direccion')) spy.observe(s);
 paint();
 }
