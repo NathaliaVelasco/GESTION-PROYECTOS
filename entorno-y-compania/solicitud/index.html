@@ -158,15 +158,6 @@ const OPC = {
     ['P3', 'Examen médico escolar', 'Para la matrícula en el colegio', [['vinculo', '¿Cuál es tu relación con el menor de edad?', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', '¿Qué exámenes pide el colegio?', 'text', 'Ej.: medicina general, visiometría', 0], ['hijos', '¿Para cuántos niños, niñas o adolescentes?', 'number', '1', 0], ARCH('Foto de la lista o formato del colegio')]],
     ['P5', 'Huoli Family', 'Bienestar para toda la familia', [['vinculo', '¿Cuál es tu relación con el menor de edad?', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['programa', 'Programa', 'select', ['Huoli Family'], 1], ['interes', '¿Qué les gustaría mejorar como familia?', 'text', 'Ej.: alimentación, sueño', 1]]],
   ],
-  empresa: [
-    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1], CARGO]],
-    ['E2', 'Somos empresa nueva: pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['cargos', 'Cargo', 'text', 'Ej.: administrativo', 1], ['personas', 'Número de personas', 'number', '1', 1], CARGO]],
-    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
-    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesAno', 'Exámenes que esperan en el año', 'text', 'Ingresos, periódicos y egresos', 1], CARGO]],
-    ['E5', 'Asesoría SG-SST, capacitación o bienestar', 'SST, salud mental, Huoli Wellbeing', [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], CARGO]],
-  ],
   cliente: [
     ['C', 'Certificados, resultados o una inquietud', 'Ya me atendieron', [['tipoC', '¿Qué necesitas?', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], ['empresa', 'Empresa (si aplica)', 'text', 'Razón social', 0], ['detalle', 'Cuéntanos qué necesitas resolver', 'text', 'Sin datos de salud', 1]]],
   ],
@@ -187,7 +178,10 @@ function campo([id, et, ty, op, rq, ay]) {
 }
 $('quien').innerHTML = QUIEN.map(([k, t, d]) => `<button class="opt" type="button" data-q="${k}" aria-pressed="false"><strong>${t}</strong><span>${d}</span></button>`).join('');
 
+// Las empresas tienen su propio formulario
+const irEmpresas = () => location.assign('../solicitud-empresas/' + location.search);
 function elegirQuien(q) {
+  if (q === 'empresa') { irEmpresas(); return; }
   st = { quien: q, op: null };
   document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
   $('motivo').innerHTML = OPC[q].map((o, i) => `<button class="opt" type="button" data-i="${i}" aria-pressed="false"><strong>${esc(o[1])}</strong><span>${esc(o[2])}</span></button>`).join('');
@@ -225,8 +219,9 @@ const val = (id) => $(id).value.trim();
   const o = (q.get('origen') || '').toLowerCase();
   if (MEDIOS[o]) $('medio').value = MEDIOS[o];
   const t = (q.get('tipo') || '').toUpperCase(), quien = q.get('para');
+  if (/^E\d$/.test(t) || quien === 'empresa') { location.replace('../solicitud-empresas/' + location.search); return; }
   if (!t) return;
-  const orden = quien && OPC[quien] ? [quien] : ['yo', 'hijo', 'empresa', 'cliente'];
+  const orden = quien && OPC[quien] ? [quien] : ['yo', 'hijo', 'cliente'];
   for (const k of orden) { const i = OPC[k].findIndex((x) => x[0] === t); if (i >= 0) { elegirQuien(k); elegirOp(i); for (const [c, v] of q) { const el = $('c-' + c); if (el && el.tagName === 'SELECT' && [...el.options].some((o) => o.text === v)) el.value = v; } return; } }
 })();
 $('form').addEventListener('submit', async (e) => {
