@@ -210,7 +210,7 @@ const CERT = 'https://entornoycia.simedi.com.co/certificado/';
 const PERS = 'https://www.experienciasimone.com/entorno-y-compania/personas/#necesitas';
 const PERS2 = 'https://www.experienciasimone.com/entorno-y-compania/personas/#tambien';
 const PAQ = PORT + '#paquetes', NEC = PORT + '#buscar';
-const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo (armar con el profesiograma)'];
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo (armar con el profesiograma)'];
 const RUTAS = { rapida: 'Ruta rápida', asesorada: 'Ruta asesorada', activo: 'Cliente activo' };
 const ESTADOS = ['Nueva', 'En curso', 'Cotizada', 'Agendada', 'Ganada', 'Perdida'];
 const CIIU = ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'];
@@ -283,10 +283,10 @@ const TIPOS = {
     k: ['Cotización máximo 1 día hábil después de la reunión', 'Seguimiento a los 2 y a los 7 días', 'Cronograma de aplicación acordado'],
     m: 'Gracias por tu interés. Para cotizarte bien, ¿nos indicas cuántos colaboradores tiene la empresa, su actividad económica y cuándo se hizo por última vez? Si te queda bien, agendamos una llamada corta con nuestro equipo comercial.' },
   E4: { n: 'Empresa que planea su presupuesto anual', d: 'Tarifas para el año, licitación o comparación', r: 'asesorada',
-    c: [EMP, CI, RI, ['planta', 'Planta total', 'number', '120', 1], ['examenesAno', 'Exámenes del año', 'text', 'Ingresos, periódicos y egresos esperados', 1], CONT],
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['planta', 'Planta total', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes al mes', 'number', 'Ingresos, periódicos y egresos', 1], ['paquetes', 'Paquetes que necesita (separados por comas)', 'text', 'Ej.: Conductores, PSV · Seguridad vial', 1], ['profesiograma', '¿Cuenta con profesiograma?', 'select', ['Sí', 'No'], 1], ['examenesAno', 'Exámenes del año (solicitudes anteriores)', 'text', '', 0], CONT],
     h: [['Plantilla de tarifario horizontal, por correo'], ['Presupuesto calculado con su planta']],
     k: ['Reunión de revisión del tarifario', 'Firma de la tarifa del año'],
-    m: 'Con gusto te enviamos nuestro tarifario empresarial. Si nos compartes tu planta por cargo y cuántos ingresos, periódicos y egresos esperas en el año, te devolvemos el presupuesto calculado.' },
+    m: 'Con gusto te enviamos nuestro tarifario empresarial. Si nos compartes tu planta por cargo, los paquetes que necesitas, las ciudades y cuántos exámenes enviarías en promedio al mes, te devolvemos el presupuesto calculado en máximo 24 horas hábiles.' },
   E5: { n: 'SG-SST, capacitación o bienestar', d: 'Asesoría SST, salud mental o Huoli Wellbeing', r: 'asesorada',
     c: [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], ['decide', 'Quién decide y para cuándo', 'text', 'Ej.: gerencia, en febrero', 0], CONT],
     h: [['Portafolio: SG-SST o salud mental', PORT], ['Reunión de diagnóstico con el equipo comercial'], ['Propuesta a la medida']],
@@ -313,7 +313,7 @@ const COMUNES = [
   ['wa4', 'Número de WhatsApp', 'text', 'Ej.: 300 123 4567', 0],
   ['correo', 'Correo electrónico', 'email', 'nombre@correo.com', 0],
   ['ciudadOrigen', 'Ciudad desde la que escribe', 'text', 'Ej.: Bogotá', 0],
-  ['ciudadServicio', 'Ciudad donde se presta el servicio', 'text', 'Si son varias, sepárelas con comas', 1],
+  ['ciudadServicio', 'Ciudad donde se presta el servicio', 'text', 'Si son varias, sepáralas con comas', 1],
   ['asesor', 'Asesor(a) que lo acompaña, si aplica', 'text', 'Nombre', 0],
   ['notas', 'Notas (observaciones o recomendaciones)', 'text', 'Sin datos clínicos', 0],
 ];

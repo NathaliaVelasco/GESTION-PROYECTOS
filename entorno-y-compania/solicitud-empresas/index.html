@@ -53,6 +53,15 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
 .ayuda{font-size:13px;color:var(--mute);margin-top:4px}
 .ayuda.ok{color:var(--ver);font-weight:700}.ayuda.mal{color:var(--warn);font-weight:700}
 .nit{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px}.nit abbr{text-decoration:none}
+.ancho{grid-column:1/-1}
+.multi{border:0;padding:0;margin:0;min-width:0}.multi legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.chips-op label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:400;font-size:15px;cursor:pointer;margin:0;min-height:48px}
+.chips-op input{width:20px;height:20px;min-height:0;flex:none;accent-color:#129365}
+.chips-op label:has(input:checked){border-color:var(--ver);background:var(--soft)}
+.ciu-sel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ciu-sel button{border:1px solid var(--ver);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.fila-ciu{display:flex;gap:8px}.fila-ciu input{flex:1}.fila-ciu button{border:0;border-radius:12px;background:var(--tur);color:#fff;font-weight:700;padding:0 16px;cursor:pointer;min-height:44px}
 .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin:0}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#129365}
 .alerta{padding:14px 16px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:15px;margin-top:14px}
@@ -89,7 +98,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
       <div><label for="wa4" id="lWa4" class="req">Tu número de WhatsApp</label><input id="wa4" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej.: 300 123 4567"><div class="ayuda">Escribe el número completo para poder contactarte. Si no es de Colombia, incluye el indicativo del país.</div></div>
       <div><label for="correo" id="lCorreo">Tu correo electrónico</label><input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com"></div>
       <div><label for="ciudadOrigen">Ciudad desde la que escribes</label><input id="ciudadOrigen" placeholder="Ej.: Bogotá"></div>
-      <div><label for="ciudadServicio" class="req">Ciudad donde necesitas el servicio</label><input id="ciudadServicio" placeholder="Si son varias, sepáralas con comas"></div>
+      <div id="bCiudadServicio"><label for="ciudadServicio" class="req">Ciudad donde necesitas el servicio</label><input id="ciudadServicio" placeholder="Si son varias, sepáralas con comas"></div>
       <div><label for="asesor">¿Alguien de nuestro equipo ya te está asesorando?</label><input id="asesor" placeholder="Si es así, escribe su nombre"></div>
       <div id="bMedio"><label for="medio">¿Cómo nos conociste?</label>
         <select id="medio"><option value="">Elige…</option><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>Página web</option><option>Portafolio</option><option>Recomendación</option><option>Ya soy cliente</option><option>Otro</option></select></div>
@@ -144,6 +153,8 @@ const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
 const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
 const NIT = ['nit', 'NIT', 'nit', '900.000.000', 0];
 const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial'];
+const CIUDADES = ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Cúcuta', 'Pereira', 'Manizales', 'Armenia', 'Ibagué', 'Neiva', 'Villavicencio', 'Pasto', 'Popayán', 'Santa Marta', 'Valledupar', 'Montería', 'Sincelejo', 'Riohacha', 'Tunja', 'Yopal', 'Florencia', 'Quibdó', 'Arauca', 'Mocoa', 'San José del Guaviare', 'Leticia', 'Inírida', 'Mitú', 'Puerto Carreño', 'San Andrés', 'Soacha', 'Chía', 'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Mosquera', 'Funza', 'Madrid', 'Cota', 'Tocancipá', 'Sogamoso', 'Duitama', 'Chiquinquirá', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo', 'Caucasia', 'Palmira', 'Buenaventura', 'Tuluá', 'Buga', 'Cartago', 'Jamundí', 'Yumbo', 'Soledad', 'Malambo', 'Floridablanca', 'Girón', 'Piedecuesta', 'Barrancabermeja', 'Dosquebradas', 'Santa Rosa de Cabal', 'Espinal', 'Pitalito', 'Garzón', 'Ipiales', 'Tumaco', 'Ciénaga', 'Aguachica', 'Maicao', 'Magangué', 'Lorica', 'Acacías', 'Granada', 'Puerto Gaitán', 'Aguazul', 'Tauramena', 'Ocaña', 'Pamplona', 'Villa del Rosario'];
 const CIIU = ['ciiu', 'Actividad económica principal de la empresa', 'select', ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'], 1, 'Elige la que más se parece a lo que hace tu empresa. Nos ayuda a saber el nivel de riesgo y los exámenes que corresponden a cada cargo.'];
 const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0, 'Aparece en el certificado de afiliación a la ARL.'];
 // [codigo, título, descripción, campos]
@@ -151,10 +162,10 @@ const OPC = {
   empresa: [
     ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, NIT, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], CARGO]],
     ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, NIT, CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', '¿Qué exámenes necesitas?', 'text', 'Ej.: optometría, audiometría', 1, 'Si son varios, sepáralos con comas.'], CARGO]],
-    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
     ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, NIT, CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
     ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
-    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesAno', 'Exámenes que esperan en el año', 'text', 'Ingresos, periódicos y egresos', 1], CARGO]],
+    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, NIT, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes que enviarías al mes', 'number', 'Ej.: 15', 1, 'Suma ingresos, periódicos y egresos.'], ['paquetes', '¿Cuáles son los paquetes que necesitas?', 'multi', PAQUETES, 1, 'Puedes elegir varios.'], ['ciudades', '¿En qué ciudades los necesitas?', 'ciudades', CIUDADES, 1, 'Escribe y elige cada ciudad. Puedes agregar varias.'], ['profesiograma', '¿Cuentas con profesiograma?', 'select', ['Sí', 'No'], 1], CARGO]],
     ['E5', 'Asesoría SG-SST, capacitación o bienestar', 'SST, salud mental, Huoli Wellbeing', [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], CARGO]],
   ],
   cliente: [
@@ -202,6 +213,8 @@ function campo([id, et, ty, op, rq, ay]) {
   const ayu = ay ? `<div class="ayuda">${esc(ay)}</div>` : '';
   if (ty === 'select') return `<div${id === 'ciiu' ? ' style="grid-column:1/-1"' : ''}>${lab}<select id="c-${id}" data-k="${id}"><option value="">Elige…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select>${ayu}</div>`;
   if (ty === 'nit') return `<div><div class="nit"><div>${lab}<input id="c-nit" data-k="nit" inputmode="numeric" maxlength="16" placeholder="${esc(op)}" aria-describedby="nitAyuda"></div><div><label for="c-dv"><abbr title="Dígito de verificación">DV</abbr></label><input id="c-dv" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Dígito de verificación del NIT" aria-describedby="nitAyuda"></div></div><div class="ayuda" id="nitAyuda" role="status">${NIT_AYUDA}</div></div>`;
+  if (ty === 'multi') return `<fieldset class="multi ancho"><legend class="${rq ? 'req' : ''}">${esc(et)}</legend><input type="hidden" id="c-${id}" data-k="${id}"><div class="chips-op" data-multi="${id}">${op.map((o) => `<label><input type="checkbox" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>${ayu}</fieldset>`;
+  if (ty === 'ciudades') return `<div class="ancho">${lab}<input type="hidden" id="c-${id}" data-k="${id}"><div class="fila-ciu"><input id="c-${id}-txt" list="lista-${id}" placeholder="Ej.: Medellín" autocomplete="off"><button type="button" data-addciu="${id}">Agregar</button></div><datalist id="lista-${id}">${op.map((o) => `<option value="${esc(o)}">`).join('')}</datalist><div class="ciu-sel" id="c-${id}-sel" aria-live="polite"></div>${ayu}</div>`;
   if (ty === 'file') return `<div>${lab}<input id="c-${id}" type="file" accept="image/*,application/pdf"><div class="ayuda">${esc(op)}. También puedes enviarla luego por WhatsApp.</div></div>`;
   return `<div>${lab}<input id="c-${id}" data-k="${id}" type="${ty}" placeholder="${esc(op)}"${ty === 'number' ? ' min="0" inputmode="numeric"' : ''}>${ayu}</div>`;
 }
@@ -224,6 +237,7 @@ function elegirOp(i) {
   $('paso3').hidden = c.length === 0; $('paso4').hidden = false;
   $('n4').textContent = c.length ? '4' : '3';
   $('bMedio').hidden = yaCliente();
+  $('bCiudadServicio').hidden = tieneCiudades();
   const emp = st.quien === 'empresa';
   $('lCorreo').textContent = emp ? 'Correo corporativo' : 'Tu correo electrónico';
   $('lCorreo').className = emp ? 'req' : '';
@@ -232,7 +246,34 @@ function elegirOp(i) {
 $('quien').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) elegirQuien(b.dataset.q); });
 $('motivo').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) elegirOp(+b.dataset.i); });
 $('campos').addEventListener('input', (e) => { if (e.target.id === 'c-nit' || e.target.id === 'c-dv') avisoNit(); });
-$('campos').addEventListener('change', (e) => { if (e.target.id === 'c-nit') { separarNit(); avisoNit(); } });
+$('campos').addEventListener('change', (e) => {
+  if (e.target.id === 'c-nit') { separarNit(); avisoNit(); }
+  const m = e.target.closest('[data-multi]');
+  if (m) $('c-' + m.dataset.multi).value = [...m.querySelectorAll('input:checked')].map((x) => x.value).join(', ');
+  if (e.target.matches('[list^="lista-"]') && e.target.value.trim()) agregarCiudad(e.target.id.replace(/^c-|-txt$/g, ''));
+});
+// Ciudades: lista de opción múltiple con las ciudades de Colombia
+function pintarCiudades(id) {
+  const lista = $('c-' + id).value ? $('c-' + id).value.split(', ') : [];
+  $('c-' + id + '-sel').innerHTML = lista.map((c) => `<button type="button" data-quitar="${esc(id)}" data-c="${esc(c)}" aria-label="Quitar ${esc(c)}">${esc(c)} ✕</button>`).join('');
+}
+function agregarCiudad(id) {
+  const t = $('c-' + id + '-txt'), v = t.value.trim().replace(/\s+/g, ' ');
+  if (!v) return;
+  const lista = $('c-' + id).value ? $('c-' + id).value.split(', ') : [];
+  const oficial = CIUDADES.find((c) => c.toLowerCase() === v.toLowerCase()) || v;
+  if (!lista.includes(oficial)) lista.push(oficial);
+  $('c-' + id).value = lista.join(', '); t.value = ''; pintarCiudades(id);
+}
+$('campos').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-addciu]'); if (a) agregarCiudad(a.dataset.addciu);
+  const q = e.target.closest('[data-quitar]');
+  if (q) { const id = q.dataset.quitar; $('c-' + id).value = $('c-' + id).value.split(', ').filter((c) => c !== q.dataset.c).join(', '); pintarCiudades(id); }
+});
+$('campos').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[list^="lista-"]')) { e.preventDefault(); agregarCiudad(e.target.id.replace(/^c-|-txt$/g, '')); } });
+// Lleva el foco a un campo, también si es una lista de opción múltiple
+function enfocar(id) { const el = $(id); if (el.type !== 'hidden') return el.focus(); const v = $(id + '-txt') || el.parentElement.querySelector('input:not([type=hidden])'); if (v) v.focus(); }
+const tieneCiudades = () => !!st.op && st.op[3].some((c) => c[2] === 'ciudades');
 $('canalPref').addEventListener('change', () => { $('lWa4').className = $('canalPref').value === 'Correo electrónico' ? '' : 'req'; $('lCorreo').className = ($('canalPref').value === 'Correo electrónico' || st.quien === 'empresa' || $('copia').checked) ? 'req' : ''; });
 $('copia').addEventListener('change', () => $('canalPref').dispatchEvent(new Event('change')));
 
@@ -270,17 +311,18 @@ $('form').addEventListener('submit', async (e) => {
   const correo = val('correo'), canal = $('canalPref').value;
   if (!falta && !val('nombre')) falta = 'nombre';
   if (!falta && (canal !== 'Correo electrónico' || val('wa4')) && !/^\d{10,15}$/.test(waNum())) falta = 'wa4';
-  if (!falta && !val('ciudadServicio')) falta = 'ciudadServicio';
+  if (!falta && !tieneCiudades() && !val('ciudadServicio')) falta = 'ciudadServicio';
   const pideCorreo = st.quien === 'empresa' || canal === 'Correo electrónico' || $('copia').checked;
   if (!falta && (pideCorreo || correo) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) falta = 'correo';
-  if (falta) { err.textContent = 'Revisa el campo marcado: falta o no está completo.'; $(falta).focus(); return; }
+  if (falta) { err.textContent = 'Revisa el campo marcado: falta o no está completo.'; enfocar(falta); return; }
   if (!$('acepto').checked) { err.textContent = 'Para enviarla necesitamos tu autorización para tratar tus datos.'; $('acepto').focus(); return; }
   const archivo = $('c-archivo') && $('c-archivo').files[0];
   if (archivo && archivo.size > 5 * 1024 * 1024) { err.textContent = 'El archivo pesa más de 5 MB: envíalo mejor por WhatsApp.'; return; }
   if (archivo) campos.archivo = 'Adjunto: ' + archivo.name;
 
   const cod = codigo();
-  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const ciudadesElegidas = campos.ciudades; delete campos.ciudades;
+  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: tieneCiudades() ? (ciudadesElegidas || '') : val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
   const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
   const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
   const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio && !yaCliente() ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
