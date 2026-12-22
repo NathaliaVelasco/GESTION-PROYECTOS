@@ -91,7 +91,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
       <div><label for="ciudadOrigen">Ciudad desde la que escribes</label><input id="ciudadOrigen" placeholder="Ej.: Bogotá"></div>
       <div><label for="ciudadServicio" class="req">Ciudad donde necesitas el servicio</label><input id="ciudadServicio" placeholder="Si son varias, sepáralas con comas"></div>
       <div><label for="asesor">¿Alguien de nuestro equipo ya te está asesorando?</label><input id="asesor" placeholder="Si es así, escribe su nombre"></div>
-      <div><label for="medio">¿Cómo nos conociste?</label>
+      <div id="bMedio"><label for="medio">¿Cómo nos conociste?</label>
         <select id="medio"><option value="">Elige…</option><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>Página web</option><option>Portafolio</option><option>Recomendación</option><option>Ya soy cliente</option><option>Otro</option></select></div>
       <div><label for="notas">Notas (observaciones o recomendaciones)</label><input id="notas" placeholder="Algo que debamos tener en cuenta"></div>
     </div>
@@ -149,7 +149,7 @@ const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', '
 // [codigo, título, descripción, campos]
 const OPC = {
   empresa: [
-    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1], CARGO]],
+    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, NIT, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], CARGO]],
     ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, NIT, CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', '¿Qué exámenes necesitas?', 'text', 'Ej.: optometría, audiometría', 1, 'Si son varios, sepáralos con comas.'], CARGO]],
     ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
     ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, NIT, CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
@@ -223,6 +223,7 @@ function elegirOp(i) {
   $('campos').innerHTML = c.map(campo).join('');
   $('paso3').hidden = c.length === 0; $('paso4').hidden = false;
   $('n4').textContent = c.length ? '4' : '3';
+  $('bMedio').hidden = yaCliente();
   const emp = st.quien === 'empresa';
   $('lCorreo').textContent = emp ? 'Correo corporativo' : 'Tu correo electrónico';
   $('lCorreo').className = emp ? 'req' : '';
@@ -238,6 +239,8 @@ $('copia').addEventListener('change', () => $('canalPref').dispatchEvent(new Eve
 const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const codigo = () => { const d = new Date(); return 'ES-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+// A quien ya es cliente no se le pregunta cómo nos conoció
+const yaCliente = () => !!st.op && ['E1', 'C'].includes(st.op[0]);
 const val = (id) => $(id).value.trim();
 // Número completo, solo dígitos. El panel lo recibe en el campo wa4.
 const waNum = () => val('wa4').replace(/\D/g, '');
@@ -277,10 +280,10 @@ $('form').addEventListener('submit', async (e) => {
   if (archivo) campos.archivo = 'Adjunto: ' + archivo.name;
 
   const cod = codigo();
-  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
   const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
   const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
-  const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
+  const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio && !yaCliente() ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
 
   const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   let ok = false;
