@@ -129,6 +129,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
 <section class="card" id="gracias" hidden aria-live="polite">
   <h2 id="gTitulo">¡Listo! Recibimos tu solicitud</h2>
   <div class="cod" id="gCodigo"></div>
+  <p class="ayuda" style="margin:-8px 0 14px">Te confirmaremos el número completo cuando te respondamos.</p>
   <p id="gTexto"></p>
   <div class="resumen" id="gResumen"></div>
   <div class="acc">
@@ -153,20 +154,19 @@ const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
 const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
 const NIT = ['nit', 'NIT', 'nit', '900.000.000', 0];
 const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
-const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial'];
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas (básico / recomendado / espacios confinados)', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Salud y bienestar integral (Huoli)'];
 const CIUDADES = ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Cúcuta', 'Pereira', 'Manizales', 'Armenia', 'Ibagué', 'Neiva', 'Villavicencio', 'Pasto', 'Popayán', 'Santa Marta', 'Valledupar', 'Montería', 'Sincelejo', 'Riohacha', 'Tunja', 'Yopal', 'Florencia', 'Quibdó', 'Arauca', 'Mocoa', 'San José del Guaviare', 'Leticia', 'Inírida', 'Mitú', 'Puerto Carreño', 'San Andrés', 'Soacha', 'Chía', 'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Mosquera', 'Funza', 'Madrid', 'Cota', 'Tocancipá', 'Sogamoso', 'Duitama', 'Chiquinquirá', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo', 'Caucasia', 'Palmira', 'Buenaventura', 'Tuluá', 'Buga', 'Cartago', 'Jamundí', 'Yumbo', 'Soledad', 'Malambo', 'Floridablanca', 'Girón', 'Piedecuesta', 'Barrancabermeja', 'Dosquebradas', 'Santa Rosa de Cabal', 'Espinal', 'Pitalito', 'Garzón', 'Ipiales', 'Tumaco', 'Ciénaga', 'Aguachica', 'Maicao', 'Magangué', 'Lorica', 'Acacías', 'Granada', 'Puerto Gaitán', 'Aguazul', 'Tauramena', 'Ocaña', 'Pamplona', 'Villa del Rosario'];
 const CIIU = ['ciiu', 'Actividad económica principal de la empresa', 'select', ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'], 1, 'Elige la que más se parece a lo que hace tu empresa. Nos ayuda a saber el nivel de riesgo y los exámenes que corresponden a cada cargo.'];
 const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0, 'Aparece en el certificado de afiliación a la ARL.'];
 // [codigo, título, descripción, campos]
 const OPC = {
   empresa: [
-    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, NIT, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], CARGO]],
+    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, NIT, ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['personas', '¿Cuántas personas necesitan los exámenes?', 'number', '1', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], CARGO]],
     ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, NIT, CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', '¿Qué exámenes necesitas?', 'text', 'Ej.: optometría, audiometría', 1, 'Si son varios, sepáralos con comas.'], CARGO]],
-    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, NIT, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes que enviarías al mes', 'number', 'Ej.: 15', 1, 'Suma ingresos, periódicos y egresos.'], ['paquetes', '¿Cuáles son los paquetes que necesitas?', 'multi', PAQUETES, 1, 'Puedes elegir varios.'], ['ciudades', '¿En qué ciudades los necesitas?', 'ciudades', CIUDADES, 1, 'Escribe y elige cada ciudad. Puedes agregar varias.'], ['profesiograma', '¿Cuentas con profesiograma?', 'select', ['Sí', 'No'], 1], ['incluirProf', '¿Deseas que lo incluyamos en la propuesta económica?', 'select', ['Sí', 'No'], 1, '', ['profesiograma', 'No']], CARGO]],
+    ['E5', 'Asesoría SG-SST (Profesiograma, batería, capacitación y otras necesidades)', '', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Capacitación', 'Implementación del SG-SST', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing', 'Otra necesidad'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], CARGO]],
     ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, NIT, CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
-    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, NIT, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes que enviarías al mes', 'number', 'Ej.: 15', 1, 'Suma ingresos, periódicos y egresos.'], ['paquetes', '¿Cuáles son los paquetes que necesitas?', 'multi', PAQUETES, 1, 'Puedes elegir varios.'], ['ciudades', '¿En qué ciudades los necesitas?', 'ciudades', CIUDADES, 1, 'Escribe y elige cada ciudad. Puedes agregar varias.'], ['profesiograma', '¿Cuentas con profesiograma?', 'select', ['Sí', 'No'], 1], CARGO]],
-    ['E5', 'Asesoría SG-SST, capacitación o bienestar', 'SST, salud mental, Huoli Wellbeing', [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], CARGO]],
+    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
   ],
   cliente: [
     ['C', 'Certificados, resultados o una inquietud', 'Ya me atendieron', [['tipoC', '¿Qué necesitas?', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], EMP, ['detalle', 'Cuéntanos qué necesitas resolver', 'text', 'Sin datos de salud', 1]]],
@@ -223,17 +223,21 @@ $('quien').innerHTML = QUIEN.map(([k, t, d]) => `<button class="opt" type="butto
 function elegirQuien(q) {
   st = { quien: q, op: null };
   document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
-  $('motivo').innerHTML = OPC[q].map((o, i) => `<button class="opt" type="button" data-i="${i}" aria-pressed="false"><strong>${esc(o[1])}</strong><span>${esc(o[2])}</span></button>`).join('');
+  $('motivo').innerHTML = OPC[q].map((o, i) => `<button class="opt" type="button" data-i="${i}" aria-pressed="false"><strong>${esc(o[1])}</strong>${o[2] ? `<span>${esc(o[2])}</span>` : ''}</button>`).join('');
   $('paso2').hidden = false; $('paso3').hidden = true; $('paso4').hidden = true; $('alertaSM').hidden = true;
   if (OPC[q].length === 1) elegirOp(0);
   $('paso2').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+// Preguntas que solo aparecen según otra respuesta: [campo, valor] en la última posición
+const visible = (c) => !c[6] || $('c-' + c[6][0]).value === c[6][1];
+const condicionales = () => st.op[3].filter((c) => c[6]).forEach((c) => { $('c-' + c[0]).parentElement.hidden = !visible(c); });
 function elegirOp(i) {
   st.op = OPC[st.quien][i];
   document.querySelectorAll('#motivo .opt').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
   const c = st.op[3];
   $('alertaSM').hidden = st.op[0] !== 'P4';
   $('campos').innerHTML = c.map(campo).join('');
+  condicionales();
   $('paso3').hidden = c.length === 0; $('paso4').hidden = false;
   $('n4').textContent = c.length ? '4' : '3';
   $('bMedio').hidden = yaCliente();
@@ -247,6 +251,7 @@ $('quien').addEventListener('click', (e) => { const b = e.target.closest('[data-
 $('motivo').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) elegirOp(+b.dataset.i); });
 $('campos').addEventListener('input', (e) => { if (e.target.id === 'c-nit' || e.target.id === 'c-dv') avisoNit(); });
 $('campos').addEventListener('change', (e) => {
+  condicionales();
   if (e.target.id === 'c-nit') { separarNit(); avisoNit(); }
   const m = e.target.closest('[data-multi]');
   if (m) $('c-' + m.dataset.multi).value = [...m.querySelectorAll('input:checked')].map((x) => x.value).join(', ');
@@ -278,7 +283,10 @@ $('canalPref').addEventListener('change', () => { $('lWa4').className = $('canal
 $('copia').addEventListener('change', () => $('canalPref').dispatchEvent(new Event('change')));
 
 const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const codigo = () => { const d = new Date(); return 'ES-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
+// Fecha de la solicitud (SE-AAMMDD). El trimestre y el consecutivo se asignan al entrar al panel comercial.
+const codigo = () => 'SE-' + hoyISO().slice(2).replace(/-/g, '');
+// Identificador interno para que el panel no guarde dos veces la misma solicitud
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 // A quien ya es cliente no se le pregunta cómo nos conoció
 const yaCliente = () => !!st.op && ['E1', 'C'].includes(st.op[0]);
@@ -292,7 +300,8 @@ const waNum = () => val('wa4').replace(/\D/g, '');
   const MEDIOS = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', web: 'Página web', portafolio: 'Portafolio', recomendacion: 'Recomendación', cliente: 'Ya soy cliente' };
   const o = (q.get('origen') || '').toLowerCase();
   if (MEDIOS[o]) $('medio').value = MEDIOS[o];
-  const t = (q.get('tipo') || '').toUpperCase(), quien = q.get('para');
+  // E7 se unió con E5 (Asesoría SG-SST)
+  const t = (q.get('tipo') || '').toUpperCase().replace('E7', 'E5'), quien = q.get('para');
   if (!t) return;
   const orden = quien && OPC[quien] ? [quien] : ['empresa', 'cliente'];
   for (const k of orden) { const i = OPC[k].findIndex((x) => x[0] === t); if (i >= 0) { elegirQuien(k); elegirOp(i); for (const [c, v] of q) { const el = $('c-' + c); if (el && el.tagName === 'SELECT' && [...el.options].some((o) => o.text === v)) el.value = v; } return; } }
@@ -302,7 +311,7 @@ $('form').addEventListener('submit', async (e) => {
   const err = $('err'); err.textContent = '';
   if (!st.op) { err.textContent = 'Elige para quién es el servicio y qué necesitas.'; return; }
   const campos = {}; let falta = null, nit = {};
-  st.op[3].forEach(([id, et, ty, , rq]) => {
+  st.op[3].filter(visible).forEach(([id, et, ty, , rq]) => {
     if (ty === 'file') return;
     if (ty === 'nit') { separarNit(); avisoNit(); nit = leerNit(); if (nit.valor) campos.nit = nit.valor; return; }
     const v = $('c-' + id).value.trim(); if (v) campos[id] = v; else if (rq && !falta) falta = 'c-' + id;
@@ -322,7 +331,7 @@ $('form').addEventListener('submit', async (e) => {
 
   const cod = codigo();
   const ciudadesElegidas = campos.ciudades; delete campos.ciudades;
-  const reg = { v: 1, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: tieneCiudades() ? (ciudadesElegidas || '') : val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const reg = { v: 2, uid: uid(), code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: tieneCiudades() ? (ciudadesElegidas || '') : val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
   const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
   const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
   const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio && !yaCliente() ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
@@ -331,7 +340,7 @@ $('form').addEventListener('submit', async (e) => {
   let ok = false;
   try {
     const fd = new FormData();
-    fd.append('_subject', 'Solicitud ' + cod + ' · ' + st.op[1]);
+    fd.append('_subject', 'Solicitud ' + cod + ' · ' + st.op[1] + ' · ' + (campos.empresa || reg.nombre));
     fd.append('_template', 'box'); fd.append('_captcha', 'false');
     if (correo) fd.append('_replyto', correo);
     if (reg.copia && correo) fd.append('_cc', correo);

@@ -512,7 +512,7 @@ f.addEventListener('submit',e=>{
 <script>
 /* Los botones de solicitud llevan al formulario único, con el tipo ya elegido y el origen medido. */
 (() => {
-  const FORM = 'https://www.experienciasimone.com/entorno-y-compania/solicitud/';
+  const FORM = 'https://www.experienciasimone.com/entorno-y-compania/solicitud-';
   const PAG = location.pathname.includes('/personas/') ? 'personas' : location.pathname.includes('/salud-mental/') ? 'salud' : 'empresas';
   const tipo = (txt, need) => {
     const t = (txt || '').toLowerCase();
@@ -527,7 +527,7 @@ f.addEventListener('submit',e=>{
     if (/huoli care|huoli family/.test(t)) return ['P5', 'yo'];
     if (/wellbeing|sg-sst|asesor/.test(t)) return ['E5', ''];
     if (/paquete/.test(t)) return ['E6', ''];
-    if (/psicosocial|profesiograma|periódicos|post-incapacidad|seguimiento a recomendaciones|alcohol/.test(t)) return ['E7', ''];
+    if (/psicosocial|profesiograma|periódicos|post-incapacidad|seguimiento a recomendaciones|alcohol/.test(t)) return ['E5', ''];
     if (/jornada|ingreso y egreso|ocupacionales/.test(t)) return ['E3', ''];
     if (/laboratorio|vacuna|optometr|audiometr|examen médico ocupacional/.test(t)) return ['E2', ''];
     return ['', 'empresa'];
@@ -537,7 +537,7 @@ f.addEventListener('submit',e=>{
     if (t) q.set('tipo', t);
     if (para) q.set('para', para);
     if (extra) for (const [k, v] of Object.entries(extra)) q.set(k, v);
-    return FORM + '?' + q.toString();
+    return FORM + (t[0] === 'P' || para === 'yo' ? 'personas' : 'empresas') + '/?' + q.toString();
   };
   const esUrgente = (a) => /apoyo|crisis/i.test(a.textContent + ' ' + (a.dataset.wa || '') + ' ' + decodeURIComponent(a.getAttribute('href') || '')) && !a.dataset.wa;
   document.addEventListener('click', (e) => {
