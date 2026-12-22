@@ -51,6 +51,8 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
 .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .req::after{content:" *";color:var(--warn)}
 .ayuda{font-size:13px;color:var(--mute);margin-top:4px}
+.ayuda.ok{color:var(--ver);font-weight:700}.ayuda.mal{color:var(--warn);font-weight:700}
+.nit{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px}.nit abbr{text-decoration:none}
 .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin:0}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#129365}
 .alerta{padding:14px 16px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:15px;margin-top:14px}
@@ -140,6 +142,7 @@ document.getElementById('logo').src = 'data:image/webp;base64,UklGRrQWAABXRUJQVl
 const WA = '573134130279', MAILTO = 'gestioncomercial@entornoycia.co';
 const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
 const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
+const NIT = ['nit', 'NIT', 'nit', '900.000.000', 0];
 const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
 const CIIU = ['ciiu', 'Actividad económica principal de la empresa', 'select', ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'], 1, 'Elige la que más se parece a lo que hace tu empresa. Nos ayuda a saber el nivel de riesgo y los exámenes que corresponden a cada cargo.'];
 const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0, 'Aparece en el certificado de afiliación a la ARL.'];
@@ -147,9 +150,9 @@ const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', '
 const OPC = {
   empresa: [
     ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, ['personas', 'Número de personas', 'number', '1', 1], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['tipoEx', 'Tipo de examen', 'select', ['Ingreso', 'Periódico', 'Egreso', 'Post-incapacidad o retorno', 'Otro'], 1], CARGO]],
-    ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], CARGO]],
+    ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, NIT, CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', '¿Qué exámenes necesitas?', 'text', 'Ej.: optometría, audiometría', 1, 'Si son varios, sepáralos con comas.'], CARGO]],
     ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
-    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, NIT, CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
     ['E7', 'Profesiograma, batería de riesgo psicosocial y otras necesidades', 'Lo que pide el SG-SST', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['ultima', '¿Cuándo se hizo por última vez?', 'text', 'Ej.: 2024, nunca', 0], CARGO]],
     ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesAno', 'Exámenes que esperan en el año', 'text', 'Ingresos, periódicos y egresos', 1], CARGO]],
     ['E5', 'Asesoría SG-SST, capacitación o bienestar', 'SST, salud mental, Huoli Wellbeing', [EMP, ['necesidad', 'Necesidad principal', 'select', ['Implementación del SG-SST', 'Capacitación', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing'], 1], ['tamano', 'Número de colaboradores', 'number', '80', 1], CARGO]],
@@ -165,10 +168,40 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let st = { quien: '', op: null };
 
+// Dígito de verificación del NIT (módulo 11, DIAN)
+const NIT_AYUDA = 'El DV (dígito de verificación) es el número que va después del guion en el RUT.';
+const soloDig = (v) => v.replace(/\D/g, '');
+function calcDV(nit) {
+  const pesos = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+  const r = [...nit].reverse().reduce((t, d, i) => t + d * pesos[i], 0) % 11;
+  return String(r > 1 ? 11 - r : r);
+}
+// Devuelve { error, foco } o { valor } con el formato 900000000-0
+function leerNit() {
+  const n = soloDig($('c-nit').value), dv = soloDig($('c-dv').value);
+  if (!n && !dv) return { valor: '' };
+  if (n.length < 6 || n.length > 10) return { error: 'Revisa el NIT: debe tener entre 6 y 10 dígitos, sin contar el DV.', foco: 'c-nit' };
+  if (!dv) return { error: 'Falta el DV: es el número que va después del guion en el RUT.', foco: 'c-dv' };
+  if (calcDV(n) !== dv) return { error: 'El NIT y el DV no coinciden. Revísalos en el RUT de la empresa.', foco: 'c-nit' };
+  return { valor: n + '-' + dv };
+}
+function separarNit() {
+  // Si pegan el NIT completo, el último dígito pasa a la casilla DV
+  const v = $('c-nit').value.trim(), g = v.match(/^([\d.\s]+)[-–]\s*(\d)$/), n = soloDig(v);
+  if (g) { $('c-nit').value = g[1].trim(); $('c-dv').value = g[2]; }
+  else if (/^[89]\d{9}$/.test(n) && !$('c-dv').value && calcDV(n.slice(0, 9)) === n[9]) { $('c-nit').value = n.slice(0, 9); $('c-dv').value = n[9]; }
+}
+function avisoNit() {
+  const r = leerNit(), a = $('nitAyuda'), listo = soloDig($('c-dv').value) !== '';
+  a.textContent = r.valor ? '✓ NIT verificado' : (listo && r.error) || NIT_AYUDA;
+  a.className = 'ayuda' + (r.valor ? ' ok' : listo && r.error ? ' mal' : '');
+}
+
 function campo([id, et, ty, op, rq, ay]) {
   const lab = `<label for="c-${id}" class="${rq ? 'req' : ''}">${esc(et)}</label>`;
   const ayu = ay ? `<div class="ayuda">${esc(ay)}</div>` : '';
   if (ty === 'select') return `<div${id === 'ciiu' ? ' style="grid-column:1/-1"' : ''}>${lab}<select id="c-${id}" data-k="${id}"><option value="">Elige…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select>${ayu}</div>`;
+  if (ty === 'nit') return `<div><div class="nit"><div>${lab}<input id="c-nit" data-k="nit" inputmode="numeric" maxlength="16" placeholder="${esc(op)}" aria-describedby="nitAyuda"></div><div><label for="c-dv"><abbr title="Dígito de verificación">DV</abbr></label><input id="c-dv" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Dígito de verificación del NIT" aria-describedby="nitAyuda"></div></div><div class="ayuda" id="nitAyuda" role="status">${NIT_AYUDA}</div></div>`;
   if (ty === 'file') return `<div>${lab}<input id="c-${id}" type="file" accept="image/*,application/pdf"><div class="ayuda">${esc(op)}. También puedes enviarla luego por WhatsApp.</div></div>`;
   return `<div>${lab}<input id="c-${id}" data-k="${id}" type="${ty}" placeholder="${esc(op)}"${ty === 'number' ? ' min="0" inputmode="numeric"' : ''}>${ayu}</div>`;
 }
@@ -197,6 +230,8 @@ function elegirOp(i) {
 }
 $('quien').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) elegirQuien(b.dataset.q); });
 $('motivo').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) elegirOp(+b.dataset.i); });
+$('campos').addEventListener('input', (e) => { if (e.target.id === 'c-nit' || e.target.id === 'c-dv') avisoNit(); });
+$('campos').addEventListener('change', (e) => { if (e.target.id === 'c-nit') { separarNit(); avisoNit(); } });
 $('canalPref').addEventListener('change', () => { $('lWa4').className = $('canalPref').value === 'Correo electrónico' ? '' : 'req'; $('lCorreo').className = ($('canalPref').value === 'Correo electrónico' || st.quien === 'empresa' || $('copia').checked) ? 'req' : ''; });
 $('copia').addEventListener('change', () => $('canalPref').dispatchEvent(new Event('change')));
 
@@ -222,11 +257,13 @@ $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('err'); err.textContent = '';
   if (!st.op) { err.textContent = 'Elige para quién es el servicio y qué necesitas.'; return; }
-  const campos = {}; let falta = null;
+  const campos = {}; let falta = null, nit = {};
   st.op[3].forEach(([id, et, ty, , rq]) => {
     if (ty === 'file') return;
+    if (ty === 'nit') { separarNit(); avisoNit(); nit = leerNit(); if (nit.valor) campos.nit = nit.valor; return; }
     const v = $('c-' + id).value.trim(); if (v) campos[id] = v; else if (rq && !falta) falta = 'c-' + id;
   });
+  if (nit.error) { err.textContent = nit.error; $(nit.foco).focus(); return; }
   const correo = val('correo'), canal = $('canalPref').value;
   if (!falta && !val('nombre')) falta = 'nombre';
   if (!falta && (canal !== 'Correo electrónico' || val('wa4')) && !/^\d{10,15}$/.test(waNum())) falta = 'wa4';
