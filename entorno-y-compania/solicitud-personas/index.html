@@ -163,7 +163,7 @@ const OPC = {
     ['C', 'Certificados, resultados o una inquietud', 'Ya me atendieron', [['tipoC', '¿Qué necesitas?', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], ['empresa', 'Empresa (si aplica)', 'text', 'Razón social', 0], ['detalle', 'Cuéntanos qué necesitas resolver', 'text', 'Sin datos de salud', 1]]],
   ],
 };
-const QUIEN = [['yo', 'Para mí', 'A título personal'], ['hijo', 'Para un niño, niña o adolescente', 'Menor de edad a mi cargo'], ['empresa', 'Para mi empresa', 'Exámenes, paquetes, SST, bienestar'], ['cliente', 'Certificados - PQR', 'Ya soy cliente']];
+const QUIEN = [['yo', 'Para mí', 'A título personal'], ['hijo', 'Para un niño, niña o adolescente', 'Menor de edad a mi cargo'], ['cliente', 'Certificados - PQR', 'Ya soy cliente']];
 const QMAP = { yo: 'persona', hijo: 'hijo', empresa: 'empresa', cliente: 'cliente' };
 
 const $ = (id) => document.getElementById(id);
@@ -179,10 +179,7 @@ function campo([id, et, ty, op, rq, ay]) {
 }
 $('quien').innerHTML = QUIEN.map(([k, t, d]) => `<button class="opt" type="button" data-q="${k}" aria-pressed="false"><strong>${t}</strong><span>${d}</span></button>`).join('');
 
-// Las empresas tienen su propio formulario
-const irEmpresas = () => location.assign('../solicitud-empresas/' + location.search);
 function elegirQuien(q) {
-  if (q === 'empresa') { irEmpresas(); return; }
   st = { quien: q, op: null };
   document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
   $('motivo').innerHTML = OPC[q].map((o, i) => `<button class="opt" type="button" data-i="${i}" aria-pressed="false"><strong>${esc(o[1])}</strong><span>${esc(o[2])}</span></button>`).join('');
