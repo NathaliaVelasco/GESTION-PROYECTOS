@@ -3,33 +3,70 @@
 const Q = {
 esencia: [
  ['¿A qué Objetivos de Desarrollo Sostenible contribuye nuestra misión?', ['A los objetivos 1 y 5', 'A los objetivos 8 y 9', 'A los objetivos 13 y 14'], 1, 'El 8 habla de trabajo decente y crecimiento económico; el 9, de industria, innovación e infraestructura.'],
- ['El briefing detalla hitos y aspectos no negociables de cada proyecto. ¿A qué pilar del modelo de gestión pertenece?', ['Comunicación', 'Organización', 'Calidad'], 0, 'En Comunicación, las áreas conocen los objetivos del cliente a través del briefing.']],
+ ['El briefing detalla hitos y aspectos no negociables de cada proyecto. ¿A qué pilar del modelo de gestión pertenece?', ['Comunicación', 'Organización', 'Calidad'], 0, 'En Comunicación, las áreas conocen los objetivos del cliente a través del briefing.'],
+ ["¿Quiénes crearon Evoforma y en qué año?", ["Andrés Jiménez y Alejandro Guevara, en 2005", "Giomar Uribe y Andrés Jiménez, en 2015", "Alejandro Guevara y Giomar Uribe, en 2005"], 0, "Nació para crear soluciones únicas y personalizadas para cada cliente."],
+ ["¿Cuáles son los cinco valores de la marca?", ["Creatividad, pasión, orden, calidad y servicio", "Liderazgo, innovación, equidad, éxito y prestigio", "Responsabilidad, seguridad, equidad, trabajo en equipo y honestidad"], 2, "Los cinco sostienen la forma en que decidimos y actuamos."],
+ ["Según su significado, Evoforma es:", ["La forma que cambia con cada cliente", "La imagen que perdura sin perder su esencia", "La fuerza que impulsa las ventas"], 1, "“Evo” refiere a fuerza vital y “forma” a figura o imagen."]],
 marca: [
  ['¿Con qué arquetipo nos identificamos como marca?', ['Explorador', 'Cuidador', 'Gobernante'], 2, 'El gobernante o líder representa marcas fuertes, estables, dominantes y estructuradas.'],
- ['Un cliente llama alterado por un cambio de último minuto en el montaje. ¿Qué respuesta refleja nuestra marca?', ['Explicarle que ya es tarde y cerrar la conversación', 'Asumir la situación y resolver con asertividad', 'Prometerle cualquier cosa para que quede tranquilo'], 1, 'Somos una marca capaz de asumir el caos y resolver con asertividad.']],
+ ['Un cliente llama alterado por un cambio de último minuto en el montaje. ¿Qué respuesta refleja nuestra marca?', ['Explicarle que ya es tarde y cerrar la conversación', 'Asumir la situación y resolver con asertividad', 'Prometerle cualquier cosa para que quede tranquilo'], 1, 'Somos una marca capaz de asumir el caos y resolver con asertividad.'],
+ ["¿Cómo es la voz con la que nos comunicamos?", ["Sofisticada, fuerte y confiada", "Neutral, técnica y distante", "Divertida, informal y espontánea"], 0, "Actuamos con un sentido natural de autoridad, basado en nuestra trayectoria."],
+ ["¿Quién creó la teoría de los arquetipos?", ["Craig Nathanson", "Pilar Jericó", "Carl Jung"], 2, "Fue un psicoanalista de origen suizo. Hoy su teoría ayuda a construir la imagen de las marcas."],
+ ["¿Qué actitud se espera del equipo para representar la marca?", ["Competencia interna y rapidez", "Liderazgo, corresponsabilidad y escucha activa", "Discreción y distancia con el cliente"], 1, "También transparencia en la información, calidez y amabilidad."]],
 talento: [
  ['Priorizar tareas, establecer objetivos y equilibrar el trabajo y el ocio describe:', ['Organización y gestión del tiempo', 'Atención al detalle', 'Inspiración al logro'], 0, 'Es una de las seis capacidades colectivas.'],
- ['¿Qué distingue empoderar de delegar?', ['Supervisar cada paso de la tarea', 'Repartir más tareas en el equipo', 'Transferir poder para decidir'], 2, 'Al empoderar, la persona puede tomar decisiones por sí misma.']],
+ ['¿Qué distingue empoderar de delegar?', ['Supervisar cada paso de la tarea', 'Repartir más tareas en el equipo', 'Transferir poder para decidir'], 2, 'Al empoderar, la persona puede tomar decisiones por sí misma.'],
+ ["Cambia el plano a mitad del montaje y ajustas tu forma de trabajar para responder bien. ¿Qué talento muestras?", ["Adaptabilidad", "Visión sostenible", "Ética profesional"], 0, "Es la capacidad de ajustarse a cambios y situaciones imprevistas."],
+ ["¿En qué se basa la comunicación asertiva?", ["En hablar poco para evitar conflictos", "En la empatía y la comprensión", "En convencer siempre al otro"], 1, "Se sitúa entre la comunicación pasiva y la agresiva."],
+ ["¿Qué caracteriza al autodesarrollo?", ["Esperar a que la empresa programe cursos", "Seguir el ritmo de los demás", "Crecer de forma autónoma y con actitud proactiva"], 2, "Implica pensar y decidir por sí mismo, y tener una visión clara de las metas."]],
 etica: [
  ['Un proveedor te ofrece un descuento personal si recomiendas su cotización. ¿Qué haces?', ['Lo acepto si su cotización era la mejor', 'No lo acepto, porque genera un compromiso deshonesto', 'Lo acepto y le cuento después a mi líder'], 1, 'La política antisoborno no permite beneficios que generen compromisos a cambio de manera deshonesta.'],
- ['Tienes una inquietud sobre tu trabajo. ¿Cuál es el primer paso de la ruta?', ['Hablar con mi líder inmediato', 'Escribir directamente a la gerencia', 'Comentarlo en el grupo del equipo'], 0, 'El líder la transmite a Gestión Humana, que activa la ruta.']],
+ ['Tienes una inquietud sobre tu trabajo. ¿Cuál es el primer paso de la ruta?', ['Hablar con mi líder inmediato', 'Escribir directamente a la gerencia', 'Comentarlo en el grupo del equipo'], 0, 'El líder la transmite a Gestión Humana, que activa la ruta.'],
+ ["Oyes un rumor sobre un compañero. ¿Qué espera de ti la política cero tolerancia?", ["Que lo cuentes solo a tu equipo cercano", "Que no lo promuevas, porque daña el ambiente laboral", "Que lo confirmes antes de compartirlo"], 1, "Promover conflictos, rumores infundados y discordia está prohibido."],
+ ["Quieres usar en un proyecto personal el logo de un cliente. ¿Qué dice la política?", ["Está permitido si das el crédito", "Está permitido si no hay venta", "Está prohibido sin autorización"], 2, "Aplica a marcas, logotipos y activos intangibles de clientes, socios y aliados."],
+ ["¿Cómo es la comunicación que se espera de cada colaborador?", ["Asertiva", "Reservada", "Imponente"], 0, "Expresa tus ideas y emociones sin faltar al respeto a los demás."]],
 celula: [
  ['¿Cuáles son los procesos misionales?', ['Financiera y Comercial', 'Producción y Gestión Humana', 'Creatividad y Planeación'], 2, 'Financiera y Comercial son estratégicos; Producción y Gestión Humana son complementarios.'],
- ['En la ruta de Creatividad, ¿en qué momento se recibe el brief?', ['Génesis', 'Convergencia', 'Artesanía'], 0, 'Génesis es el kickoff: recibe el brief, definición y entrada creativa.']],
+ ['En la ruta de Creatividad, ¿en qué momento se recibe el brief?', ['Génesis', 'Convergencia', 'Artesanía'], 0, 'Génesis es el kickoff: recibe el brief, definición y entrada creativa.'],
+ ["¿Quiénes están en el centro del mapa de relaciones?", ["Los fundadores", "Los clientes", "Los proveedores"], 1, "Todas las áreas se organizan alrededor de los clientes."],
+ ["¿Por qué la estructura es circular?", ["Para fomentar la participación equitativa y la transparencia", "Para que cada área trabaje por separado", "Para sumar niveles de aprobación"], 0, "También reduce capas innecesarias de jerarquía y mejora la comunicación."],
+ ["¿Qué sucede en Equilibrio, dentro de la ruta Financiera?", ["Se contrata al proveedor", "Se paga según el flujo de caja", "Se compara lo proyectado con lo ejecutado"], 2, "Es el postcosteo o cierre de proyecto."]],
 liderazgo: [
  ['¿Cuáles son las tres habilidades del liderazgo humanista?', ['Ordenar, medir y corregir', 'Dirigir, gestionar y entrenar', 'Planear, delegar y evaluar'], 1, 'El líder humanista debe tener las tres.'],
- ['¿Cómo se comprueba que existe un liderazgo humanista?', ['Los seguidores pueden liderarse a sí mismos', 'El líder conoce cada detalle del trabajo', 'El equipo compite por el mejor resultado'], 0, 'Entrenar permite la auto orientación y la independencia.']],
+ ['¿Cómo se comprueba que existe un liderazgo humanista?', ['Los seguidores pueden liderarse a sí mismos', 'El líder conoce cada detalle del trabajo', 'El equipo compite por el mejor resultado'], 0, 'Entrenar permite la auto orientación y la independencia.'],
+ ["¿Por dónde comienza el liderazgo humanista?", ["Por el conocimiento de los clientes", "Por el control de los resultados", "Por el conocimiento de uno mismo"], 2, "Para liderar bien a los demás, primero hay que saber liderarse."],
+ ["¿Qué significa ser un pensador del sistema?", ["Comprender cómo mis acciones afectan a los demás", "Dominar los programas de la empresa", "Diseñar procesos cada vez más complejos"], 0, "Cada acción puede tener consecuencias imprevistas para muchas personas."],
+ ["¿Cómo se entienden las promociones en Evoforma?", ["Como una competencia entre compañeros", "Como un paso natural en la trayectoria profesional", "Como un premio que se sortea cada año"], 1, "Buscan la colaboración y se dan al cumplir estándares o alcanzar logros."]],
 reglamento: [
  ['¿Con cuánta anticipación se solicita un permiso?', ['Un día', 'Una semana', 'Tres días'], 2, 'El formato se pide en Gestión Humana y lo autoriza tu jefe inmediato.'],
- ['¿Qué días se paga la nómina?', ['Los días 5 y 20', 'Los días 15 y 30', 'El último día del mes'], 0, 'El pago es quincenal, los días 5 y 20 de cada mes.']],
+ ['¿Qué días se paga la nómina?', ['Los días 5 y 20', 'Los días 15 y 30', 'El último día del mes'], 0, 'El pago es quincenal, los días 5 y 20 de cada mes.'],
+ ["Llegas 8 minutos tarde sin excusa, por primera vez. ¿Qué sigue?", ["Un llamado de atención verbal", "Un memorando", "Un día de suspensión"], 0, "El memorando corresponde a la segunda vez."],
+ ["Tienes una incapacidad. ¿Qué soporte debes traer?", ["Una nota firmada por ti", "La fórmula de la droguería", "El de la EPS a la que estás afiliado"], 2, "Además, avisa a tu jefe inmediato o a Gestión Humana."],
+ ["¿Cuánto tiempo hay para el almuerzo?", ["Treinta minutos", "Una hora", "Una hora y media"], 1, "Aparte están los refrigerios de quince minutos."]],
 convivencia: [
  ['¿Cómo se presenta una queja ante el comité de convivencia?', ['De forma anónima, en un buzón', 'Por escrito, al secretario o secretaria del comité', 'Verbalmente, a cualquier integrante'], 1, 'No se reciben quejas anónimas ni verbales. El plazo máximo es de 6 meses después de los hechos.'],
- ['¿Cuál de estas situaciones no es acoso laboral?', ['Burlarse de la forma de vestir de alguien', 'Comentar en público un hecho íntimo', 'Formular un memorando'], 2, 'Las circulares, los memorandos y los actos para mantener la disciplina no son acoso.']],
+ ['¿Cuál de estas situaciones no es acoso laboral?', ['Burlarse de la forma de vestir de alguien', 'Comentar en público un hecho íntimo', 'Formular un memorando'], 2, 'Las circulares, los memorandos y los actos para mantener la disciplina no son acoso.'],
+ ["¿Cuánto tiempo hay para presentar una queja?", ["Hasta 6 meses después de los hechos", "Hasta 1 mes después de los hechos", "Hasta 2 años después de los hechos"], 0, "Es el plazo máximo del procedimiento."],
+ ["¿Quiénes conforman el comité de convivencia?", ["Solo directivos de la empresa", "Representantes de la empresa y de los trabajadores", "Asesores externos y clientes"], 1, "Ambas partes tienen representantes principales y suplentes."],
+ ["¿Contra qué ayuda a proteger el comité?", ["Contra los riesgos eléctricos", "Contra los accidentes en montaje", "Contra los riesgos psicosociales, como el estrés y el acoso laboral"], 2, "De los riesgos del ambiente de trabajo se ocupa el COPASST."]],
 sst: [
  ['Una caja cae a tu lado. No hiere a nadie ni daña nada. ¿Qué ocurrió?', ['Un incidente de trabajo', 'Un accidente de trabajo', 'Nada que deba reportar'], 0, 'Tiene las mismas causas que un accidente, por eso se comunica siempre.'],
- ['Un compañero se lesiona trabajando. ¿Qué haces primero?', ['Esperar a que termine la jornada', 'Informar de inmediato al jefe, a Salud Ocupacional o al COPASST', 'Llevarlo a casa para que descanse'], 1, 'Después, la persona encargada de SST llama a la ARL y se coordina el traslado a la IPS.']],
+ ['Un compañero se lesiona trabajando. ¿Qué haces primero?', ['Esperar a que termine la jornada', 'Informar de inmediato al jefe, a Salud Ocupacional o al COPASST', 'Llevarlo a casa para que descanse'], 1, 'Después, la persona encargada de SST llama a la ARL y se coordina el traslado a la IPS.'],
+ ["Un cable suelto en el piso es:", ["Un riesgo", "Una enfermedad laboral", "Un peligro"], 2, "Es la fuente con potencial de daño. El riesgo es la probabilidad de que alguien se lesione."],
+ ["¿Qué hace el COPASST?", ["Atiende las quejas de acoso laboral", "Promueve la prevención y el control de factores de riesgo", "Calcula la nómina y los descuentos"], 1, "Es el Comité Paritario de Seguridad y Salud en el Trabajo."],
+ ["¿Cuál de estos es un peligro biomecánico?", ["La manipulación manual de cargas", "El ruido continuo", "Los gases y vapores"], 0, "También la postura, el esfuerzo y el movimiento repetitivo."]],
+proteccion: [
+ ["¿Desde qué altura hablamos de trabajo en alturas?", ["Más de 1 metro", "Más de 2 metros", "Más de 5 metros"], 1, "Requiere planificación, equipo de protección y procedimientos."],
+ ["Una máquina está apagada y desconectada. ¿Puede causar daño todavía?", ["Sí, puede conservar energía residual", "No, apagada ya es segura", "Solo si es muy antigua"], 0, "La energía puede liberarse sin control durante el mantenimiento."],
+ ["Antes de subir a un andamio debes:", ["Subir rápido para reducir el tiempo de exposición", "Pedir que alguien sostenga la base y subir", "Revisar el equipo y la estructura, y seguir el procedimiento"], 2, "Las inspecciones regulares previenen caídas y golpes."],
+ ["¿Qué avisa este pictograma?", ["Material frágil", "Peligro grave para la salud", "Zona de primeros auxilios"], 1, "Antes de abrir el envase, consulta a SG-SST.", "pictograma"],
+ ["Un compañero va a subir sin arnés porque “es un momentico”. ¿Qué haces?", ["Le pido que suba con cuidado", "Lo dejo, él conoce su trabajo", "Lo detengo y aviso: nada justifica un acto inseguro"], 2, "Eres responsable de tu seguridad y de la de tus compañeros."]],
 zonas: [
- ['¿Dónde deben permanecer las maletas durante la jornada?', ['En el puesto de trabajo', 'En la recepción', 'En los casilleros, el 100% del tiempo'], 2, 'Al final de la jornada se efectúa una revisión de implementos.']]
+ ['¿Dónde deben permanecer las maletas durante la jornada?', ['En el puesto de trabajo', 'En la recepción', 'En los casilleros, el 100% del tiempo'], 2, 'Al final de la jornada se efectúa una revisión de implementos.'],
+ ["Terminas de almorzar en el comedor. ¿Qué haces?", ["Dejo todo para el personal de aseo", "Dejo mi espacio limpio y ordenado", "Limpio solo si hay fila"], 1, "Así otros también disfrutan del área."],
+ ["¿Dónde se desecha el papel higiénico?", ["En la caneca", "En el inodoro", "En el lavamanos"], 0, "Usa una cantidad razonable y evita desperdiciar recursos."],
+ ["¿Qué ocurre al final de la jornada con los implementos?", ["Se guardan en el comedor", "Se entregan en recepción", "Se efectúa una revisión"], 2, "Por eso las maletas permanecen en los casilleros."],
+ ["Hay contenedores de reciclaje en el comedor. ¿Qué se espera?", ["Usar siempre el más cercano", "Utilizarlos adecuadamente, según el residuo", "Dejarlos para los eventos"], 1, "Separar bien es parte de nuestro compromiso ambiental."]]
 };
 const TAR = ['Trabajo en alturas', 'Trabajo en caliente', 'Energías peligrosas', 'Sustancias químicas'];
 const CASOS = [
@@ -46,45 +83,38 @@ const NEC = [
  ['Montas la cabecera de un stand a 4 metros, sobre un andamio.', ['casco','arnes','botas','guantes'], 'Antes de subir se revisan el arnés, los anclajes y el andamio.'],
  ['Pules la soldadura de una estructura metálica en el taller.', ['monogafas','oido','tapabocas','guantes','botas'], 'Según la tarea, la matriz de EPP puede exigir además careta y ropa de protección.'],
  ['Descargas del camión cajas y estructuras pesadas.', ['guantes','botas','casco'], 'Las manos, los pies y la cabeza son los más expuestos.']];
-const EX = [
- ['Los EPP son indispensables ante riesgos específicos que:', ['No pueden ser aislados o eliminados', 'Ya fueron eliminados por completo', 'Solo existen en la planta'], 0],
- ['¿Desde qué altura hablamos de trabajo en alturas?', ['Más de 1 metro', 'Más de 2 metros', 'Más de 5 metros'], 1],
- ['La soldadura y el pulido son:', ['Energías peligrosas', 'Sustancias químicas', 'Trabajo en caliente'], 2],
- ['Una máquina está apagada y desconectada. ¿Puede causar daño todavía?', ['No, apagada ya es segura', 'Sí, puede conservar energía residual', 'Solo si es muy antigua'], 1],
- ['Antes de subir a un andamio debes:', ['Revisar el equipo y la estructura, y seguir el procedimiento', 'Subir rápido para reducir el tiempo de exposición', 'Pedir que alguien sostenga la base y subir'], 0],
- ['Hay ruido alto y constante en el taller. ¿Qué te protege?', ['Las monogafas', 'El casco de seguridad', 'El protector auditivo en copa'], 2],
- ['¿Qué avisa este pictograma?', ['Peligro grave para la salud', 'Material frágil', 'Zona de primeros auxilios'], 0, 'pictograma'],
- ['¿En qué labores suelen liberarse de forma descontrolada las energías peligrosas?', ['En el diseño del stand', 'En el mantenimiento de máquinas', 'En la entrega al cliente'], 1],
- ['¿Qué elemento evita o detiene una caída desde altura?', ['Las botas de seguridad', 'Los guantes', 'El arnés'], 2],
- ['Un compañero va a subir sin arnés porque “es un momentico”. ¿Qué haces?', ['Lo dejo, él conoce su trabajo', 'Lo detengo y aviso: nada justifica un acto inseguro', 'Le pido que suba con cuidado'], 1]];
-
-const KEY = 'adn-evoforma-v1', IDS = [...document.querySelectorAll('.stations a')].map(a => a.dataset.id), $ = s => document.querySelector(s);
-let st = {mode: 'ind', done: {}, ans: {}, txt: {}, exam: null};
-try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+// Puntos: nueve estaciones de 10 (2 por pregunta) y dos de 5 (1 por pregunta) suman 100
+const VAL = i => i === 'marca' || i === 'zonas' ? 1 : 2, MIN = 4, META = 80;
+const KEY = 'adn-evoforma-v2', IDS = [...document.querySelectorAll('.stations a[data-id]')].map(a => a.dataset.id), $ = s => document.querySelector(s);
+let st = {mode: 'ind', best: {}, first: {}, seen: {}, ans: {}, txt: {}, fecha: ''};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || 'null') || {txt: (JSON.parse(localStorage.getItem('adn-evoforma-v1') || '{}').txt || {})}); } catch (e) {}
+const pts = i => (st.best[i] || 0) * VAL(i), sum = () => IDS.reduce((n, i) => n + pts(i), 0), ok4 = i => (st.best[i] || 0) >= MIN;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const radios = (id, opts, cls = '') => `<div class="opts ${cls}">${opts.map((o, i) => `<label><input type="radio" id="${id}-${i}" name="${id}" value="${i}"${st.ans[id] === i ? ' checked' : ''}>${o}</label>`).join('')}</div>`;
 const field = (id, q, opts, cls, pic) => `<fieldset data-q="${id}"><legend>${q}${pic ? `<img src="img/${pic}.webp" alt="Rombo rojo con una silueta y una estrella blanca en el pecho">` : ''}</legend>${radios(id, opts, cls)}<p class="fb" aria-live="polite"></p></fieldset>`;
 const say = (id, ok, t) => { const p = $(`[data-q="${id}"] .fb`); p.className = 'fb ' + (ok ? 'good' : 'bad'); p.innerHTML = t; };
 
-// Cierre de cada estación
+// Cierre de cada estación: cinco preguntas, cuenta el mejor intento
 for (const el of document.querySelectorAll('.check')) {
   const s = el.dataset.s;
-  el.innerHTML = `<h3>Comprueba lo que sabes</h3><p>Responde bien ${Q[s].length > 1 ? 'las dos preguntas' : 'la pregunta'} para completar esta estación.</p>${Q[s].map((q, i) => field(`${s}${i}`, q[0], q[1])).join('')}<button type="button" id="ok-${s}">Comprobar</button><p class="res" aria-live="polite"></p>`;
+  el.innerHTML = `<h3>${s === 'proteccion' ? 'Evaluación de la capacitación' : 'Comprueba lo que sabes'}</h3><p>Cinco preguntas, ${VAL(s) > 1 ? VAL(s) + ' puntos' : '1 punto'} cada una. Completas la estación con ${MIN} correctas y puedes repetirla: cuenta tu mejor intento.</p>${Q[s].map((q, i) => field(s + i, q[0], q[1], '', q[4])).join('')}<button type="button" id="ok-${s}">Sumar mis puntos</button><p class="res" aria-live="polite"></p>`;
   $('#ok-' + s).onclick = () => grade(s, el);
-  if (st.done[s]) grade(s, el);
+  if (st.best[s] != null) result(s, el, st.best[s], true);
+}
+function result(s, el, n, old) {
+  const nx = IDS[IDS.indexOf(s) + 1], go = nx ? `<a href="${target(nx)}" data-next="${nx}">Seguir a la próxima estación</a>` : '<a href="#resultado">Ver mi resultado</a>';
+  el.querySelector('.res').innerHTML = `${old ? 'Tu mejor intento: ' : ''}${n * VAL(s)} de ${5 * VAL(s)} puntos. ${ok4(s) ? 'Estación completa. ' + go : `Necesitas ${MIN} respuestas correctas. <a href="#${s}">Repasa la estación</a> e inténtalo de nuevo.`}`;
 }
 function grade(s, el) {
-  let good = 0;
-  Q[s].forEach((q, i) => {
-    const id = s + i, a = st.ans[id], ok = a === q[2];
-    if (ok) good++;
-    say(id, ok, ok ? 'Correcto. ' + q[3] : a == null ? 'Elige una respuesta.' : `Todavía no. <a href="#${s}">Repasa la estación</a> e inténtalo de nuevo.`);
-  });
-  const all = good === Q[s].length, nx = IDS[IDS.indexOf(s) + 1];
-  if (all) st.done[s] = 1;
-  el.querySelector('.res').innerHTML = all ? `Estación completa. ${nx ? `<a href="${target(nx)}" data-next="${nx}">Seguir a la próxima</a>` : '<a href="#ruta">Ver mi avance</a>'}` : '';
-  save(); paint();
+  const miss = Q[s].findIndex((q, i) => st.ans[s + i] == null);
+  if (miss > -1) { el.querySelector('.res').textContent = `Te falta responder la pregunta ${miss + 1}.`; return; }
+  let n = 0;
+  Q[s].forEach((q, i) => { const id = s + i, ok = st.ans[id] === q[2]; if (ok) n++; say(id, ok, ok ? 'Correcto. ' + q[3] : 'Todavía no. Búscalo en la estación y cambia tu respuesta.'); });
+  if (st.first[s] == null) st.first[s] = n;
+  st.best[s] = Math.max(n, st.best[s] || 0); st.seen[s] = 1;
+  st.fecha = new Date().toLocaleDateString('es-CO', {day: 'numeric', month: 'long', year: 'numeric'});
+  save(); result(s, el, n); paint();
 }
 
 // Primer reto
@@ -109,45 +139,35 @@ NEC.forEach((n, i) => $('#b-eq' + i).onclick = () => {
   say('eq' + i, !falta.length, t);
 });
 
-// Evaluación
-$('#examen').innerHTML = EX.map((q, i) => field('ex' + i, q[0], q[1], '', q[3])).join('') + '<button type="button" id="b-ex">Calificar mi evaluación</button><p class="res" id="r-ex" aria-live="polite"></p>';
-$('#b-ex').onclick = () => {
-  const miss = EX.findIndex((q, i) => st.ans['ex' + i] == null);
-  if (miss > -1) { $('#r-ex').textContent = `Te falta responder la pregunta ${miss + 1}.`; return; }
-  const n = EX.filter((q, i) => st.ans['ex' + i] === q[2]).length, d = new Date();
-  EX.forEach((q, i) => { const ok = st.ans['ex' + i] === q[2]; say('ex' + i, ok, ok ? 'Correcto.' : 'Repasa este punto en la capacitación.'); });
-  if (!st.exam || n >= st.exam.n) st.exam = {n, d: d.toLocaleDateString('es-CO', {day: 'numeric', month: 'long', year: 'numeric'})};
-  if (n >= 8) st.done.proteccion = 1;
-  $('#r-ex').innerHTML = `${n} de 10. ${n >= 8 ? 'Aprobaste. <a href="#compromiso">Escribe tu compromiso</a>' : 'Necesitas 8. Repasa los puntos marcados y vuelve a intentarlo.'}`;
-  save(); paint();
-};
-
-// Constancia
+// Resultado y constancia
+const lista = () => sum() >= META && ok4('proteccion');
+const pri = () => IDS.reduce((n, i) => n + (st.first[i] || 0) * VAL(i), 0);
 function certText() {
-  const n = IDS.filter(i => st.done[i]).length;
-  return `Constancia de autoevaluación\nADN Evoforma Latam, ${st.mode === 're' ? 'reinducción' : 'inducción'}\nNombre: ${st.txt.nombre || ''}\nÁrea: ${st.txt.area || ''}\nEstaciones completas: ${n} de ${IDS.length}\nProtección y tareas de alto riesgo: ${st.exam.n} de 10, ${st.exam.d}\nCompromiso: ${st.txt.compromiso || ''}`;
+  return `Constancia de autoevaluación\nADN Evoforma Latam, ${st.mode === 're' ? 'reinducción' : 'inducción'}\nNombre: ${st.txt.nombre || ''}\nÁrea: ${st.txt.area || ''}\nFecha: ${st.fecha}\nPuntaje: ${sum()} de 100 (primer intento: ${pri()})\n${IDS.map(i => `- ${NOM[i]}: ${pts(i)} de ${5 * VAL(i)}`).join('\n')}\nCompromiso: ${st.txt.compromiso || ''}`;
 }
 function cert() {
-  const c = $('#constancia'), t = st.txt;
-  if (!st.exam || st.exam.n < 8) { c.innerHTML = '<h3>Tu constancia</h3><p>Aparecerá aquí cuando apruebes la evaluación.</p>'; return; }
-  c.innerHTML = `<h3>Constancia de autoevaluación</h3><p class="who">${esc(t.nombre || 'Escribe tu nombre arriba')}</p><p>${t.area ? 'Área: ' + esc(t.area) + '. ' : ''}Protección personal y tareas de alto riesgo: <b>${st.exam.n} de 10</b>, ${st.exam.d}. Estaciones completas: ${IDS.filter(i => st.done[i]).length} de ${IDS.length}.</p>${t.compromiso ? `<p><b>Desde mañana voy a:</b> ${esc(t.compromiso)}</p>` : ''}${t.espera ? `<p>Hoy te espera <b>${esc(t.espera)}</b>. Cuídate para volver.</p>` : ''}<p class="note">No reemplaza las certificaciones, permisos ni entrenamientos que la ley exige para ejecutar tareas de alto riesgo, como el trabajo en alturas.</p><p style="margin-top:16px"><button type="button" id="copiar">Copiar para enviar a Gestión Humana</button></p>`;
+  const c = $('#constancia'), t = st.txt, n = sum();
+  $('#total').textContent = n;
+  if (!lista()) { c.innerHTML = `<h3>Tu constancia</h3><p>${n >= META ? 'Ya tienes el puntaje. Te falta completar la capacitación de protección y alto riesgo.' : `La obtienes con ${META} puntos y la capacitación de protección completa. Te faltan ${META - n} puntos.`}</p>`; return; }
+  c.innerHTML = `<h3>Constancia de autoevaluación</h3><p class="who">${esc(t.nombre || 'Escribe tu nombre arriba')}</p><p>${t.area ? 'Área: ' + esc(t.area) + '. ' : ''}<b>${n} de 100 puntos</b>, ${esc(st.fecha)}. En el primer intento de cada estación: ${pri()}.</p>${t.compromiso ? `<p><b>Desde mañana voy a:</b> ${esc(t.compromiso)}</p>` : ''}${t.espera ? `<p>Hoy te espera <b>${esc(t.espera)}</b>. Cuídate para volver.</p>` : ''}<p class="note">No reemplaza las certificaciones, permisos ni entrenamientos que la ley exige para ejecutar tareas de alto riesgo, como el trabajo en alturas.</p><p style="margin-top:16px"><button type="button" id="copiar">Copiar para enviar a Gestión Humana</button></p>`;
   $('#copiar').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(certText()); b.textContent = 'Copiada'; } catch (x) { b.insertAdjacentHTML('afterend', `<textarea rows="8" id="ctexto" aria-label="Texto de la constancia" style="margin-top:12px">${esc(certText())}</textarea>`); b.remove(); $('#ctexto').select(); } };
 }
 
 // Ruta y avance
-function target(i) { return st.mode === 're' ? (i === 'proteccion' ? '#evaluacion' : '#check-' + i) : '#' + i; }
+function target(i) { return st.mode === 're' ? '#check-' + i : '#' + i; }
+const NOM = Object.fromEntries([...document.querySelectorAll('.stations a[data-id]')].map(a => [a.dataset.id, a.querySelector('b').textContent]));
 function paint() {
-  const n = IDS.filter(i => st.done[i]).length, re = st.mode === 're';
-  $('#barra').style.width = n / IDS.length * 100 + '%';
+  const n = IDS.filter(ok4).length, re = st.mode === 're', p = sum();
+  $('#barra').style.width = p + '%'; $('#suma').textContent = p;
   $('#avance').textContent = n === IDS.length ? 'Completaste las 11 estaciones' : `${n} de ${IDS.length} estaciones completas`;
-  $('#modeText').textContent = re ? 'Ya conoces la casa: responde primero las preguntas de cada estación. Si fallas alguna, repasa solo esa parte.' : 'Recorre cada estación en orden y responde las preguntas del cierre para completarla.';
-  for (const li of document.querySelectorAll('.stations li')) { li.classList.toggle('done', !!st.done[li.dataset.st]); li.firstChild.setAttribute('href', target(li.dataset.st)); }
+  $('#modeText').textContent = re ? 'Ya conoces la casa: responde primero las cinco preguntas de cada estación. Si no llegas a cuatro correctas, repasa solo esa parte.' : 'Recorre cada estación en orden y responde sus cinco preguntas para sumar puntos.';
+  for (const li of document.querySelectorAll('.stations li[data-st]')) { const i = li.dataset.st, a = li.firstChild; li.classList.toggle('seen', !!st.seen[i]); li.classList.toggle('done', ok4(i)); a.setAttribute('href', target(i)); a.querySelector('em').textContent = `${pts(i)} de ${5 * VAL(i)} puntos`; }
   for (const a of document.querySelectorAll('[data-next]')) a.setAttribute('href', target(a.dataset.next));
-  for (const a of document.querySelectorAll('[data-nav]')) a.classList.toggle('done', !!st.done[a.dataset.nav]);
+  for (const a of document.querySelectorAll('[data-nav]')) a.classList.toggle('done', ok4(a.dataset.nav));
   for (const b of document.querySelectorAll('.modes button')) b.setAttribute('aria-pressed', b.dataset.mode === st.mode);
   cert();
 }
-document.addEventListener('click', e => { const m = e.target.closest('[data-mode]'); if (m) { st.mode = m.dataset.mode; save(); paint(); } });
+document.addEventListener('click', e => { const m = e.target.closest('[data-mode]'); const c = e.target.closest('.stations a[data-id], [data-next], [data-nav]'); if (c) { st.seen[c.dataset.id || c.dataset.next || c.dataset.nav] = 1; save(); paint(); } if (m) { st.mode = m.dataset.mode; save(); paint(); } });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.type === 'radio') { st.ans[t.name] = +t.value; save(); if (t.name.startsWith('cl')) clasifica(+t.name.slice(2)); }
@@ -155,7 +175,7 @@ document.addEventListener('change', e => {
 });
 for (const id of ['espera', 'pienso', 'compromiso', 'nombre', 'area']) { const f = $('#' + id); f.value = st.txt[id] || ''; f.addEventListener('input', () => { st.txt[id] = f.value; save(); cert(); }); }
 let armed = 0;
-$('#reset').onclick = e => { if (!armed) { armed = 1; e.target.textContent = 'Toca otra vez para borrar'; setTimeout(() => { armed = 0; e.target.textContent = 'Borrar mi avance'; }, 4000); return; } try { localStorage.removeItem(KEY); } catch (x) {} location.reload(); };
+$('#reset').onclick = e => { if (!armed) { armed = 1; e.target.textContent = 'Toca otra vez para borrar'; setTimeout(() => { armed = 0; e.target.textContent = 'Borrar mi avance'; }, 4000); return; } try { localStorage.removeItem(KEY); localStorage.removeItem('adn-evoforma-v1'); } catch (x) {} location.reload(); };
 
 // Mapas y navegación
 const dlg = $('#visor');
