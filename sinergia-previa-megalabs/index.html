@@ -241,6 +241,22 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;bac
 .shout b{display:block;font:800 clamp(28px,7vw,40px)/1.05 "Barlow Condensed",sans-serif}
 .prof{display:grid;gap:12px}.prof dt{font-weight:700}.prof dd{margin:0;color:var(--soft)}
 .prof div{border-left:0}
+.pack .lead{margin:0}.bolso{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;background:var(--mint);border-radius:18px;padding:12px 16px}
+.bolso>img{width:88px;height:88px}.bolso .cnt2{margin:0;font-weight:700}.bolso .cnt2 b{font:800 30px/1 "Barlow Condensed",sans-serif;margin-right:4px}
+.bolso .track{display:block;height:10px;border-radius:5px;background:#fff;margin-top:8px;overflow:hidden}.bolso .track b{display:block;height:100%;background:var(--green);border-radius:5px;transition:width .4s}
+.bolso .dentro{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:30px}.bolso .dentro img{width:30px;height:30px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.kitg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:560px){.kitg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pz{position:relative;display:grid;justify-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 8px 12px;font-size:14px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer;min-height:132px;transition:background .25s,border-color .25s}
+.pz img{width:76px;height:76px;transition:transform .3s,opacity .3s}.pz[aria-pressed=true]{background:var(--mint);border-color:var(--green)}.pz[aria-pressed=true] img{opacity:.35;transform:scale(.8)}
+.pz[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px}
+.vuela{position:fixed;z-index:50;pointer-events:none;width:76px;height:76px}
+.btn.off{opacity:.55}
+#stage .kitimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .5s}#stage .kitlab{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:#04383ce6;color:#eafffb;border-radius:22px;padding:8px 18px;font-weight:700;white-space:nowrap}
+@keyframes fade{from{opacity:0}}
+@media(max-width:899px){#stage .kitlab{bottom:auto;top:12px;font-size:14px;padding:6px 14px}}
+#app.empaca #dolphin{opacity:0;transition:opacity .3s}
+.mal li label img{width:40px;height:40px;flex:none}
 .mal{display:grid;gap:14px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px}.mal h2{margin:0}.mal>p{margin:0}
 .mal .top{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}.mal svg{width:96px;display:block}.mal .fill{transition:height .45s,y .45s}
 .mal ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mal label{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 14px;border-radius:12px;background:var(--mint);font-weight:600;cursor:pointer}
@@ -351,7 +367,7 @@ let AV=[16,12,14,11,13,15,9,12,14,17,10,13,12,8,11]; /* ejemplo: respuestas por 
 
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vacio=()=>({autoriza:false,copia:false,p:0,correo:'',nombre:'',rol:'',marea:0,orden:[],area:-1,ind:-1,esp:-1,com:'',apr:0,res:null});
+const vacio=()=>({autoriza:false,copia:false,p:0,correo:'',nombre:'',rol:'',marea:0,orden:[],area:-1,ind:-1,esp:-1,com:'',apr:0,res:null,emp:false,kit:[]});
 let S=vacio(), forzar='', err='';
 const app=$('#app'), view=$('#view'), live=$('#live');
 const ink=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.2?'#03272c':'#fff'};
@@ -414,7 +430,7 @@ const oleaje=()=>{if(!raf)raf=requestAnimationFrame(ola)};
 const sal=(id,sel,txt,cls='opt')=>`<button type="button" class="${cls}" role="radio" aria-checked="${sel}" data-${id}>${txt}</button>`;
 const cortos=n=>n.replace(/^(El|La) /,'');
 const V=[
-()=>{const av=PUB?EST?.equipos:AV,n=PUB?EST?.total:AV.reduce((a,b)=>a+b,0);return `<div class="step">
+()=>{if(S.emp)return empaque();const av=PUB?EST?.equipos:AV,n=PUB?EST?.total:AV.reduce((a,b)=>a+b,0);return `<div class="step">
  <img class="logo" src="img/megalabs.svg" alt="Megalabs" width="190" height="40">
  <h1 tabindex="-1">Sinergia Previa</h1>
  <p>En el arrecife ninguna especie avanza sola. Cada visita, cada aprobación y cada conversación depende de que campo y oficina se muevan en la misma dirección. En 2027, la sinergia es nuestra forma de trabajar.</p>
@@ -456,12 +472,28 @@ const V=[
  ${maleta()}
  <button class="btn sec" data-ini>Volver al inicio</button></div>`}
 ];
+const KIT=['Pasaporte','Celular','Batería portátil y cable de carga','Cuaderno para tomar notas','Camiseta corporativa','Ropa fresca','Bloqueador','Medicamentos personales'];
+function empaque(){return `<div class="step pack"><h1 tabindex="-1">Antes de sumergirte, alista tu maleta</h1>
+ <p class="lead">Toca cada cosa para guardarla. Cuando estén las ${KIT.length}, cierra tu maleta y empieza a bajar.</p>
+ <div class="bolso"><img src="img/k-maleta.webp" alt=""><div><p class="cnt2" aria-live="polite"></p><i class="track"><b></b></i><div class="dentro" aria-hidden="true"></div></div></div>
+ <div class="kitg" role="group" aria-label="Cosas para empacar">${KIT.map((k,i)=>`<button type="button" class="pz" data-kit="${i}" aria-pressed="${S.kit.includes(i)}"><img src="img/k${i}.webp" alt="" draggable="false"><span>${k}</span></button>`).join('')}</div>
+ <p id="kerr" class="note" role="alert" hidden></p>
+ <div class="acts"><button class="btn sec" data-bienv>Volver</button><button class="btn" data-cierra>Cerrar mi maleta y bajar</button></div></div>`}
+function kitUI(){const n=S.kit.length,ok=n===KIT.length;if(!$('.pack'))return;
+ $('.cnt2').innerHTML=ok?'¡Maleta lista para sumergirte!':`<b>${n}</b> de ${KIT.length} en tu maleta`;$('.bolso .track b').style.width=n/KIT.length*100+'%';
+ $('.bolso .dentro').innerHTML=S.kit.map(i=>`<img src="img/k${i}.webp" alt="">`).join('');$('[data-cierra]').classList.toggle('off',!ok);
+ document.querySelectorAll('.pz').forEach(b=>b.setAttribute('aria-pressed',S.kit.includes(+b.dataset.kit)));
+ const st=$('#stage'),src=`img/kit-${ok?'listo':'abierto'}.webp`;if(st.querySelector('.kitimg')?.getAttribute('src')!==src)st.innerHTML=`<img class="kitimg" src="${src}" alt=""><p class="kitlab">${ok?'¡Lista para el arrecife!':'Tu equipo de inmersión'}</p>`}
+function guarda(b){const i=+b.dataset.kit,dentro=S.kit.includes(i);S.kit=dentro?S.kit.filter(x=>x!==i):[...S.kit,i];
+ if(!dentro&&!calm){const a=b.querySelector('img').getBoundingClientRect(),z=$('.bolso>img').getBoundingClientRect(),f=document.createElement('img');f.src=`img/k${i}.webp`;f.className='vuela';f.style.left=a.left+'px';f.style.top=a.top+'px';document.body.append(f);
+  f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(z.left-a.left)*.5}px,${(z.top-a.top)*.5-60}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${z.left-a.left}px,${z.top-a.top}px) scale(.35)`,opacity:.2}],{duration:620,easing:'ease-in'}).onfinish=()=>f.remove()}
+ $('#kerr').hidden=true;kitUI();foto()}
 const MAL=['Pasaporte','Celular','Batería portátil y cable de carga','Cuaderno para tomar notas','Camiseta corporativa','Ropa fresca','Bloqueador','Medicamentos personales'];
 let mal=[];try{mal=JSON.parse(localStorage.getItem('sinergia-maleta'))||[]}catch{}
 function maleta(){const n=mal.length,h=Math.round(n/MAL.length*62);
  return `<section class="mal" aria-labelledby="mal-t"><div class="top"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="34" y="8" width="28" height="16" rx="6" fill="none" stroke="#053b3a" stroke-width="5"/><rect x="10" y="22" width="76" height="66" rx="12" fill="#fff" stroke="#053b3a" stroke-width="5"/><rect class="fill" x="13" y="${85-h}" width="70" height="${h}" rx="9" fill="var(--team,#00795c)"/><rect x="10" y="22" width="76" height="66" rx="12" fill="none" stroke="#053b3a" stroke-width="5"/><path d="M30 24v62M66 24v62" stroke="#053b3a" stroke-width="4" opacity=".35"/></svg>
  <div><h2 id="mal-t">Alista tu equipo de inmersión</h2><p>Ve empacando tu maleta para sumergirte en Salinitas el 2 de febrero. Marca cada cosa cuando ya la tengas.</p></div></div>
- <ul>${MAL.map((m,i)=>`<li><label><input type="checkbox" data-mal="${i}" ${mal.includes(i)?'checked':''}><span>${m}</span></label></li>`).join('')}</ul>
+ <ul>${MAL.map((m,i)=>`<li><label><input type="checkbox" data-mal="${i}" ${mal.includes(i)?'checked':''}><img src="img/k${i}.webp" alt=""><span>${m}</span></label></li>`).join('')}</ul>
  <p class="cuenta ${n===MAL.length?'lista':''}" aria-live="polite">${n===MAL.length?'¡Tu maleta está lista para sumergirte!':`Llevas ${n} de ${MAL.length} en tu maleta.`}</p></section>`}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.mal===undefined)return;const i=+t.dataset.mal;mal=t.checked?[...new Set([...mal,i])]:mal.filter(x=>x!==i);try{localStorage.setItem('sinergia-maleta',JSON.stringify(mal))}catch{}
  const n=mal.length,h=Math.round(n/MAL.length*62),f=$('.mal .fill');if(f){f.setAttribute('y',85-h);f.setAttribute('height',h)}const c=$('.mal .cuenta');if(c){c.classList.toggle('lista',n===MAL.length);c.textContent=n===MAL.length?'¡Tu maleta está lista para sumergirte!':`Llevas ${n} de ${MAL.length} en tu maleta.`}});
@@ -495,10 +527,10 @@ function falta(p=S.p){
   return ''}
 function barra(){const b=$('#sig');if(!b)return;const f=falta();b.classList.toggle('off',!!f);if(!f&&err)err='';$('#err').textContent=err;$('#err').hidden=!err}
 function pinta(foco=true){
-  app.dataset.p=S.p;err='';
+  app.dataset.p=S.p;err='';app.classList.toggle('empaca',S.p===0&&S.emp);
   view.innerHTML=V[S.p]()+(S.p>0&&S.p<6?`<div class="bar"><p id="err" role="alert" hidden></p><div><button class="btn sec" id="atras">Atrás</button><button class="btn" id="sig">${BOT[S.p]}</button></div></div>`:'');
   $('#stage').innerHTML=S.p===5?esponja():S.p===6&&S.res?.equipo?`<div class="win pop"><img src="${T[S.res.equipo-1].img}" alt="${T[S.res.equipo-1].n}"></div>`:'';
-  arrecife(S.p===6?4:Math.max(0,S.p-2)); camara(); ({2:mareaUI,3:ordenUI,4:duoUI,5:comUI})[S.p]?.(); barra(); foto();
+  if(S.p===0&&S.emp)kitUI();arrecife(S.p===6?4:Math.max(0,S.p-2)); camara(); ({2:mareaUI,3:ordenUI,4:duoUI,5:comUI})[S.p]?.(); barra(); foto();
   if(foco){scrollTo(0,0);$('.step h1')?.focus({preventScroll:true})}
 }
 const estado=async()=>{if(!PUB)return;try{EST=await rpc('sinergia_estado');if(S.p===0&&!app.hidden)pinta(false)}catch{}};
@@ -522,7 +554,10 @@ let arr=null,noClick=0;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(b.id==='revbtn'){const t=$('#tools');t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden);$('#t-paso').value=S.p;return}
-  if('sig' in d)return ir(1);
+  if('sig' in d){S.emp=true;return pinta()}
+  if('bienv' in d){S.emp=false;return pinta()}
+  if(d.kit!==undefined)return guarda(b);
+  if('cierra' in d){if(S.kit.length<KIT.length){const k=$('#kerr');k.hidden=false;k.textContent=`Te falta guardar ${KIT.length-S.kit.length} ${KIT.length-S.kit.length===1?'cosa':'cosas'} en tu maleta.`;return}return ir(1)}
   if(b.id==='atras')return ir(S.p-1);
   if(b.id==='sig'){const f=falta();if(S.p===1){const x=marca('correo'),y=marca('nombre');if(x||y)$(x?'#correo':'#nombre').focus();$('.hd').classList.toggle('falta',!S.autoriza);if(!x&&!y&&S.rol&&!S.autoriza)$('.hd').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}if(f){err=f;return barra()}
     if(S.p===1){S.correo=S.correo.trim().toLowerCase();S.nombre=S.nombre.trim().replace(/\s+/g,' ');if(S.nombre===S.nombre.toLowerCase()||S.nombre===S.nombre.toUpperCase())S.nombre=S.nombre.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase()).replace(/ (De|Del|La|Las|Los|Y) /g,m=>m.toLowerCase())}
