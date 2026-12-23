@@ -54,7 +54,9 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .open .card{display:grid;animation:in .8s ease both}
 @keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
 .marco{width:min(100%,calc((100svh - 150px) * 9 / 16));justify-self:end;position:relative;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:cover}
+.marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:contain}
+.marco video:fullscreen{object-fit:contain!important;border-radius:0;width:100%;height:100%;aspect-ratio:auto;background:#000}
+.marco video:-webkit-full-screen{object-fit:contain!important;border-radius:0;width:100%;height:100%;aspect-ratio:auto;background:#000}
 .txt .logo{height:40px;width:auto}
 .txt h2{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:800;margin-top:22px}
 .txt h2 span{color:var(--mteal);display:block}
