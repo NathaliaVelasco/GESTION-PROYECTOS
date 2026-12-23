@@ -86,7 +86,7 @@ const NEC = [
 // Puntos: nueve estaciones de 10 (2 por pregunta) y dos de 5 (1 por pregunta) suman 100
 const VAL = i => i === 'marca' || i === 'zonas' ? 1 : 2, MIN = 4, META = 80;
 const KEY = 'adn-evoforma-v2', IDS = [...document.querySelectorAll('.stations a[data-id]')].map(a => a.dataset.id), $ = s => document.querySelector(s);
-let st = {mode: 'ind', best: {}, first: {}, seen: {}, ans: {}, txt: {}, fecha: ''};
+let st = {mode: 'ind', best: {}, first: {}, seen: {}, tal: {}, ans: {}, txt: {}, fecha: ''};
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || 'null') || {txt: (JSON.parse(localStorage.getItem('adn-evoforma-v1') || '{}').txt || {})}); } catch (e) {}
 const pts = i => (st.best[i] || 0) * VAL(i), sum = () => IDS.reduce((n, i) => n + pts(i), 0), ok4 = i => (st.best[i] || 0) >= MIN;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -176,6 +176,14 @@ document.addEventListener('change', e => {
 for (const id of ['espera', 'pienso', 'compromiso', 'nombre', 'area']) { const f = $('#' + id); f.value = st.txt[id] || ''; f.addEventListener('input', () => { st.txt[id] = f.value; save(); cert(); }); }
 let armed = 0;
 $('#reset').onclick = e => { if (!armed) { armed = 1; e.target.textContent = 'Toca otra vez para borrar'; setTimeout(() => { armed = 0; e.target.textContent = 'Borrar mi avance'; }, 4000); return; } try { localStorage.removeItem(KEY); localStorage.removeItem('adn-evoforma-v1'); } catch (x) {} location.reload(); };
+
+// Talentos y capacidades: cada pieza abre su ficha
+const POS = [...document.querySelectorAll('.poster')];
+const talPaint = () => { for (const p of POS) { const on = !!st.tal[p.dataset.tal]; p.classList.toggle('seen', on); p.querySelector('em').textContent = on ? 'Explorado ✓' : 'Ábrelo'; } const n = POS.filter(p => st.tal[p.dataset.tal]).length; $('#talN').textContent = n === POS.length ? '¡Exploraste las 14!' : `Has explorado ${n} de ${POS.length}.`; };
+const talOpen = id => { for (const d of document.querySelectorAll('dialog.tal[open]')) d.close(); const d = document.getElementById(id); d.showModal(); d.scrollTop = 0; st.tal[id] = 1; save(); talPaint(); };
+for (const p of POS) p.onclick = () => talOpen(p.dataset.tal);
+for (const d of document.querySelectorAll('dialog.tal')) d.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) talOpen(g.dataset.go); else if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+talPaint();
 
 // Mapas y navegación
 const dlg = $('#visor');
