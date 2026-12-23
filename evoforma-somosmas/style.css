@@ -127,4 +127,10 @@ main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content
 .s-proteccion>.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.s-proteccion>.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tar .tiles:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.tar .tiles:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.poster{background:linear-gradient(var(--c) 0 150px,#fff 150px);min-height:350px}.poster img{width:168px;height:168px;object-fit:contain;background:#fff;border-radius:50%;padding:18px;margin:0 0 10px;justify-self:center;transform:rotate(-3deg);transition:transform .2s}.poster:nth-child(even) img{transform:rotate(3deg)}.poster:hover img{transform:rotate(0) scale(1.07)}
+.tal header img{width:200px;height:200px;object-fit:contain;background:#fff;border-radius:50%;padding:22px;transform:rotate(-4deg);box-shadow:8px 8px 0 var(--c)}
+.gob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}.gob figure{margin:0;background:#fff;padding:20px 20px 24px;text-align:center;transform:rotate(-1.4deg);box-shadow:0 0 0 1px var(--line),9px 9px 0 var(--or)}.gob img{width:min(100%,400px);margin:auto}.gob figcaption{font:900 clamp(38px,4.6vw,60px)/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;color:var(--gr)}.gob figcaption span{display:block;font:600 16px/1.4 Montserrat,Arial,sans-serif;text-transform:none;margin-top:6px}
+.wall.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.gob{grid-template-columns:1fr}.gob img{width:260px}.poster{background:linear-gradient(var(--c) 0 104px,#fff 104px);min-height:290px}.poster img{width:120px;height:120px;padding:12px}.tal header img{width:132px;height:132px;padding:14px}.wall.w3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}
