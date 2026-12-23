@@ -92,7 +92,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 #app[data-p="2"] :is(.reef,#fish){display:none}
 #sponge{position:absolute;z-index:2;left:50%;top:52%;width:150px;height:118px;margin:-59px 0 0 -75px;padding:0;transition:transform .18s}
 #sponge svg{width:100%;height:100%;overflow:visible}
-#sponge img{position:absolute;left:50%;bottom:18%;width:92%;height:118%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
+#sponge img{position:absolute;left:50%;bottom:22%;width:64%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;border:4px solid #fff;transform:translateX(-50%);box-shadow:0 4px 14px #03272c55}
 #sponge span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;background:var(--abyss);color:#fff;font-size:13px;font-weight:600;border-radius:14px;padding:4px 12px;white-space:nowrap}
 .drop{position:absolute;width:12px;height:16px;border-radius:50% 50% 50% 50%/65% 65% 40% 40%;background:var(--aqua);z-index:2;animation:fall .8s ease-in forwards;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--dx),150px);opacity:0}}
@@ -217,7 +217,7 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;bac
 #paso-b .opt[aria-checked=true]{background:var(--mag);border-color:var(--mag)}
 .mons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mon{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;padding:10px}
-.mon img{width:100%;height:112px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
+.mon img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:12px}
 @media(min-width:900px){.mons{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cnt{text-align:right;font-size:14px;color:var(--soft)}
 </style>
@@ -523,7 +523,7 @@ function falta(p=S.p){
   if(p===2&&!S.marea)return 'Mueve el termómetro para marcar tu respuesta.';
   if(p===3&&S.orden.length<3)return `Te falta ordenar ${3-S.orden.length} ${S.orden.length===2?'prioridad':'prioridades'}.`;
   if(p===4&&S.area<0)return 'Elige el área aliada.';if(p===4&&S.ind<0)return 'Elige el indicador que moverían juntos.';
-  if(p===5&&S.esp<0)return 'Elige la esponja que quieres eliminar.';if(p===5&&S.com.trim().length<8)return 'Escribe tu compromiso en una frase corta.';
+  if(p===5&&S.esp<0)return 'Elige la esponja que quieres eliminar.';if(p===5&&S.com.trim().length<25)return `Tu compromiso necesita al menos 25 caracteres. Te faltan ${25-S.com.trim().length}.`;
   return ''}
 function barra(){const b=$('#sig');if(!b)return;const f=falta();b.classList.toggle('off',!!f);if(!f&&err)err='';$('#err').textContent=err;$('#err').hidden=!err}
 function pinta(foco=true){
@@ -546,7 +546,7 @@ function ordenUI(){
   $('#slots').innerHTML=[0,1,2].map(k=>{const i=S.orden[k];return `<div class="slot" data-slot="${k}"><em>${k+1}.ª</em>${i===undefined?`<div class="hole">${['Tu prioridad más urgente','La segunda','La tercera'][k]}</div>`:`<div class="card" data-f="${i}"><button class="go" aria-label="Quitar ${F[i][0]} de tus prioridades">${tx(i)}</button>${k?`<button class="up" data-up="${k}" aria-label="Subir ${F[i][0]}">↑</button>`:'<span></span>'}<span class="grip">${GR}</span></div>`}</div>`}).join('');
   $('#pool').innerHTML=F.map((_,i)=>S.orden.includes(i)?'':`<div class="card" data-f="${i}"><button class="go">${tx(i)}</button><span class="grip">${GR}</span></div>`).join('');barra();foto()}
 function duoUI(){$('#duo').innerHTML=`<div class="${S.area<0?'':'on'}">${S.area<0?'Área aliada':AR[S.area]}</div><div class="${S.ind<0?'':'on'}">${S.ind<0?'Indicador':IN[S.ind][1]}</div>`}
-function comUI(){$('#cnt').textContent=`${S.com.length} de 140`}
+function comUI(){const n=S.com.trim().length;$('#cnt').textContent=n<25?`${S.com.length} de 140 · mínimo 25`:`${S.com.length} de 140`}
 function esponja(){const k=S.apr;return `<button id="sponge" style="transform:scale(${1-k*.09},${1-k*.2})" aria-label="Exprimir la esponja"><svg viewBox="0 0 150 118"><path d="M18 22C30 4 58 12 78 8s46-6 56 14 12 44 4 66-34 24-58 22-48 8-62-12S4 44 18 22Z" fill="#c9a51a"/><path d="M16 18C28 2 58 8 78 4s46-4 54 14 12 42 4 62-34 22-56 20-48 8-60-10S4 38 16 18Z" fill="#f0de2b"/><g fill="#b98f12"><ellipse cx="40" cy="32" rx="9" ry="7"/><ellipse cx="76" cy="24" rx="6" ry="5"/><ellipse cx="108" cy="34" rx="10" ry="8"/><ellipse cx="60" cy="56" rx="11" ry="8"/><ellipse cx="94" cy="62" rx="7" ry="6"/><ellipse cx="30" cy="70" rx="7" ry="6"/><ellipse cx="120" cy="66" rx="6" ry="7"/><ellipse cx="76" cy="84" rx="8" ry="6"/><ellipse cx="46" cy="86" rx="5" ry="4"/><ellipse cx="106" cy="84" rx="5" ry="4"/></g></svg>${S.esp>=0&&k<3?`<img src="img/e${S.esp}.webp" alt="">`:''}<span style="transform:translateX(-50%) scale(${1/(1-k*.09)},${1/(1-k*.2)});transform-origin:top">${k>2?'¡Espacio para lo nuevo!':S.esp<0?'Elige tu esponja':'Presiona y exprímela'}</span></button>`}
 
 /* ============ EVENTOS ============ */
