@@ -125,5 +125,6 @@ dialog.tal{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-ra
 @media(max-width:600px){.tarhead{grid-template-columns:1fr}.tiles figure{grid-template-rows:140px auto}.tiles img{height:140px}}
 main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content:stretch}
 .s-proteccion>.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.s-proteccion>.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tar .tiles:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.tar .tiles:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}
