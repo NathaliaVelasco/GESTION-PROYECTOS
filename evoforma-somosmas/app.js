@@ -10,7 +10,7 @@ esencia: [
 marca: [
  ['¿Con qué arquetipo nos identificamos como marca?', ['Explorador', 'Cuidador', 'Gobernante'], 2, 'El gobernante o líder representa marcas fuertes, estables, dominantes y estructuradas.'],
  ['Un cliente llama alterado por un cambio de último minuto en el montaje. ¿Qué respuesta refleja nuestra marca?', ['Explicarle que ya es tarde y cerrar la conversación', 'Asumir la situación y resolver con asertividad', 'Prometerle cualquier cosa para que quede tranquilo'], 1, 'Somos una marca capaz de asumir el caos y resolver con asertividad.'],
- ["¿Cómo es la voz con la que nos comunicamos?", ["Sofisticada, fuerte y confiada", "Neutral, técnica y distante", "Divertida, informal y espontánea"], 0, "Actuamos con un sentido natural de autoridad, basado en nuestra trayectoria."],
+ ["¿Cómo es la voz con la que nos comunicamos?", ["Sofisticada, fuerte y confiada", "Neutral, técnica y distante", "Divertida, informal y espontánea"], 0, "Actuamos con un sentido natural de autoridad, basado en nuestra trayectoria y experiencia."],
  ["¿Quién creó la teoría de los arquetipos?", ["Craig Nathanson", "Pilar Jericó", "Carl Jung"], 2, "Fue un psicoanalista de origen suizo. Hoy su teoría ayuda a construir la imagen de las marcas."],
  ["¿Qué actitud se espera del equipo para representar la marca?", ["Competencia interna y rapidez", "Liderazgo, corresponsabilidad y escucha activa", "Discreción y distancia con el cliente"], 1, "También transparencia en la información, calidez y amabilidad."]],
 talento: [
@@ -33,7 +33,7 @@ celula: [
  ["¿Qué sucede en Equilibrio, dentro de la ruta Financiera?", ["Se contrata al proveedor", "Se paga según el flujo de caja", "Se compara lo proyectado con lo ejecutado"], 2, "Es el postcosteo o cierre de proyecto."]],
 liderazgo: [
  ['¿Cuáles son las tres habilidades del liderazgo humanista?', ['Ordenar, medir y corregir', 'Dirigir, gestionar y entrenar', 'Planear, delegar y evaluar'], 1, 'El líder humanista debe tener las tres.'],
- ['¿Cómo se comprueba que existe un liderazgo humanista?', ['Los seguidores pueden liderarse a sí mismos', 'El líder conoce cada detalle del trabajo', 'El equipo compite por el mejor resultado'], 0, 'Entrenar permite la auto orientación y la independencia.'],
+ ['¿Cómo se comprueba que existe un liderazgo humanista?', ['Los seguidores pueden liderarse a sí mismos', 'El líder conoce cada detalle del trabajo', 'El equipo compite por el mejor resultado'], 0, 'Entrenar permite la autoorientación y la independencia.'],
  ["¿Por dónde comienza el liderazgo humanista?", ["Por el conocimiento de los clientes", "Por el control de los resultados", "Por el conocimiento de uno mismo"], 2, "Para liderar bien a los demás, primero hay que saber liderarse."],
  ["¿Qué significa ser un pensador del sistema?", ["Comprender cómo mis acciones afectan a los demás", "Dominar los programas de la empresa", "Diseñar procesos cada vez más complejos"], 0, "Cada acción puede tener consecuencias imprevistas para muchas personas."],
  ["¿Cómo se entienden las promociones en Evoforma?", ["Como una competencia entre compañeros", "Como un paso natural en la trayectoria profesional", "Como un premio que se sortea cada año"], 1, "Buscan la colaboración y se dan al cumplir estándares o alcanzar logros."]],
@@ -51,7 +51,7 @@ convivencia: [
  ["¿Contra qué ayuda a proteger el comité?", ["Contra los riesgos eléctricos", "Contra los accidentes en montaje", "Contra los riesgos psicosociales, como el estrés y el acoso laboral"], 2, "De los riesgos del ambiente de trabajo se ocupa el COPASST."]],
 sst: [
  ['Una caja cae a tu lado. No hiere a nadie ni daña nada. ¿Qué ocurrió?', ['Un incidente de trabajo', 'Un accidente de trabajo', 'Nada que deba reportar'], 0, 'Tiene las mismas causas que un accidente, por eso se comunica siempre.'],
- ['Un compañero se lesiona trabajando. ¿Qué haces primero?', ['Esperar a que termine la jornada', 'Informar de inmediato al jefe, a Salud Ocupacional o al COPASST', 'Llevarlo a casa para que descanse'], 1, 'Después, la persona encargada de SST llama a la ARL y se coordina el traslado a la IPS.'],
+ ['Un compañero se lesiona trabajando. ¿Qué haces primero?', ['Esperar a que termine la jornada', 'Informar de inmediato al jefe, al área de SST o al COPASST', 'Llevarlo a casa para que descanse'], 1, 'Después, la persona encargada de SST llama a la ARL y se coordina el traslado a la IPS.'],
  ["Un cable suelto en el piso es:", ["Un riesgo", "Una enfermedad laboral", "Un peligro"], 2, "Es la fuente con potencial de daño. El riesgo es la probabilidad de que alguien se lesione."],
  ["¿Qué hace el COPASST?", ["Atiende las quejas de acoso laboral", "Promueve la prevención y el control de factores de riesgo", "Calcula la nómina y los descuentos"], 1, "Es el Comité Paritario de Seguridad y Salud en el Trabajo."],
  ["¿Cuál de estos es un peligro biomecánico?", ["La manipulación manual de cargas", "El ruido continuo", "Los gases y vapores"], 0, "También la postura, el esfuerzo y el movimiento repetitivo."]],
@@ -78,7 +78,7 @@ const CASOS = [
  ['Ajustas luminarias desde una plataforma elevadora.', 0, 'La plataforma también es trabajo en alturas.'],
  ['Revisas un tablero eléctrico que sigue conectado.', 2, 'Hay corriente activa.'],
  ['Limpias rodillos con un solvente industrial.', 3, 'Hay exposición a una sustancia química.']];
-const EPP = [['casco','Casco'],['tapaoidos','Tapa oídos'],['guantes','Guantes'],['botas','Botas'],['tapabocas','Tapabocas'],['copa','Protector en copa'],['monogafas','Monogafas'],['arnes','Arnés']];
+const EPP = [['casco','Casco'],['tapaoidos','Tapaoídos'],['guantes','Guantes'],['botas','Botas'],['tapabocas','Tapabocas'],['copa','Protector en copa'],['monogafas','Monogafas'],['arnes','Arnés']];
 const NEC = [
  ['Montas la cabecera de un stand a 4 metros, sobre un andamio.', ['casco','arnes','botas','guantes'], 'Antes de subir se revisan el arnés, los anclajes y el andamio.'],
  ['Pules la soldadura de una estructura metálica en el taller.', ['monogafas','oido','tapabocas','guantes','botas'], 'Según la tarea, la matriz de EPP puede exigir además careta y ropa de protección.'],
@@ -124,7 +124,7 @@ function clasifica(i) {
   const c = CASOS[i], ok = a === c[1];
   say('cl' + i, ok, ok ? 'Correcto. ' + c[2] : 'Todavía no. Vuelve a mirar qué puede causar el daño.');
   const n = CASOS.filter((c, k) => st.ans['cl' + k] === c[1]).length;
-  $('#r-cl').textContent = `${n} de ${CASOS.length} situaciones bien clasificadas`;
+  $('#r-cl').textContent = `Situaciones bien clasificadas: ${n} de ${CASOS.length}`;
 }
 CASOS.forEach((c, i) => clasifica(i));
 
@@ -148,7 +148,7 @@ function certText() {
 function cert() {
   const c = $('#constancia'), t = st.txt, n = sum();
   $('#total').textContent = n;
-  if (!lista()) { c.innerHTML = `<h3>Tu constancia</h3><p>${n >= META ? 'Ya tienes el puntaje. Te falta completar la capacitación de protección y alto riesgo.' : `La obtienes con ${META} puntos y la capacitación de protección completa. Te faltan ${META - n} puntos.`}</p>`; return; }
+  if (!lista()) { c.innerHTML = `<h3>Tu constancia</h3><p>${n >= META ? 'Ya tienes el puntaje. Te falta completar la capacitación de protección y alto riesgo.' : `La obtienes con ${META} puntos y la capacitación de protección completa. ${META - n === 1 ? 'Te falta 1 punto' : `Te faltan ${META - n} puntos`}.`}</p>`; return; }
   c.innerHTML = `<h3>Constancia de autoevaluación</h3><p class="who">${esc(t.nombre || 'Escribe tu nombre arriba')}</p><p>${t.area ? 'Área: ' + esc(t.area) + '. ' : ''}<b>${n} de 100 puntos</b>, ${esc(st.fecha)}. En el primer intento de cada estación: ${pri()}.</p>${t.compromiso ? `<p><b>Desde mañana voy a:</b> ${esc(t.compromiso)}</p>` : ''}${t.espera ? `<p>Hoy te espera <b>${esc(t.espera)}</b>. Cuídate para volver.</p>` : ''}<p class="note">No reemplaza las certificaciones, permisos ni entrenamientos que la ley exige para ejecutar tareas de alto riesgo, como el trabajo en alturas.</p><p style="margin-top:16px"><button type="button" id="copiar">Copiar para enviar a Gestión Humana</button></p>`;
   $('#copiar').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(certText()); b.textContent = 'Copiada'; } catch (x) { b.insertAdjacentHTML('afterend', `<textarea rows="8" id="ctexto" aria-label="Texto de la constancia" style="margin-top:12px">${esc(certText())}</textarea>`); b.remove(); $('#ctexto').select(); } };
 }

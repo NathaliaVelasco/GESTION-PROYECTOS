@@ -147,4 +147,6 @@ main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content
 .frase{margin:40px 0 48px;position:relative}.frase img{width:100%;border-radius:6px}.frase figcaption{position:relative;z-index:1;background:var(--or);color:#fff;font:900 clamp(26px,3.5vw,46px)/1.02 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;text-wrap:balance;padding:24px 30px 26px;width:min(92%,900px);margin:-64px auto 0;transform:rotate(-1deg)}
 @media(max-width:600px){.frase img{aspect-ratio:4/3;object-fit:cover}.frase figcaption{margin-top:-28px;padding:18px 20px}}
 
+.hint2{margin:10px 0 28px;font-size:16px}
+
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}
