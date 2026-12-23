@@ -2,7 +2,7 @@
 const T=[["El Delfín del Pacífico", "#00897B"], ["El Coral Guardián", "#E4572E"], ["La Mantarraya", "#1F3A68"], ["El Pez Cirujano", "#2F80ED"], ["El Faro del Arrecife", "#F2C14E"], ["La Estrella de Mar", "#8E44AD"], ["El Pulpo del Pacífico", "#D6246E"], ["El Pez Vela", "#3F51B5"], ["El Caballito de Mar", "#F29CB7"], ["El Pez Payaso", "#F57C00"], ["La Tortuga Carey", "#6D4C41"], ["La Anémona", "#9CCC65"], ["El Halcón Marino", "#26C6DA"], ["El Nautilus", "#C8A27A"], ["La Perla del Pacífico", "#B8C5D6"]].map((t,i)=>({id:i+1,n:t[0],c:t[1]}));
 const F=[
 ['Ciencia','Dominar la ciencia de cada molécula','Capacitación médica previa de alto nivel'],
-['Mensaje','Argumentos claros para cada perfil (médico, dermo, farmacia)','Estrategia y mensajes por perfil listos antes del lanzamiento'],
+['Mensaje','Argumentos claros para cada perfil (médico, dermo, farmacia, consumidor final)','Estrategia y mensajes por perfil, incluido el consumidor final, listos antes del lanzamiento'],
 ['Material','Muestra médica y material promocional a tiempo','Aprobaciones de Compliance y material en tiempo récord'],
 ['Disponibilidad','Producto disponible y rotando en farmacia','Stock garantizado y distribución ágil'],
 ['Datos y digital','Herramientas digitales de impacto para la visita','Datos de DDD y rotación compartidos con campo'],
