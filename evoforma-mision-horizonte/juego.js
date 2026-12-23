@@ -4,12 +4,13 @@ const K = window.CONTENIDO, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MED = ['Confianza y Personas', 'Resultados e Innovación', 'Sostenibilidad y Futuro'];
 const JUEGO = { laberinto: 'Laberinto', colorear: 'Colorear', rompecabezas: 'Rompecabezas', cierre: 'Cierre' };
-const nuevo = () => ({ v: 1, at: 0, m: [50, 50, 50], hecho: {}, pintura: {}, votos: {} });
+const nuevo = () => ({ v: 1, at: 0, m: [50, 50, 50], hecho: {}, pintura: {}, votos: {}, pasos: {} });
 const limpio = d => { // lo guardado se valida antes de usarlo
   const s = nuevo(); if (!d || d.v !== 1) return s;
   s.at = +d.at || 0; s.m = [0, 1, 2].map(i => Math.min(100, Math.max(0, +(d.m || [])[i] || 0)));
   for (const k in d.hecho || {}) if (/^[0-7]-[0-4]$/.test(k)) s.hecho[k] = { n: +d.hecho[k].n || 0, msg: String(d.hecho[k].msg || '').slice(0, 140) };
   for (const w of [2, 3]) for (const z in (d.pintura || {})[w] || {}) (s.pintura[w] ??= {})[+z] = (+d.pintura[w][z] || 0) % 6;
+  for (const n of [1, 2, 3, 4]) if (d.pasos?.[n]) s.pasos[n] = 1;
   for (const p in d.votos || {}) if (K.piezas[p]) s.votos[p] = +d.votos[p] || 0;
   return s;
 };
@@ -38,7 +39,7 @@ const abrir = (html, libre) => { dlg.dataset.libre = libre ? '1' : ''; $('dg').i
 const boton = (txt, fn) => { const b = document.createElement('button'); b.className = 'pri'; b.textContent = txt; b.style.marginTop = '14px'; b.onclick = fn; $('dg').append(b); b.focus(); };
 const capsula = (p, fin, txt = 'Seguir') => {
   const x = K.piezas[p];
-  abrir(`<div class="cap">${ico(p)}<div><h3>${x.n}</h3><p style="font-weight:700;color:var(--txo)">${x.lema}</p><p>${x.def}</p></div></div><div class="aviso">${x.regla}</div>`, !fin);
+  abrir(`<div class="cap">${ico(p)}<div><span class="mut">${x.g === 'talento' ? 'Talento personal' : 'Capacidad colectiva'}</span><h3>${x.n}</h3><p style="font-weight:700;color:var(--txo)">${x.lema}</p><p>${x.def}</p></div></div><div class="aviso">${x.regla}</div>`, !fin);
   boton(fin ? txt : 'Cerrar', () => { dlg.close(); fin && fin(); });
 };
 
@@ -50,9 +51,9 @@ const anillo = (sel) => {
   const G = g => Object.keys(K.piezas).filter(p => K.piezas[p].g === g);
   const aro = (ps, r0, r1, ti) => ps.map((p, i) => {
     const n = ps.length, a = -Math.PI / 2 + i * 2 * Math.PI / n, b = a + 2 * Math.PI / n, m = (a + b) / 2, r = (r0 + r1) / 2, l = luz(p), [x, y] = pt(r, m).split(' ');
-    return `<g class="pz" data-p="${p}" tabindex="0" role="button" aria-label="${K.piezas[p].n}, jugada por ${l} de 5 grupos"><path d="${sector(r0, r1, a, b)}" fill="${sel === p ? '#111' : l ? ti[l > 2 ? 1 : 0] : '#fff'}" stroke="#d9dfe2" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${ti[2] + 4}" fill="#fff"/><image href="img/${p}.webp" x="${x - ti[2] * .75}" y="${y - ti[2] * .75}" width="${ti[2] * 1.5}" height="${ti[2] * 1.5}"/></g>`;
+    return `<g class="pz" data-p="${p}" tabindex="0" role="button" aria-label="${K.piezas[p].n}, jugada por ${l} de 5 grupos"><path d="${sector(r0, r1, a, b)}" fill="${sel === p ? '#111' : l ? ti[l > 2 ? 1 : 0] : ti[3]}" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${ti[2] + 4}" fill="#fff"/><image href="img/${p}.webp" x="${x - ti[2] * .75}" y="${y - ti[2] * .75}" width="${ti[2] * 1.5}" height="${ti[2] * 1.5}"/></g>`;
   }).join('');
-  return `<circle cx="300" cy="300" r="296" fill="#fff"/>${aro(G('talento'), 192, 286, ['#ffb27a', '#ff6a00', 41])}${aro(G('capacidad'), 78, 188, ['#b9cad1', '#78909a', 41])}<circle cx="300" cy="300" r="72" fill="#ff5a00"/><path d="M300 268v64M268 300h64" stroke="#fff" stroke-width="17" stroke-linecap="round"/>`;
+  return `<circle cx="300" cy="300" r="296" fill="#fff"/>${aro(G('talento'), 192, 286, ['#ffa35c', '#ff6a00', 41, '#ffe6d2'])}${aro(G('capacidad'), 78, 188, ['#a5bdc5', '#6b8790', 41, '#e2eaed'])}<circle cx="300" cy="300" r="72" fill="#ff5a00"/><path d="M300 268v64M268 300h64" stroke="#fff" stroke-width="17" stroke-linecap="round"/>`;
 };
 const tocar = (el, sel, fn) => { const f = e => { const t = e.target.closest(sel); if (t && el.contains(t)) { if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); } fn(t); } }; el.onclick = f; el.onkeydown = f; };
 
@@ -106,20 +107,31 @@ const siguiente = () => { for (let w = 0; w < 8; w++) for (let d = 0; d < 5; d++
 const inicio = () => {
   $('inicio').hidden = false; $('sesion').hidden = true;
   $('anillo').innerHTML = anillo(); $('medsInicio').innerHTML = meds();
-  const s = siguiente(); $('seguir').textContent = !s ? 'Volver a ver el cierre' : s[0] + s[1] ? `Continuar: semana ${s[0] + 1}, ${K.dias[s[1]].toLowerCase()}` : 'Jugar la primera sesión';
+  const s = siguiente(), va = [1, 2, 3, 4].find(n => !S.pasos[n]) || 5, jugado = Object.keys(S.hecho).length;
+  $('seguir').textContent = va === 1 && !jugado ? 'Empezar la misión' : 'Continuar la misión';
+  document.querySelectorAll('.paso').forEach(e => {
+    const n = +e.dataset.n, ok = n < 5 ? S.pasos[n] : !s; e.classList.toggle('va', n === va); e.classList.toggle('ok', !!ok); e.querySelector('.num5').textContent = ok ? '✓' : n;
+    e.querySelector('.est').textContent = ok ? 'Hecho' : n === va ? 'Sigue este paso' : ''; e.querySelector('.acc').classList.toggle('pri', n === va);
+  });
+  $('jugar').textContent = !s ? 'Ver el cierre' : s[0] + s[1] ? `Seguir: nivel ${s[0] + 1}, ${K.dias[s[1]].toLowerCase()}` : 'Jugar el nivel 1';
   $('juegos').innerHTML = ['laberinto', 'colorear', 'rompecabezas'].map((j, i) => `<article class="jg">${mini[j]()}<div><h3>${JUEGO[j]}</h3><p>${TXT[j]}</p><button class="pri" data-ir="${[0, 2, 4][i]}-0">Probar este juego</button></div></article>`).join('');
-  $('tablero').innerHTML = K.semanas.map((x, w) => `<div class="sem"><b>${w + 1}</b><div><h3>${x.t}</h3><small>${JUEGO[x.juego]}${x.p.length ? ': ' + x.p.map(p => K.piezas[p].n).join(' y ') : ': toda la célula, medidores y compromisos'}</small></div><div class="dd">${K.dias.map((n, d) => `<button data-ir="${w}-${d}" class="${S.hecho[w + '-' + d] ? 'ok' : ''}" aria-label="Semana ${w + 1}, ${n}${S.hecho[w + '-' + d] ? ', jugada' : ''}">${n.slice(0, 3)}</button>`).join('')}</div></div>`).join('');
+  $('figJuego').innerHTML = mini.colorear();
+  $('tablero').innerHTML = K.semanas.map((x, w) => `<div class="sem"><b>${w + 1}</b><div><h3>${x.t}</h3><small>${JUEGO[x.juego]}${x.p.length ? ': ' + x.p.map(p => K.piezas[p].n).join(' y ') : ': toda la célula, medidores y compromisos'}</small></div><div class="dd">${K.dias.map((n, d) => `<button data-ir="${w}-${d}" class="${S.hecho[w + '-' + d] ? 'ok' : ''}" aria-label="Nivel ${w + 1}, ${n}${S.hecho[w + '-' + d] ? ', jugada' : ''}">${n}</button>`).join('')}</div></div>`).join('');
 };
 tocar($('anillo'), '.pz', t => capsula(t.dataset.p));
 $('inicio').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) empezar(...b.dataset.ir.split('-').map(Number)); });
 document.querySelectorAll('[data-vista]').forEach(b => { b.onclick = () => { location.hash = b.dataset.vista; }; });
-$('seguir').onclick = () => empezar(...(siguiente() || [7, 4]));
+$('jugar').onclick = () => empezar(...(siguiente() || [7, 4]));
+$('seguir').onclick = () => irPaso([1, 2, 3, 4].find(n => !S.pasos[n]) || 5);
+$('verAdn').addEventListener('click', () => { hecho(4); inicio(); });
 $('reinicio').onclick = () => { $('reinicioSi').hidden = !$('reinicioSi').hidden; };
 $('reinicioSi').onclick = () => { S = nuevo(); guardar(); $('reinicioSi').hidden = true; inicio(); scrollTo(0, 0); };
 
 /* SESIÓN */
 const PASOS = ['Relevo', 'Juego', 'Cosecha', 'Compromiso'];
 const empezar = (w, d) => { ses = { w, d, paso: 0, seg: 1200, pausa: false, g: null, com: [0, 0], msg: 0, m0: [...S.m] }; location.hash = `s${w + 1}-${d + 1}`; pintar(); };
+const hecho = n => { S.pasos[n] = 1; guardar(); };
+const irPaso = n => document.querySelector(`.paso[data-n="${n}"]`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 const irInicio = () => { ses = null; vista = null; if (dlg.open) dlg.close(); if (location.hash && location.hash !== '#inicio') location.hash = 'inicio'; inicio(); scrollTo(0, 0); };
 $('salir').onclick = irInicio;
 const reloj = () => { if (ses) { $('reloj').textContent = `${Math.floor(ses.seg / 60)}:${String(ses.seg % 60).padStart(2, '0')}`; $('reloj').setAttribute('aria-label', (ses.pausa ? 'Reanudar' : 'Pausar') + ' el reloj'); $('reloj').style.opacity = ses.pausa ? .5 : 1; } };
@@ -132,7 +144,7 @@ const sig = (txt, id = 'sig') => `<button class="pri" id="${id}" style="margin-t
 const pintar = () => {
   const { w, d } = ses, X = K.semanas[w];
   vista = null; $('inicio').hidden = true; $('sesion').hidden = false; $('reloj').hidden = $('pasos').hidden = false; reloj();
-  $('titulo').innerHTML = `${X.t}<small>Semana ${w + 1}, ${K.dias[d].toLowerCase()}</small>`;
+  $('titulo').innerHTML = `${X.t}<small>Nivel ${w + 1}, ${K.dias[d].toLowerCase()}</small>`;
   $('pasos').innerHTML = PASOS.map((p, i) => `<span class="${i <= ses.paso ? 'on' : ''}">${p}</span>`).join('');
   [relevo, jugar, cosecha, compromiso, fin][ses.paso]();
 };
@@ -306,7 +318,7 @@ const jCie = () => {
   const dibuja = () => {
     $('esc').innerHTML = `<div class="dos"><div><svg id="ani2" viewBox="0 0 600 600" style="width:100%;max-height:72vh;display:block" role="group" aria-label="La Gran Célula">${anillo(g.v.at(-1))}</svg></div>
     ${lado(`<h2>La Gran Célula</h2><p>${min >= 75 ? 'Los tres medidores pasaron la marca: misión cumplida.' : 'Aún hay medidores por debajo de la marca. ¿Cuál necesita más cuidado?'}</p><p><b style="font-size:30px;font-weight:800">${jug} de 35</b> sesiones jugadas<br><b style="font-size:30px;font-weight:800">${tot}</b> microrretos asumidos</p><div class="aviso">Cada equipo toca la pieza que más cambió en su forma de trabajar. ${g.v.length ? 'Eligieron: ' + g.v.map(p => K.piezas[p].n).join(', ') + '.' : ''}</div>${g.v.length ? sig('Pasar a la cosecha') : ''}`)}</div>
-    <div class="qs" style="align-items:start">${[2, 3].map(w => `<svg viewBox="0 0 900 520" style="width:100%;border:2px solid var(--line);background:#fff" role="img" aria-label="Mural de la semana ${w + 1}">${escena(w)}</svg>`).join('')}</div>`;
+    <div class="qs" style="align-items:start">${[2, 3].map(w => `<svg viewBox="0 0 900 520" style="width:100%;border:2px solid var(--line);background:#fff" role="img" aria-label="Mural del nivel ${w + 1}">${escena(w)}</svg>`).join('')}</div>`;
     tocar($('ani2'), '.pz', t => { if (g.v.length >= 4) return; const p = t.dataset.p; g.v.push(p); S.votos[p] = (S.votos[p] || 0) + 1; guardar(); dibuja(); });
     if (g.v.length) $('sig').onclick = avanzar;
   };
@@ -334,7 +346,7 @@ const compromiso = () => {
 };
 const fin = () => {
   const n = ses.d < 4 ? [ses.w, ses.d + 1] : ses.w < 7 ? [ses.w + 1, 0] : null, h = S.hecho[ses.w + '-' + ses.d];
-  $('esc').innerHTML = `<div class="dos"><div><h2>${n ? 'Proyecto entregado' : 'Misión cumplida'}</h2><p class="grande">«${esc(h.msg)}»</p><p>${h.n} ${h.n === 1 ? 'persona se lleva' : 'personas se llevan'} un microrreto. ${n ? `El siguiente grupo juega el ${K.dias[n[1]].toLowerCase()}${n[1] ? '' : ' de la próxima semana'}.` : 'Gracias por hacer visible lo que somos: más.'}</p>${sig('Volver al tablero')} ${n ? sig('Abrir la siguiente sesión', 'otra') : ''}</div>${lado(`<h3>Lo que cambió hoy</h3><p>${S.m.map((v, i) => `${MED[i].split(' ')[0]}: ${Math.round(ses.m0[i])} → ${Math.round(v)}`).join('<br>')}</p>`)}</div>`;
+  $('esc').innerHTML = `<div class="dos"><div><h2>${n ? 'Proyecto entregado' : 'Misión cumplida'}</h2><p class="grande">«${esc(h.msg)}»</p><p>${h.n} ${h.n === 1 ? 'persona se lleva' : 'personas se llevan'} un microrreto. ${n ? `Ahora lo recibe el ${K.dias[n[1]].toLowerCase()}${n[1] ? '' : `, en el nivel ${n[0] + 1}`}.` : 'Gracias por hacer visible lo que somos: más.'}</p>${sig('Volver al tablero')} ${n ? sig('Abrir la siguiente sesión', 'otra') : ''}</div>${lado(`<h3>Lo que cambió hoy</h3><p>${S.m.map((v, i) => `${MED[i].split(' ')[0]}: ${Math.round(ses.m0[i])} → ${Math.round(v)}`).join('<br>')}</p>`)}</div>`;
   $('sig').onclick = irInicio; if (n) { $('otra').style.cssText += ';background:transparent;color:inherit;border-color:var(--line)'; $('otra').onclick = () => { empezar(...n); scrollTo(0, 0); }; }
 };
 
@@ -352,7 +364,7 @@ const limpioDx = d => {
 };
 const locDx = f => { let o = {}; try { o = JSON.parse(localStorage.getItem('mision-diagnosticos')) || {}; if (f) { f(o); localStorage.setItem('mision-diagnosticos', JSON.stringify(o)); } } catch {} return o; };
 const M = {
-  $, K, esc, sig, rng, baraja, mem, irInicio: () => irInicio(),
+  $, K, esc, sig, rng, baraja, mem, irInicio: () => irInicio(), hecho, listoPaso: n => !!S.pasos[n], aPaso: n => { irInicio(); irPaso(n); },
   saberDe: r => Object.fromEntries(Object.keys(K.diagnostico.temas).map(t => { const q = K.diagnostico.saber.map((c, i) => [c, i]).filter(a => a[0].t === t); return [t, Math.round(q.filter(a => r.s[a[1]] === 0).length / q.length * 100)]; })),
   guardaDx: async (id, r) => { await listo; if (db) try { await db.doc('diag/' + id).set(JSON.parse(JSON.stringify(r))); locDx(o => { delete o[id]; }); return true; } catch {} locDx(o => { o[id] = r; }); return false; },
   leeDx: async () => { await listo; const o = locDx(); if (db) try { (await db.collection('diag').get()).docs.forEach(s => { o[s.id] = s.data(); }); } catch {} return Object.entries(o).map(([k, d]) => [k, limpioDx(d)]); },

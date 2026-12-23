@@ -10,7 +10,7 @@ window.CONTENIDO = {
     { id: "financiera", n: "Financiera", c: "#f58b4c" },
     { id: "gestion", n: "Gestión Humana", c: "#b4bcc1" }
   ],
-  dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+  dias: ["Grupo 1", "Grupo 2", "Grupo 3", "Grupo 4", "Grupo 5"],
 
   piezas: {
     colaboracion: { n: "Espíritu de colaboración", g: "talento", lema: "De trabajar juntos a cocrear", def: "Trabajar con otras personas para lograr un objetivo común o un beneficio mutuo.", regla: "Colaborar empieza antes de la urgencia: pide ayuda cuando todavía hay tiempo.", reto: "Pide ayuda en una tarea antes de que se vuelva urgente." },
@@ -29,6 +29,7 @@ window.CONTENIDO = {
     autodesarrollo: { n: "Autodesarrollo", g: "capacidad", lema: "El motor individual", def: "Crecer de forma autónoma, con metas claras, responsabilidad y actitud proactiva.", regla: "Tu crecimiento necesita una fecha, no solo una intención.", reto: "Anota tres fortalezas tuyas y pídele a un colega que agregue una." }
   },
 
+  /* Los ocho niveles del juego */
   semanas: [
     { juego: "laberinto", t: "Del brief al evento", p: ["etica", "sostenible"], q: ["¿En qué proyecto reciente tuvimos un atajo así de cerca?", "¿Qué nos habría ayudado a decirlo a tiempo?"] },
     { juego: "laberinto", t: "Cambio de planos", p: ["adaptabilidad", "fronteras"], q: ["¿Qué «no se puede» repetimos en nuestra célula?", "¿Qué cuidamos siempre, aunque todo cambie?"] },
@@ -36,11 +37,11 @@ window.CONTENIDO = {
     { juego: "colorear", t: "El stand", p: ["colaboracion", "servicio"], q: ["¿Qué célula nos salvó un proyecto y cómo lo hizo?", "¿Qué necesita de nosotros la célula que sigue en el proceso?"] },
     { juego: "rompecabezas", t: "La palabra justa", p: ["comunicacion", "delegar"], q: ["¿Qué frase de hoy usarías esta semana?", "¿Qué decisión podrías soltar?"] },
     { juego: "rompecabezas", t: "El evento antes del evento", p: ["planeacion", "tiempo"], q: ["¿Qué riesgo se nos repite en los montajes?", "¿Qué dejaríamos de hacer para tener una hora de foco?"] },
-    { juego: "rompecabezas", t: "Donde se nota la agencia", p: ["detalle", "autodesarrollo"], q: ["¿Qué error pequeño nos ha costado grande?", "¿Qué quieres aprender antes de junio?"] },
+    { juego: "rompecabezas", t: "Donde se nota la agencia", p: ["detalle", "autodesarrollo"], q: ["¿Qué error pequeño nos ha costado grande?", "¿Qué quieres aprender primero?"] },
     { juego: "cierre", t: "La Gran Célula", p: [], q: ["Antes pensaba que mi célula…", "Ahora pienso que mi célula…"] }
   ],
 
-  /* LABERINTO. Semana 1: un caso distinto por día. Semana 2: un caso por pieza, igual para los cinco grupos. */
+  /* LABERINTO. Nivel 1: un caso distinto por grupo. Nivel 2: un caso por pieza, igual para los cinco grupos. */
   dilemas: {
     etica: [
       { t: "El logo cambiado", x: "Ya se imprimió el fondo del stand y notas que el logo del cliente es la versión anterior. Nadie más lo ha visto. El montaje es mañana.", op: [
@@ -157,8 +158,8 @@ window.CONTENIDO = {
 
 /* ¿QUIÉN ES QUIÉN? x, y y r ubican cada cajón sobre la ilustración (img/celula.webp). */
 CONTENIDO.rostros = [
-  { id: "alejandro", n: "Alejandro Guevara", rol: "CEO & Founder", x: 415, y: 424, r: 132, ly: 240, pista: "Dirige las células que venden y las que imaginan.", para: "Dirige Comercial y Creatividad." },
-  { id: "andres", n: "Andrés Jiménez", rol: "CEO & Founder", x: 2161, y: 428, r: 132, ly: 240, pista: "Dirige las células que planean y las que construyen.", para: "Dirige Planeación y Producción." },
+  { id: "alejandro", n: "Alejandro Guevara", rol: "CEO & Founder", sub: "Comercial y Creatividad", x: 415, y: 424, r: 132, ly: 218, pista: "Dirige las células que venden y las que imaginan.", para: "Dirige Comercial y Creatividad." },
+  { id: "andres", n: "Andrés Jiménez", rol: "CEO & Founder", sub: "Planeación y Producción", x: 2161, y: 428, r: 132, ly: 218, pista: "Dirige las células que planean y las que construyen.", para: "Dirige Planeación y Producción." },
   { id: "giomar", n: "Giomar Uribe", rol: "Chief Operating Officer", x: 1287, y: 302, r: 98, lados: true, pista: "Conecta la operación con Financiera y Gestión Humana.", para: "Dirige Financiera y Gestión Humana + SST." },
   { id: "cristian", n: "Cristian Duarte", rol: "Líder de Gestión Humana", x: 513, y: 815, r: 99, ly: 944, pista: "Su célula cuida el ingreso, el bienestar y la seguridad de las personas.", para: "Su célula acompaña ingreso, bienestar, formación y seguridad." },
   { id: "maria", n: "María Gutiérrez", rol: "Líder Financiera", x: 792, y: 650, r: 71, ly: 746, pista: "Su célula sabe cuánto cuesta realmente cada proyecto.", para: "Su célula cuida costos, compras, tesorería y postcosteo." },
@@ -220,3 +221,14 @@ CONTENIDO.diagnostico = {
     venta: ["Necesita bases de venta consultiva", "Acompañar a Comercial en un levantamiento de brief."]
   }
 };
+
+/* CÓMO ESTÁ CONFORMADA. z ubica el foco sobre la ilustración: centro x, centro y, ancho y alto. */
+CONTENIDO.recorrido = [
+  { n: "El núcleo: el cliente", z: [1289, 835, 200, 180], x: "Todo gira alrededor del cliente. Cada célula hace algo distinto, pero todas trabajan para que su experiencia de marca funcione.", l: "" },
+  { n: "Comercial", z: [900, 1010, 270, 260], x: "Abre la puerta. Encuentra oportunidades, levanta el brief, propone y cuida la relación con el cliente.", l: "Le entrega a las demás un brief claro." },
+  { n: "Creatividad", z: [1287, 1170, 345, 200], x: "Convierte el brief en un concepto: dirección de arte, diseño gráfico e industrial y arte final.", l: "Le entrega a las demás una idea que se puede construir." },
+  { n: "Planeación", z: [1610, 590, 335, 225], x: "Ve el evento antes de que exista. Define el cómo, prevé alertas, coordina la técnica y acompaña el montaje.", l: "Le entrega a las demás una ruta y un plan B." },
+  { n: "Producción", z: [1700, 1010, 275, 260], x: "Hace realidad la idea: carpintería, pintura, impresión, transporte y montaje.", l: "Le entrega a las demás lo que el cliente va a ver y tocar." },
+  { n: "Financiera", z: [985, 585, 325, 225], x: "Cuida que el proyecto sea viable: costos, compras, almacén, tesorería, contabilidad, MICE y postcosteo.", l: "Le entrega a las demás los recursos y las cuentas claras." },
+  { n: "Gestión Humana + SST", z: [545, 800, 185, 430], x: "Cuida a las personas en todo el recorrido: selección, formación, bienestar, convivencia y trabajo seguro.", l: "Le entrega a las demás equipos preparados y protegidos." }
+];

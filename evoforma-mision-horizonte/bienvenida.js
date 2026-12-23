@@ -1,37 +1,55 @@
 /* Bienvenida: ¿Quién es quién?, diagnóstico y revisión de resultados. Los textos están en contenido.js */
 window.VISTAS = {
-  celula: { t: '¿Quién es quién?', s: 'La Gran Célula', f: M => {
-    const { $, K, esc, sig } = M, W = 2576, H = 1449, L = K.rostros;
-    const g = M.mem.celula ??= { niv: 1, ok: {}, sel: null, err: 0, fallo: {} };
-    const orden = M.baraja(L, M.rng(g.niv * 17 + 4));
-    const tx = (x, y, s, w, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Roboto Condensed, Arial Narrow, sans-serif" font-size="${w > 500 ? 28 : 25}" font-weight="${w}" fill="#111">${esc(s)}</text>`;
-    const rotulo = r => { const n = g.niv === 1 || g.ok[r.id], q = g.ok[r.id] ? L.find(x => x.id === g.ok[r.id]) : r; return r.lados ? (n ? tx(1174, 292, q.n.toUpperCase(), 600, 'end') : '') + tx(1402, 292, r.rol, 400, 'start') : (n ? tx(r.x, r.ly, q.n.toUpperCase(), 600) : '') + tx(r.x, r.ly + 27, r.rol, 400); };
-    const pinta = msg => {
-      const n = Object.keys(g.ok).length, fin = n === L.length, s = L.find(r => r.id === g.sel);
-      $('esc').innerHTML = `<style>
-        .tab{position:relative;min-width:860px;aspect-ratio:${W}/${H}}.tab>img,.tab>svg{position:absolute;inset:0;width:100%;height:100%}
-        .caj{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;min-height:0;aspect-ratio:1;background:transparent;border:4px dashed #ff5200;overflow:hidden}.caj img{width:100%;height:100%;display:block}.caj.ya{border:3px solid #111}
-        .car{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.car button{width:84px;height:84px;border-radius:50%;padding:0;overflow:hidden;border:4px solid var(--line);touch-action:manipulation}.car img{width:100%;height:100%;display:block;pointer-events:none}.car .on{border-color:#ff3c00;outline:4px solid #ff3c00}
-        @media(max-width:600px){.car{gap:6px}.car button{width:60px;height:60px}}.car .vuela{position:fixed;z-index:20;pointer-events:none}</style>
-       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><button data-niv="1" class="${g.niv === 1 ? 'pri' : ''}">Con nombres</button><button data-niv="2" class="${g.niv === 2 ? 'pri' : ''}">Sin nombres</button><b style="margin-left:auto">${n} de ${L.length}</b></div>
-       <div class="aviso" aria-live="polite" style="margin-top:0">${msg || (fin ? `La Gran Célula tiene rostro. ${g.err ? `Lo lograron con ${g.err} ${g.err === 1 ? 'intento fallido' : 'intentos fallidos'}.` : 'Sin un solo error.'}` : 'Arrastra cada rostro a su cajón, o toca primero el rostro y luego el cajón.')}</div>
-       ${fin ? `<div style="margin-bottom:16px">${g.niv === 1 ? sig('Jugar sin nombres', 'otro') + ' ' : ''}${sig('Volver al inicio')}</div>` : `<div class="car">${orden.filter(r => !Object.values(g.ok).includes(r.id)).map(r => `<button data-r="${r.id}" class="${g.sel === r.id ? 'on' : ''}" aria-label="Rostro ${orden.indexOf(r) + 1}"><img src="img/r-${r.id}.webp" alt=""></button>`).join('')}</div>`}
-       <div class="scroll" style="overflow-x:auto"><div class="tab"><img src="img/celula.webp" alt="Ilustración de la Gran Célula con un cajón para cada líder">
-        <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${L.map(r => `<circle cx="${r.x}" cy="${r.y}" r="${r.r}" fill="#fbfaf6" stroke="#111" stroke-width="4"/>${rotulo(r)}`).join('')}</svg>
-        ${L.map((r, i) => `<button class="caj ${g.ok[r.id] ? 'ya' : ''}" data-c="${r.id}" style="left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.r * 2 / W * 100}%" aria-label="Cajón: ${g.niv === 1 || g.ok[r.id] ? r.n + ', ' : ''}${r.rol}">${g.ok[r.id] ? `<img src="img/r-${g.ok[r.id]}.webp" alt="">` : ''}</button>`).join('')}</div></div>`;
+  recorrido: { t: 'La Gran Célula', s: 'Cómo está conformada', f: M => {
+    const { $, K, sig } = M, R = K.recorrido; let i = M.mem.rec || 0;
+    const pinta = () => {
+      const c = R[i], [x, y, a, b] = c.z; M.mem.rec = i;
       $('esc').onclick = null;
-      document.querySelectorAll('[data-niv]').forEach(b => b.onclick = () => { M.mem.celula = { niv: +b.dataset.niv, ok: {}, sel: null, err: 0, fallo: {} }; VISTAS.celula.f(M); });
-      if (fin) { $('sig').onclick = M.irInicio; if ($('otro')) $('otro').onclick = () => { M.mem.celula = { niv: 2, ok: {}, sel: null, err: 0, fallo: {} }; VISTAS.celula.f(M); scrollTo(0, 0); }; }
+      $('esc').innerHTML = `<div class="dos"><div class="tabl"><img src="img/celula.webp?v=2" alt="Ilustración de la Gran Célula. En el centro, el cliente"><svg viewBox="0 0 2576 1449" aria-hidden="true"><path fill-rule="evenodd" fill="#1d1e20" opacity=".62" d="M0 0H2576V1449H0ZM${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0Z"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="none" stroke="#ff7900" stroke-width="12"/></svg></div>
+       <div aria-live="polite">${i ? '' : '<p style="font-size:18px">Evoforma está conformada por <b>seis grupos de trabajo</b>, que llamamos células. Juntas forman la Gran Célula y en su núcleo está <b>el cliente</b>. Recórrela antes de armarla.</p>'}
+        <p class="mut" style="margin-bottom:4px">${i ? `Célula ${i} de 6` : 'En el centro'}</p><h2>${c.n}</h2><p style="font-size:19px;font-weight:600">${c.x}</p>${c.l ? `<div class="aviso">${c.l}</div>` : ''}
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">${i ? '<button id="atras" style="font-size:18px;padding:14px 24px">Atrás</button>' : ''}${sig(i < R.length - 1 ? (i ? 'Siguiente célula' : 'Conocer las células') : 'Armar la Gran Célula')}</div>
+        ${M.listoPaso(2) && i < R.length - 1 ? '<p style="margin-top:18px"><button id="salta">Ya la conozco, ir a armarla</button></p>' : ''}</div></div>`;
+      $('sig').onclick = () => { if (i < R.length - 1) { i++; pinta(); scrollTo(0, 0); } else { M.mem.rec = 0; M.hecho(2); location.hash = 'celula'; } };
+      if ($('atras')) $('atras').onclick = () => { i--; pinta(); }; if ($('salta')) $('salta').onclick = () => { location.hash = 'celula'; };
+    };
+    pinta();
+  } },
+
+  celula: { t: 'Arma la Gran Célula', s: 'Cada rostro en su lugar', f: M => {
+    const { $, K, esc, sig } = M, W = 2576, H = 1449, L = K.rostros;
+    const g = M.mem.celula ??= { ok: {}, sel: null, err: 0, mal: null };
+    const orden = M.baraja(L, M.rng(21));
+    const tx = (x, y, s, w, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Roboto Condensed, Arial Narrow, sans-serif" font-size="${w > 500 ? 28 : 25}" font-weight="${w}" fill="#111">${esc(s)}</text>`;
+    const rotulo = r => r.lados ? (g.ok[r.id] ? tx(1174, 292, r.n.toUpperCase(), 600, 'end') : '') + tx(1402, 292, r.rol, 400, 'start') : (g.ok[r.id] ? tx(r.x, r.ly, r.n.toUpperCase(), 600) : '') + tx(r.x, r.ly + 27, r.rol, 400) + (r.sub ? tx(r.x, r.ly + 53, r.sub, 400) : '');
+    const pinta = msg => {
+      const n = Object.keys(g.ok).length, fin = n === L.length; if (fin && !M.listoPaso(3)) M.hecho(3);
+      $('esc').innerHTML = `<style>
+        .tab{position:relative;min-width:860px;max-width:max(860px,calc((100vh - 300px)*1.778));margin:auto;aspect-ratio:${W}/${H}}.tab>img,.tab>svg{position:absolute;inset:0;width:100%;height:100%}
+        .caj{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;min-height:0;aspect-ratio:1;background:transparent;border:4px dashed #8a9499;overflow:hidden}.caj img{width:100%;height:100%;display:block}
+        .caj.ya,.caj.ya:hover:not(:disabled){border:7px solid #13904a}.caj.no,.caj.no:hover:not(:disabled){border:7px solid #d81313;animation:tiembla .35s}
+        @keyframes tiembla{25%{transform:translate(-56%,-50%)}75%{transform:translate(-44%,-50%)}}
+        .aviso.si{border-color:#13904a;background:#e6f5ec}.aviso.mal{border-color:#d81313;background:#fdeaea}
+        .car{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.car button{width:80px;height:80px;border-radius:50%;padding:0;overflow:hidden;border:4px solid var(--line);touch-action:manipulation}.car img{width:100%;height:100%;display:block;pointer-events:none}.car .on{border-color:#ff7900;outline:4px solid #ff7900}
+        @media(max-width:600px){.car{gap:6px}.car button{width:60px;height:60px}}.car .vuela{position:fixed;z-index:20;pointer-events:none}</style>
+       <div class="aviso ${g.mal ? 'mal' : msg && msg[0] === '✓' || fin ? 'si' : ''}" aria-live="polite" style="margin-top:0;display:flex;gap:16px;justify-content:space-between"><span>${fin ? `La Gran Célula está completa. ${g.err ? `Hubo ${g.err} ${g.err === 1 ? 'intento fallido' : 'intentos fallidos'}.` : 'Sin un solo error.'}` : msg || 'Lleva cada rostro a su círculo. Arrástralo, o tócalo y luego toca el círculo. Su nombre aparece cuando aciertas.'}</span><b style="white-space:nowrap;flex:none;min-width:max-content">${n} de ${L.length}</b></div>
+       ${fin ? `<div style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px">${sig('Seguir al paso 4')}<button id="otro" style="margin-top:18px;font-size:18px;padding:14px 24px">Volver a armarla</button></div>` : `<div class="car">${orden.filter(r => !g.ok[r.id]).map(r => `<button data-r="${r.id}" class="${g.sel === r.id ? 'on' : ''}" aria-label="Rostro ${orden.indexOf(r) + 1}"><img src="img/r-${r.id}.webp" alt=""></button>`).join('')}</div>`}
+       <div class="scroll" id="desl" style="overflow-x:auto"><div class="tab"><img src="img/celula.webp?v=2" alt="Ilustración de la Gran Célula con un círculo para cada líder y el cliente en el núcleo">
+        <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${L.map(rotulo).join('')}</svg>
+        ${L.map(r => `<button class="caj ${g.ok[r.id] ? 'ya' : g.mal?.[0] === r.id ? 'no' : ''}" data-c="${r.id}" style="left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.r * 2 / W * 100}%" aria-label="${g.ok[r.id] ? 'Correcto: ' + r.n + ', ' : 'Círculo vacío: '}${r.rol}${r.sub ? ', ' + r.sub : ''}">${g.ok[r.id] ? `<img src="img/r-${r.id}.webp" alt="">` : g.mal?.[0] === r.id ? `<img src="img/r-${g.mal[1]}.webp" alt="">` : ''}</button>`).join('')}</div></div>`;
+      $('esc').onclick = null;
+      if (fin) { $('sig').onclick = () => M.aPaso(4); $('otro').onclick = () => { M.mem.celula = null; VISTAS.celula.f(M); scrollTo(0, 0); }; }
       document.querySelectorAll('.caj').forEach(b => b.onclick = () => {
-        const c = b.dataset.c; if (g.ok[c]) { const r = L.find(x => x.id === g.ok[c]); return pinta(`<b>${r.n}</b>, ${r.rol}. ${r.para}`); }
-        g.sel ? poner(g.sel, c) : pinta('Primero elige un rostro de la fila.');
+        const c = b.dataset.c, r = L.find(x => x.id === c); if (g.ok[c]) { g.mal = null; return refresca(`✓ <b>${r.n}</b>, ${r.rol}. ${r.para}`); }
+        g.sel ? poner(g.sel, c) : refresca('Primero elige un rostro de la fila.');
       });
       document.querySelectorAll('[data-r]').forEach(mueve);
     };
+    const refresca = m => { const x = $('desl')?.scrollLeft || 0; pinta(m); $('desl').scrollLeft = x; }; // conserva la posición en celular
     const poner = (id, c) => {
-      if (g.ok[c]) return; const r = L.find(x => x.id === id), k = L.find(x => x.id === c), ceo = g.niv === 2 && r.rol === k.rol;
-      g.sel = null; if (id === c || ceo) { g.ok[c] = id; pinta(Object.keys(g.ok).length < L.length ? `<b>${r.n}</b>, ${r.rol}. ${r.para}` : ''); }
-      else { g.err++; g.sel = id; pinta(`Ese no es su cajón. Pista: ${r.pista}`); }
+      if (g.ok[c]) return; const r = L.find(x => x.id === id);
+      if (id === c) { g.ok[c] = 1; g.sel = g.mal = null; refresca(`✓ <b>${r.n}</b>, ${r.rol}. ${r.para}`); }
+      else { g.err++; g.sel = id; g.mal = [c, id]; refresca(`✕ Ese no es su lugar. Pista: ${r.pista}`); }
     };
     const mueve = b => {
       let x0, y0, mov = false, r;
@@ -39,12 +57,12 @@ window.VISTAS = {
       b.onpointermove = e => { if (x0 === undefined) return; if (!mov && Math.hypot(e.clientX - x0, e.clientY - y0) > 6) { mov = true; b.classList.add('vuela'); } if (mov) { b.style.left = r.left + e.clientX - x0 + 'px'; b.style.top = r.top + e.clientY - y0 + 'px'; } };
       b.onpointerup = e => { if (x0 === undefined) return; x0 = undefined; if (mov) { const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.caj'); b.classList.remove('vuela'); b.removeAttribute('style'); if (t) poner(b.dataset.r, t.dataset.c); } };
       b.onpointercancel = () => { x0 = undefined; mov = false; b.classList.remove('vuela'); b.removeAttribute('style'); };
-      b.onclick = () => { if (mov) { mov = false; return; } g.sel = b.dataset.r; pinta('Ahora toca su cajón en la célula.'); };
+      b.onclick = () => { if (mov) { mov = false; return; } g.sel = b.dataset.r; g.mal = null; refresca('Ahora toca su círculo en la célula.'); };
     };
     pinta();
   } },
 
-  diagnostico: { t: 'Evaluación inicial 2027', s: 'Tu punto de partida del año', f: M => {
+  diagnostico: { t: 'Evaluación inicial', s: 'Tu punto de partida', f: M => {
     const { $, K, esc, sig } = M, D = K.diagnostico;
     let x = M.mem.dx; try { x ??= JSON.parse(sessionStorage.getItem('mh-dx')); } catch {}
     x = M.mem.dx = x || { i: 0, p: { codigo: '', area: '', antig: '', nivel: '', tipo: '', momento: 'Inicial' }, s: {}, h: {}, a: {}, plata: {} };
@@ -62,10 +80,10 @@ window.VISTAS = {
       const nav = (t = 'Seguir') => `<div style="display:flex;gap:10px;align-items:end">${x.i ? '<button id="atras" style="font-size:18px;padding:14px 24px">Atrás</button>' : ''}${sig(t)}</div>`;
       const liga = () => { if ($('atras')) $('atras').onclick = () => ve(-1); };
       if (q === 'perfil') {
-        E.innerHTML = `${cab}<h2>Conozcamos tu punto de partida</h2><p>Toda la empresa hace esta evaluación al empezar el año. No es un examen para aprobar. Sirve para saber qué acompañamiento necesitas. Si no sabes algo, dilo: también es una respuesta útil.</p>
+        E.innerHTML = `${cab}<h2>Conozcamos tu punto de partida</h2><p>Toda la empresa hace esta evaluación antes de empezar la misión. No es un examen para aprobar. Sirve para saber qué acompañamiento necesitas. Si no sabes algo, dilo: también es una respuesta útil.</p>
          <div style="display:grid;gap:16px;margin-top:20px"><div><label for="codigo"><b>Código de participante</b></label><br><input type="text" id="codigo" maxlength="20" autocomplete="off" value="${esc(x.p.codigo)}" placeholder="El que te asignó Gestión Humana"></div>
-         ${sel('tipo', 'Eres…', ['Ingreso nuevo', 'Parte del equipo'])}${sel('antig', '¿Cuánto llevas en Evoforma?', ['Estoy ingresando', 'Menos de 1 año', '1 a 3 años', '4 a 7 años', '8 años o más'])}${sel('area', 'Tu célula', Object.keys(D.areas))}${sel('nivel', 'Nivel de tu cargo', D.niveles)}${sel('momento', 'Momento del año', ['Inicial', 'Final'])}</div>
-         <div id="falta" aria-live="polite"></div>${sig('Empezar')}<p class="mut">En esta versión de prueba, tus respuestas quedan solo en este dispositivo. En el lanzamiento las verán Gestión Humana y tu líder para orientar tu formación del año.</p>`;
+         ${sel('tipo', 'Eres…', ['Ingreso nuevo', 'Parte del equipo'])}${sel('antig', '¿Cuánto llevas en Evoforma?', ['Estoy ingresando', 'Menos de 1 año', '1 a 3 años', '4 a 7 años', '8 años o más'])}${sel('area', 'Tu célula', Object.keys(D.areas))}${sel('nivel', 'Nivel de tu cargo', D.niveles)}${sel('momento', 'Momento de la evaluación', ['Inicial', 'Final'])}</div>
+         <div id="falta" aria-live="polite"></div>${sig('Empezar')}<p class="mut">En esta versión de prueba, tus respuestas quedan solo en este dispositivo. En el lanzamiento las verán Gestión Humana y tu líder para orientar tu formación.</p>`;
         $('codigo').oninput = e => { x.p.codigo = e.target.value.trim(); nota(); };
         E.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; x.p[b.dataset.k] = b.dataset.v; nota(); $('falta').innerHTML = ''; E.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); }); };
         $('sig').onclick = () => { const f = Object.entries({ codigo: 'código', tipo: 'tipo de participante', antig: 'antigüedad', area: 'célula', nivel: 'nivel' }).filter(([k]) => !x.p[k]).map(a => a[1]); if (f.length) $('falta').innerHTML = `<div class="aviso">Falta: ${f.join(', ')}.</div>`; else ve(1); };
@@ -90,11 +108,11 @@ window.VISTAS = {
       } else {
         const r = { v: 1, at: Date.now(), ...JSON.parse(JSON.stringify({ p: x.p, s: x.s, h: x.h, a: x.a, plata: x.plata })), rev: {} }, T = M.saberDe(r);
         E.innerHTML = `${cab}<h2>Gracias. Este es tu punto de partida</h2><div class="meds full" style="margin:24px 0">${Object.keys(D.temas).map(t => `<div class="med"><b><span>${D.temas[t]}</span><span>${T[t]} %</span></b><div class="bar" role="presentation"><i style="width:${T[t]}%"></i></div></div>`).join('')}</div>
-         <p>Tus respuestas a las situaciones y casos las revisa tu líder contigo. Lo que falte es justo lo que trabajaremos este año en la página del ADN y en Misión Horizonte.</p><p id="guardado" class="mut" aria-live="polite">Guardando…</p>${sig('Conocer a los líderes')} ${sig('Volver al inicio', 'ini')}`;
+         <p>Tus respuestas a las situaciones y casos las revisa tu líder contigo. Lo que falte es justo lo que trabajaremos en la página del ADN y en Misión Horizonte.</p><p id="guardado" class="mut" aria-live="polite">Guardando…</p>${sig('Seguir: conocer la Gran Célula')} ${sig('Volver al inicio', 'ini')}`;
         $('ini').style.cssText += ';background:transparent;color:inherit;border-color:var(--line)';
         const otra = () => { M.mem.dx = null; try { sessionStorage.removeItem('mh-dx'); } catch {} };
-        $('sig').onclick = () => { otra(); location.hash = 'celula'; }; $('ini').onclick = () => { otra(); M.irInicio(); };
-        if (!x.id) { x.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); nota(); }
+        $('sig').onclick = () => { otra(); location.hash = 'recorrido'; }; $('ini').onclick = () => { otra(); M.irInicio(); };
+        M.hecho(1); if (!x.id) { x.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); nota(); }
         M.guardaDx(x.id, r).then(ok => { const e = $('guardado'); if (e) e.textContent = ok ? 'Tu evaluación quedó guardada para Gestión Humana.' : 'Quedó guardada solo en este dispositivo.'; });
       }
     };
