@@ -239,7 +239,7 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;bac
 .skip{position:absolute;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:24px;min-height:48px;padding:0 22px;font-weight:700}
 .shout{background:var(--team);color:var(--tink);border-radius:16px;padding:18px 20px}
 .shout b{display:block;font:800 clamp(28px,7vw,40px)/1.05 "Barlow Condensed",sans-serif}
-.prof{display:grid;gap:12px}.prof dt{font-weight:700}.prof dd{margin:0;color:var(--soft)}
+.prof{display:grid;gap:6px;margin:0}.prof dt{font-weight:700;display:inline}.prof dt::after{content:": "}.prof dd{margin:0;color:var(--soft);display:inline}
 .prof div{border-left:0}
 .pack .lead{margin:0}.bolso{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;background:var(--mint);border-radius:18px;padding:12px 16px}
 .bolso>img{width:88px;height:88px}.bolso .cnt2{margin:0;font-weight:700}.bolso .cnt2 b{font:800 30px/1 "Barlow Condensed",sans-serif;margin-right:4px}
@@ -256,16 +256,17 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;bac
 @keyframes fade{from{opacity:0}}
 @media(max-width:899px){#stage .kitlab{bottom:auto;top:12px;font-size:14px;padding:6px 14px}}
 #app.empaca #dolphin{opacity:0;transition:opacity .3s}
-.mal li label img{width:40px;height:40px;flex:none}
-.mal{display:grid;gap:14px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px}.mal h2{margin:0}.mal>p{margin:0}
-.mal .top{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}.mal svg{width:96px;display:block}.mal .fill{transition:height .45s,y .45s}
-.mal ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mal label{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 14px;border-radius:12px;background:var(--mint);font-weight:600;cursor:pointer}
-.mal input{width:24px;height:24px;flex:none;accent-color:var(--green)}.mal label:has(:checked){background:#d3eee4}.mal label:has(:checked) span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
+.mal li label img{width:30px;height:30px;flex:none}
+@media(min-width:900px){.fin6{gap:14px!important;padding-top:28px!important}.fin6 h1{font-size:min(36px,5vh)}.fin6 .shout{padding:10px 18px}.fin6 .shout b{font-size:30px}.fin6 .prof{font-size:15px;gap:4px}}
+.mal{display:grid;gap:10px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px}.mal h2{margin:0;font-size:22px}.mal .top p{font-size:14px}.mal>p{margin:0}
+.mal .top{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}.mal svg{width:60px;display:block}.mal .fill{transition:height .45s,y .45s}
+.mal ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}@media(min-width:520px){.mal ul{grid-template-columns:1fr 1fr}}.mal label{display:flex;gap:8px;align-items:center;min-height:46px;padding:6px 10px;border-radius:12px;background:var(--mint);font-weight:600;font-size:14px;line-height:1.25;cursor:pointer;height:100%}
+.mal input{width:22px;height:22px;flex:none;accent-color:var(--green)}.mal label:has(:checked){background:#d3eee4}.mal label:has(:checked) span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
 .mal .cuenta{font-weight:700}.mal .lista{color:var(--green)}
-.win5{display:grid;gap:10px;background:var(--mint);border-radius:16px;padding:18px 20px}
-.win5 h2{font-size:28px}
-.crew{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:340px}
-.crew i{aspect-ratio:1;border-radius:50%;border:2px solid #7fb8ab}.crew i.on{background:var(--team);border-color:var(--ink)}
+.win5{display:grid;gap:6px;background:var(--mint);border-radius:14px;padding:12px 16px}.win5 p{font-size:14px;margin:0}
+.win5 h2{font-size:22px;margin:0}
+.crew{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;max-width:320px}
+.crew i{aspect-ratio:1;border-radius:50%;border:1.5px solid #7fb8ab}.crew i.on{background:var(--team);border-color:var(--ink)}
 .acts{display:grid;gap:10px}
 @media(min-width:480px){.acts{grid-template-columns:1fr 1fr}}
 .inv p{overflow-wrap:anywhere}
@@ -463,13 +464,13 @@ const V=[
  <p class="note">Tu compromiso puede proyectarse en la plenaria, sin tu nombre. Evita mencionar a otras personas.</p></div></div>`,
 ()=>{const r=S.res||{},t=T[r.equipo-1],yo=esc(S.nombre.trim().split(/\s+/)[0]||'');
  if(!t)return `<div class="step"><h1 tabindex="-1">Tu equipo se revelará muy pronto</h1><p>Guardamos tus respuestas${yo?', '+yo:''}. Tu correo todavía no aparece en el listado de equipos. Escríbenos a ${CONTACTO}.</p><div class="win5"><h2>Completaste las 4 inmersiones</h2><p>Eres el buzo n.º ${r.numero} de ${TOTAL}. Tus 5 puntos se suman cuando se asigne tu equipo.</p></div>${maleta()}<button class="btn sec" data-ini>Volver al inicio</button></div>`;
- return `<div class="step" style="--team:${t.c};--tink:${ink(t.c)}"><h1 tabindex="-1">¡Eres parte del equipo ${t.n}!</h1>
+ return `<div class="step fin6" style="--team:${t.c};--tink:${ink(t.c)}"><h1 tabindex="-1">¡Eres parte del equipo ${t.n}!</h1>
  <div class="shout">La frase de poder de tu equipo<b>${t.g}</b></div>
  <dl class="prof"><div><dt>Esencia</dt><dd>${t.es}</dd></div><div><dt>Cómo se nota</dt><dd>${t.co}</dd></div><div><dt>Valor ancla</dt><dd>${t.v}</dd></div></dl>
  <div class="win5"><h2>${r.repetido?'Ya tenías tus primeros 5 puntos':'¡Ganaste tus primeros 5 puntos!'}</h2><p>Eres el buzo n.º ${r.numero} de ${TOTAL}. Tu equipo ${t.n} lleva ${Math.round(r.avance/POR_EQUIPO*100)}% de inmersión.</p><div class="crew" role="img" aria-label="${r.avance} de 20 integrantes">${Array.from({length:20},(_,i)=>`<i class="${i<r.avance?'on':''}"></i>`).join('')}</div></div>
  ${r.copia&&!r.repetido?`<p>Te enviaremos la copia de tus respuestas a <b>${esc(S.correo)}</b>.</p>`:''}
- <div class="acts"><button class="btn" data-inv>Invitar a mi equipo</button><button class="btn sec" data-ins>Ver mi insignia</button></div><div id="extra"></div>
  ${maleta()}
+ <div class="acts"><button class="btn" data-inv>Invitar a mi equipo</button><button class="btn sec" data-ins>Ver mi insignia</button></div><div id="extra"></div>
  <button class="btn sec" data-ini>Volver al inicio</button></div>`}
 ];
 const KIT=['Pasaporte','Celular','Batería portátil y cable de carga','Cuaderno para tomar notas','Camiseta corporativa','Ropa fresca','Bloqueador','Medicamentos personales'];
