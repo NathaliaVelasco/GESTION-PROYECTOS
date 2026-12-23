@@ -53,8 +53,8 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .open .cover{display:none}
 .open .card{display:grid;animation:in .8s ease both}
 @keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
-.marco{width:min(100%,calc((100svh - 150px) * 9 / 16));justify-self:end;background:#fff;padding:10px;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);rotate:-1.2deg}
-.marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
+.marco{width:min(100%,calc((100svh - 150px) * 9 / 16));justify-self:end;position:relative;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:cover}
 .txt .logo{height:40px;width:auto}
 .txt h2{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:800;margin-top:22px}
 .txt h2 span{color:var(--mteal);display:block}
@@ -64,6 +64,7 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .btn svg{width:22px;height:22px;flex:none}
 .btn.d{background:var(--green);color:var(--ink)}
 .btn.s{background:none;color:#fff}
+.full{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(1,36,30,.72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}.full svg{width:22px;height:22px}.full:hover{background:#01332B}
 .btn:hover{filter:brightness(1.1)}
 .nota{font-size:14px;color:var(--mint);opacity:.85;margin-top:14px}
 .fecha{margin-top:34px;font-size:16px;color:var(--mint)}.fecha b{display:block;color:var(--mteal);font-size:19px;margin-bottom:2px}
@@ -72,7 +73,7 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 @media(max-width:760px){
   main{padding-top:70px}
   .card{grid-template-columns:1fr;text-align:center}
-  .marco{width:min(100%,360px);justify-self:center;rotate:0deg}
+  .marco{width:min(100%,360px);justify-self:center}
   .txt .logo{margin:auto;display:none}
   .txt h2{margin-top:0}
   .txt .msg{margin-inline:auto}
@@ -104,6 +105,7 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
       <h2>Feliz Navidad <span>y Año Nuevo</span></h2>
       <p class="msg">Gracias por cada meta alcanzada a nuestro lado. Este saludo es para ustedes, que son el mejor regalo de este año.</p>
       <div class="acc">
+        <button class="btn s" id="full2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver en pantalla completa</button>
         <a class="btn d" href="Feliz-Navidad-Solventum.mp4" download="Feliz-Navidad-Solventum.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Descargar video</a>
         <a class="btn s" id="wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir tarjeta</a>
       </div>
@@ -123,6 +125,8 @@ $("luz").outerHTML=L;
 // Abrir la tarjeta
 const abrir=()=>{document.body.classList.add("open");history.replaceState(null,"","#tarjeta");const v=$("v");v.play().catch(()=>{});scrollTo(0,0)};
 $("abrir").onclick=abrir;
+const full=()=>{const v=$("v");v.play().catch(()=>{});if(v.requestFullscreen)v.requestFullscreen().catch(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen());else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen()};
+$("full2").onclick=full;
 $("volver").onclick=()=>{const v=$("v");v.pause();document.body.classList.remove("open");history.replaceState(null,"",location.pathname);scrollTo(0,0)};$("sobre").onclick=abrir;
 if(location.hash==="#tarjeta")document.body.classList.add("open");
 // Compartir
