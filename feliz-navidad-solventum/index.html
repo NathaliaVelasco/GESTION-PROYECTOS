@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--deep:#01332B;--ink:#01241e;--green:#05DD4D;--teal:#19A591;--mint:#BFFDE3}
+:root{color-scheme:dark;--mteal:#1CCF93;--deep:#01332B;--ink:#01241e;--green:#05DD4D;--teal:#19A591;--mint:#BFFDE3}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--ink);color:#fff;font:17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -38,12 +38,12 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .sobre{margin:34px auto 0;width:min(340px,86vw);aspect-ratio:4/3;position:relative;cursor:pointer;border:0;padding:0;background:none;display:block}
 .sobre .cuerpo{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#0b6b57,#04473a);box-shadow:0 24px 50px rgba(0,0,0,.4)}
 .sobre .solapa{position:absolute;inset:0 0 38%;background:linear-gradient(180deg,#0e8068,#09604f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .7s}
-.sobre .sello{position:absolute;left:50%;top:62%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:p 2.2s ease-in-out infinite}
-.sobre .sello svg{width:38px;height:38px}
+.sobre .sello{position:absolute;left:50%;top:58%;translate:-50% -50%;width:34%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:p 2.4s ease-in-out infinite}
+.sobre .sello img{display:block;width:100%;height:auto}
 @keyframes p{50%{scale:1.08}}
 .sobre:hover .solapa{transform:rotateX(18deg)}
 .cover h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin-top:34px;font-weight:800}
-.cover h1 span{color:var(--green)}
+.cover h1 span{color:var(--mteal)}
 .cover p{color:var(--mint);margin-top:12px}
 .abrir{margin-top:26px;min-height:54px;padding:12px 32px;border-radius:99px;border:0;background:var(--green);color:var(--ink);font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 10px 26px rgba(5,221,77,.3)}
 .abrir:hover{filter:brightness(1.08)}
@@ -57,7 +57,7 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
 .txt .logo{height:40px;width:auto}
 .txt h2{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:800;margin-top:22px}
-.txt h2 span{color:var(--green);display:block}
+.txt h2 span{color:var(--mteal);display:block}
 .txt .msg{font-size:19px;color:var(--mint);margin-top:18px;max-width:42ch}
 .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:99px;font-weight:800;text-decoration:none;border:2px solid var(--green)}
@@ -66,8 +66,9 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
 .btn.s{background:none;color:#fff}
 .btn:hover{filter:brightness(1.1)}
 .nota{font-size:14px;color:var(--mint);opacity:.85;margin-top:14px}
-.firma{margin-top:40px;padding-top:22px;border-top:1px solid rgba(191,253,227,.25);display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mint)}
-.firma img{width:150px;height:auto}
+.fecha{margin-top:34px;font-size:16px;color:var(--mint)}.fecha b{display:block;color:var(--mteal);font-size:19px;margin-bottom:2px}
+.volver{margin-top:22px;background:none;border:0;padding:6px 0;color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.volver:hover{color:#fff}.volver svg{width:18px;height:18px}
 @media(max-width:760px){
   main{padding-top:70px}
   .card{grid-template-columns:1fr;text-align:center}
@@ -77,7 +78,6 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
   .txt .msg{margin-inline:auto}
   .acc{justify-content:center}
   .acc .btn{flex:1 1 100%;justify-content:center}
-  .firma{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -90,7 +90,7 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
     <img class="logo" src="img/solventum.png" alt="Solventum">
     <button class="sobre" id="sobre" type="button" aria-label="Abrir la tarjeta de Navidad">
       <span class="cuerpo"></span><span class="solapa"></span>
-      <span class="sello"><svg viewBox="0 0 24 24" fill="none" stroke="#01241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5-1.5S10 8 12 8c2 0 5 1 5-1.5S13.5 5 12 8"/></svg></span>
+      <span class="sello"><img src="img/regalo.png" width="292" height="358" alt=""></span>
     </button>
     <h1>Tienes un saludo de <span>Navidad</span></h1>
     <p>De parte de todo el equipo de Solventum, para nuestros distribuidores.</p>
@@ -108,7 +108,8 @@ main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:cent
         <a class="btn s" id="wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir tarjeta</a>
       </div>
       <p class="nota">Video en alta calidad, formato vertical (MP4, 80 MB, 2 minutos).</p>
-      <div class="firma">Desarrollado por <img src="img/simone.png" width="480" height="119" alt="Simoné, desarrollo humano a través del arte"></div>
+      <p class="fecha"><b>Que en 2027 sigamos sumando grandes historias lado a lado.</b>Con gratitud, el equipo de Solventum · Diciembre de 2026</p>
+      <button class="volver" id="volver" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Volver al mensaje</button>
     </div>
   </section>
 </main>
@@ -121,7 +122,8 @@ for(let i=0;i<24;i++){const q=c.getPointAtLength(len*(i+.5)/24);L+=`<circle cx="
 $("luz").outerHTML=L;
 // Abrir la tarjeta
 const abrir=()=>{document.body.classList.add("open");history.replaceState(null,"","#tarjeta");const v=$("v");v.play().catch(()=>{});scrollTo(0,0)};
-$("abrir").onclick=abrir;$("sobre").onclick=abrir;
+$("abrir").onclick=abrir;
+$("volver").onclick=()=>{const v=$("v");v.pause();document.body.classList.remove("open");history.replaceState(null,"",location.pathname);scrollTo(0,0)};$("sobre").onclick=abrir;
 if(location.hash==="#tarjeta")document.body.classList.add("open");
 // Compartir
 const url="https://www.experienciasimone.com/feliz-navidad-solventum/",t="Feliz Navidad de parte del equipo de Solventum 🎄";
