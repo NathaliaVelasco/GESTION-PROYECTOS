@@ -154,5 +154,8 @@ main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content
 @media(max-width:900px){.regs{grid-template-columns:1fr}}
 #fguia input{letter-spacing:.06em;margin-bottom:14px}#rguia{margin:14px 0 0;font-weight:600}#rguia:empty{margin:0}#dguia{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px}#dguia[hidden]{display:none}#dguia .line{background:none;color:var(--ink);border-color:var(--sl)}
 @media(min-width:901px){.ley tbody th{white-space:nowrap;padding-right:24px}}
+.gl{margin-top:14px}.gl p{font-size:15px;line-height:1.45;margin:0 auto 12px;max-width:30ch;font-weight:400}
+#guiaD{width:min(92vw,460px);height:fit-content;max-height:92vh;overflow:auto;border-radius:10px;color:var(--ink);border-top:8px solid var(--or)}#guiaD:not([open]){display:none}#fguia{padding:26px 28px 28px}#fguia h3{margin:0 0 8px}.gb{display:flex;flex-wrap:wrap;gap:12px}#fguia .line{background:none;color:var(--ink);border-color:var(--sl)}
+@media(max-width:760px){.dir .gl p{margin-inline:0}}
 
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}

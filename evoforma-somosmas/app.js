@@ -201,20 +201,22 @@ paint();
 {
   const $ = s => document.querySelector(s), b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), A = 'AES-GCM', say = t => { $('#rguia').textContent = t; };
   const abre = (k, s) => { const d = b(s); return crypto.subtle.decrypt({name: A, iv: d.slice(0, 12)}, k, d.slice(12)); };
-  let files = null;
-  const carga = () => window.GUIA ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'guia.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('red')); }; document.head.append(s); });
+  let files = null, quien = 0; const D = $('#guiaD');
+  document.addEventListener('click', e => { const g = e.target.closest('[data-guia]'); if (!g) return; quien = g.dataset.guia; files = null; $('#guiaP').textContent = `Para ti, líder de ${g.dataset.de}.`; $('#clave').value = ''; $('#dguia').hidden = true; say(''); D.showModal(); $('#clave').focus(); });
+  $('#xguia').onclick = () => D.close(); D.addEventListener('click', e => { if (e.target === D) D.close(); });
+  const carga = () => window.GUIA ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'guia.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('red')); }; document.head.append(s); });
   $('#fguia').onsubmit = async e => {
     e.preventDefault(); const v = $('#clave').value.trim().toUpperCase().replace(/\s/g, ''); $('#dguia').hidden = true; files = null;
     if (!v) return say('Escribe tu clave.');
     $('#bguia').disabled = true; say('Revisando la clave…');
     try {
-      await carga(); const w = GUIA.w[v.slice(-1)]; if (!w) throw 0;
+      await carga(); const w = v.split('-')[1] === quien && GUIA.w[quien]; if (!w) throw 0;
       const p = await crypto.subtle.importKey('raw', new TextEncoder().encode(v), 'PBKDF2', false, ['deriveKey']);
       const k = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: b(w[0]), iterations: GUIA.it}, p, {name: A, length: 256}, false, ['decrypt']);
       const m = await crypto.subtle.importKey('raw', await abre(k, w[1]), A, false, ['decrypt']);
       files = await Promise.all(GUIA.f.map(async f => new Blob([await abre(m, f.d)], {type: f.m}))); $('#clave').value = '';
       $('#dguia').hidden = false; say('Clave correcta. Elige el formato.');
-    } catch (x) { say(x && x.message === 'red' ? 'No pudimos cargar la guía. Revisa tu conexión e inténtalo de nuevo.' : 'Esa clave no coincide. Revísala o pídela a Gestión Humana.'); }
+    } catch (x) { say(x && x.message === 'red' ? 'No pudimos cargar la guía. Revisa tu conexión e inténtalo de nuevo.' : 'Esa clave no corresponde a este líder. Revísala o pídela a Gestión Humana.'); }
     $('#bguia').disabled = false;
   };
   const cap = window.claude && claude.use ? claude.use('downloads') : null;
