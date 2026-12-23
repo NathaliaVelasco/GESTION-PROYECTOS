@@ -144,4 +144,7 @@ main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content
 .lid{display:flex;flex-wrap:wrap;gap:20px 28px;margin:14px 0 22px}.lid figure{margin:0;width:250px;text-align:center}.lid img{width:100%;background:#fff;border-radius:6px;padding:8px;box-shadow:0 0 0 1px var(--line),7px 7px 0 var(--ce)}.lid figcaption{margin-top:16px}.lid b{display:block;font:900 27px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;color:var(--gr)}.lid span{display:block;font-weight:600;font-size:15px;margin-top:4px}
 @media(max-width:600px){.lid{gap:20px 14px}.lid figure{width:calc(50% - 7px)}.lid b{font-size:22px}.lid figure:only-child{width:min(100%,230px)}}
 
+.frase{margin:40px 0 48px;position:relative}.frase img{width:100%;border-radius:6px}.frase figcaption{position:relative;z-index:1;background:var(--or);color:#fff;font:900 clamp(26px,3.5vw,46px)/1.02 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;text-wrap:balance;padding:24px 30px 26px;width:min(92%,900px);margin:-64px auto 0;transform:rotate(-1deg)}
+@media(max-width:600px){.frase img{aspect-ratio:4/3;object-fit:cover}.frase figcaption{margin-top:-28px;padding:18px 20px}}
+
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}
