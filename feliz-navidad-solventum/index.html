@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz Navidad | Solventum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Un saludo de Navidad del equipo de Solventum para nuestros distribuidores.">
+<meta property="og:title" content="Feliz Navidad de parte del equipo de Solventum">
+<meta property="og:description" content="Abre tu tarjeta: un saludo para nuestros distribuidores. Puedes verlo y descargarlo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.experienciasimone.com/feliz-navidad-solventum/">
+<meta property="og:image" content="https://www.experienciasimone.com/feliz-navidad-solventum/img/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#01332B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#01332B;--ink:#01241e;--green:#05DD4D;--teal:#19A591;--mint:#BFFDE3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--ink);color:#fff;font:17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.luces{position:fixed;inset:0 0 auto;width:100%;height:60px;z-index:3;pointer-events:none}
+.luces circle{animation:b 3s ease-in-out infinite}.luces circle:nth-of-type(2n){animation-delay:1.5s}
+@keyframes b{50%{opacity:.3}}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(120% 80% at 50% 0%,#03503f 0%,var(--deep) 55%,var(--ink) 100%)}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:84px 20px 40px}
+
+/* Portada de la tarjeta */
+.cover{width:min(440px,100%);text-align:center;transition:opacity .6s,transform .6s}
+.cover .logo{height:44px;width:auto;margin:0 auto}
+.sobre{margin:34px auto 0;width:min(340px,86vw);aspect-ratio:4/3;position:relative;cursor:pointer;border:0;padding:0;background:none;display:block}
+.sobre .cuerpo{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#0b6b57,#04473a);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.sobre .solapa{position:absolute;inset:0 0 38%;background:linear-gradient(180deg,#0e8068,#09604f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .7s}
+.sobre .sello{position:absolute;left:50%;top:62%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:p 2.2s ease-in-out infinite}
+.sobre .sello svg{width:38px;height:38px}
+@keyframes p{50%{scale:1.08}}
+.sobre:hover .solapa{transform:rotateX(18deg)}
+.cover h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin-top:34px;font-weight:800}
+.cover h1 span{color:var(--green)}
+.cover p{color:var(--mint);margin-top:12px}
+.abrir{margin-top:26px;min-height:54px;padding:12px 32px;border-radius:99px;border:0;background:var(--green);color:var(--ink);font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 10px 26px rgba(5,221,77,.3)}
+.abrir:hover{filter:brightness(1.08)}
+
+/* Tarjeta abierta */
+.card{display:none;width:min(1040px,100%);grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.open .cover{display:none}
+.open .card{display:grid;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.marco{width:min(100%,calc((100svh - 150px) * 9 / 16));justify-self:end;background:#fff;padding:10px;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);rotate:-1.2deg}
+.marco video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
+.txt .logo{height:40px;width:auto}
+.txt h2{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:800;margin-top:22px}
+.txt h2 span{color:var(--green);display:block}
+.txt .msg{font-size:19px;color:var(--mint);margin-top:18px;max-width:42ch}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:99px;font-weight:800;text-decoration:none;border:2px solid var(--green)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.d{background:var(--green);color:var(--ink)}
+.btn.s{background:none;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.nota{font-size:14px;color:var(--mint);opacity:.85;margin-top:14px}
+.firma{margin-top:40px;padding-top:22px;border-top:1px solid rgba(191,253,227,.25);display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mint)}
+.firma img{width:150px;height:auto}
+@media(max-width:760px){
+  main{padding-top:70px}
+  .card{grid-template-columns:1fr;text-align:center}
+  .marco{width:min(100%,360px);justify-self:center;rotate:0deg}
+  .txt .logo{margin:auto;display:none}
+  .txt h2{margin-top:0}
+  .txt .msg{margin-inline:auto}
+  .acc{justify-content:center}
+  .acc .btn{flex:1 1 100%;justify-content:center}
+  .firma{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="luces" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 4Q150 56 300 8T600 8T900 8T1200 8" fill="none" stroke="#19A591" stroke-width="2"/><g id="luz"></g></svg>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main id="main">
+  <section class="cover" id="cover">
+    <img class="logo" src="img/solventum.png" alt="Solventum">
+    <button class="sobre" id="sobre" type="button" aria-label="Abrir la tarjeta de Navidad">
+      <span class="cuerpo"></span><span class="solapa"></span>
+      <span class="sello"><svg viewBox="0 0 24 24" fill="none" stroke="#01241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5-1.5S10 8 12 8c2 0 5 1 5-1.5S13.5 5 12 8"/></svg></span>
+    </button>
+    <h1>Tienes un saludo de <span>Navidad</span></h1>
+    <p>De parte de todo el equipo de Solventum, para nuestros distribuidores.</p>
+    <button class="abrir" id="abrir" type="button">Abrir mi tarjeta</button>
+  </section>
+
+  <section class="card" id="card" aria-label="Tarjeta de Navidad">
+    <div class="marco"><video id="v" src="img/video-web.mp4" poster="img/portada.jpg" width="720" height="1280" controls playsinline preload="metadata"></video></div>
+    <div class="txt">
+      <img class="logo" src="img/solventum.png" alt="Solventum">
+      <h2>Feliz Navidad <span>y Año Nuevo</span></h2>
+      <p class="msg">Gracias por cada meta alcanzada a nuestro lado. Este saludo es para ustedes, que son el mejor regalo de este año.</p>
+      <div class="acc">
+        <a class="btn d" href="Feliz-Navidad-Solventum.mp4" download="Feliz-Navidad-Solventum.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Descargar video</a>
+        <a class="btn s" id="wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir tarjeta</a>
+      </div>
+      <p class="nota">Video en alta calidad, formato vertical (MP4, 80 MB, 2 minutos).</p>
+      <div class="firma">Desarrollado por <img src="img/simone.png" width="480" height="119" alt="Simoné, desarrollo humano a través del arte"></div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Luces
+const c=document.querySelector(".luces path"),len=c.getTotalLength();let L="";
+for(let i=0;i<24;i++){const q=c.getPointAtLength(len*(i+.5)/24);L+=`<circle cx="${q.x}" cy="${q.y+5}" r="5" fill="${["#05DD4D","#fff","#BFFDE3"][i%3]}"/>`}
+$("luz").outerHTML=L;
+// Abrir la tarjeta
+const abrir=()=>{document.body.classList.add("open");history.replaceState(null,"","#tarjeta");const v=$("v");v.play().catch(()=>{});scrollTo(0,0)};
+$("abrir").onclick=abrir;$("sobre").onclick=abrir;
+if(location.hash==="#tarjeta")document.body.classList.add("open");
+// Compartir
+const url="https://www.experienciasimone.com/feliz-navidad-solventum/",t="Feliz Navidad de parte del equipo de Solventum 🎄";
+$("wa").onclick=async e=>{e.preventDefault();
+  if(navigator.share){try{await navigator.share({title:t,text:t,url});return}catch(_){}}
+  open("https://wa.me/?text="+encodeURIComponent(t+" "+url),"_blank","noopener")};
+// Nieve suave
+const cv=$("nieve"),x=cv.getContext("2d");let W,H,F=[];
+const rs=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;F=Array.from({length:Math.min(90,innerWidth/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:(1+Math.random()*2.4)*devicePixelRatio,s:.3+Math.random()*.8,d:Math.random()*6}))};
+addEventListener("resize",rs);rs();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.7)";
+  for(const p of F){p.y+=p.s*devicePixelRatio;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+  requestAnimationFrame(f)})();
+}
+</script>
+</body>
+</html>
