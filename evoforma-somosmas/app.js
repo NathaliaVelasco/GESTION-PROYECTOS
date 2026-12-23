@@ -44,9 +44,9 @@ reglamento: [
  ["Tienes una incapacidad. ¿Qué soporte debes traer?", ["Una nota firmada por ti", "La fórmula de la droguería", "El de la EPS a la que estás afiliado"], 2, "Además, avisa a tu jefe inmediato o a Gestión Humana."],
  ["¿Cuánto tiempo hay para el almuerzo?", ["Treinta minutos", "Una hora", "Una hora y media"], 1, "Aparte están los refrigerios de quince minutos."]],
 convivencia: [
- ['¿Cómo se presenta una queja ante el comité de convivencia?', ['De forma anónima, en un buzón', 'Por escrito, al secretario o secretaria del comité', 'Verbalmente, a cualquier integrante'], 1, 'No se reciben quejas anónimas ni verbales. El plazo máximo es de 6 meses después de los hechos.'],
+ ['¿Cómo se presenta una queja ante el comité de convivencia?', ['De forma anónima, en un buzón', 'Por escrito, al secretario o secretaria del comité', 'Verbalmente, a cualquier integrante'], 1, 'Así lo pide hoy el procedimiento interno, que está en revisión. Mira el marco legal de esta estación.'],
  ['¿Cuál de estas situaciones no es acoso laboral?', ['Burlarse de la forma de vestir de alguien', 'Comentar en público un hecho íntimo', 'Formular un memorando'], 2, 'Las circulares, los memorandos y los actos para mantener la disciplina no son acoso.'],
- ["¿Cuánto tiempo hay para presentar una queja?", ["Hasta 6 meses después de los hechos", "Hasta 1 mes después de los hechos", "Hasta 2 años después de los hechos"], 0, "Es el plazo máximo del procedimiento."],
+ ["Según el procedimiento interno, ¿cuánto tiempo hay para presentar una queja?", ["Hasta 6 meses después de los hechos", "Hasta 1 mes después de los hechos", "Hasta 2 años después de los hechos"], 0, "Este plazo está en revisión: la ley da tres años para las acciones derivadas del acoso laboral."],
  ["¿Quiénes conforman el comité de convivencia?", ["Solo directivos de la empresa", "Representantes de la empresa y de los trabajadores", "Asesores externos y clientes"], 1, "Ambas partes tienen representantes principales y suplentes."],
  ["¿Contra qué ayuda a proteger el comité?", ["Contra los riesgos eléctricos", "Contra los accidentes en montaje", "Contra los riesgos psicosociales, como el estrés y el acoso laboral"], 2, "De los riesgos del ambiente de trabajo se ocupa el COPASST."]],
 sst: [
@@ -195,4 +195,32 @@ const nav = document.querySelector('.top nav');
 const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) for (const a of nav.children) { const on = a.dataset.nav === e.target.id; a.classList.toggle('on', on); if (on) nav.scrollTo({left: a.offsetLeft - nav.offsetLeft - 40}); } }, {rootMargin: '-30% 0px -65% 0px'});
 for (const s of document.querySelectorAll('.st, #direccion')) spy.observe(s);
 paint();
+}
+
+// Guía del líder: el archivo viaja cifrado y solo lo abre una clave de líder
+{
+  const $ = s => document.querySelector(s), b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), A = 'AES-GCM', say = t => { $('#rguia').textContent = t; };
+  const abre = (k, s) => { const d = b(s); return crypto.subtle.decrypt({name: A, iv: d.slice(0, 12)}, k, d.slice(12)); };
+  let files = null;
+  const carga = () => window.GUIA ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'guia.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('red')); }; document.head.append(s); });
+  $('#fguia').onsubmit = async e => {
+    e.preventDefault(); const v = $('#clave').value.trim().toUpperCase().replace(/\s/g, ''); $('#dguia').hidden = true; files = null;
+    if (!v) return say('Escribe tu clave.');
+    $('#bguia').disabled = true; say('Revisando la clave…');
+    try {
+      await carga(); const w = GUIA.w[v.slice(-1)]; if (!w) throw 0;
+      const p = await crypto.subtle.importKey('raw', new TextEncoder().encode(v), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: b(w[0]), iterations: GUIA.it}, p, {name: A, length: 256}, false, ['decrypt']);
+      const m = await crypto.subtle.importKey('raw', await abre(k, w[1]), A, false, ['decrypt']);
+      files = await Promise.all(GUIA.f.map(async f => new Blob([await abre(m, f.d)], {type: f.m}))); $('#clave').value = '';
+      $('#dguia').hidden = false; say('Clave correcta. Elige el formato.');
+    } catch (x) { say(x && x.message === 'red' ? 'No pudimos cargar la guía. Revisa tu conexión e inténtalo de nuevo.' : 'Esa clave no coincide. Revísala o pídela a Gestión Humana.'); }
+    $('#bguia').disabled = false;
+  };
+  const cap = window.claude && claude.use ? claude.use('downloads') : null;
+  $('#dguia').onclick = async e => {
+    const i = e.target.dataset.g; if (i == null || !files) return; const f = files[i], n = GUIA.f[i].n;
+    if (cap) { const d = await cap; try { if (!d) throw 0; await d.save({filename: n, data: f}); say('Guía descargada.'); } catch (x) { say('La descarga no se completó. Inténtalo de nuevo.'); } return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('Guía descargada.');
+  };
 }

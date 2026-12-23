@@ -149,4 +149,10 @@ main{overflow-x:clip}.poster{grid-template-columns:minmax(0,1fr);justify-content
 
 .hint2{margin:10px 0 28px;font-size:16px}
 
+.reg{margin-top:48px;padding-top:28px;border-top:4px solid var(--or)}.reg>h3:first-child{margin-top:0}.ley tbody th{vertical-align:top}.regs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-block:24px}.reg .guide{margin-top:28px;border-top-width:1px}
+.rev{border:2px dashed var(--or);border-radius:6px;padding:20px 24px;margin-block:24px;background:var(--card)}.rev h4{margin-top:0}.rev>:last-child{margin-bottom:0}
+@media(max-width:900px){.regs{grid-template-columns:1fr}}
+#fguia input{letter-spacing:.06em;margin-bottom:14px}#rguia{margin:14px 0 0;font-weight:600}#rguia:empty{margin:0}#dguia{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px}#dguia[hidden]{display:none}#dguia .line{background:none;color:var(--ink);border-color:var(--sl)}
+@media(min-width:901px){.ley tbody th{white-space:nowrap;padding-right:24px}}
+
 .chief.solo{display:block;margin-bottom:28px}.names figure{border-top:3px solid var(--or);padding-top:10px}.names figcaption{margin:0}
