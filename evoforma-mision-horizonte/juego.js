@@ -4,12 +4,13 @@ const K = window.CONTENIDO, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MED = ['Confianza y Personas', 'Resultados e Innovación', 'Sostenibilidad y Futuro'];
 const JUEGO = { laberinto: 'Laberinto', colorear: 'Colorear', rompecabezas: 'Rompecabezas', cierre: 'Cierre' };
-const nuevo = () => ({ v: 1, at: 0, m: [50, 50, 50], hecho: {}, pintura: {}, votos: {}, pasos: {} });
+const nuevo = () => ({ v: 1, at: 0, m: [50, 50, 50], hecho: {}, pintura: {}, votos: {}, pasos: {}, libre: 0 });
 const limpio = d => { // lo guardado se valida antes de usarlo
   const s = nuevo(); if (!d || d.v !== 1) return s;
   s.at = +d.at || 0; s.m = [0, 1, 2].map(i => Math.min(100, Math.max(0, +(d.m || [])[i] || 0)));
   for (const k in d.hecho || {}) if (/^[0-7]-[0-4]$/.test(k)) s.hecho[k] = { n: +d.hecho[k].n || 0, msg: String(d.hecho[k].msg || '').slice(0, 140) };
   for (const w of [2, 3]) for (const z in (d.pintura || {})[w] || {}) (s.pintura[w] ??= {})[+z] = (+d.pintura[w][z] || 0) % 6;
+  s.libre = d.libre ? 1 : 0;
   for (const n of [1, 2, 3, 4]) if (d.pasos?.[n]) s.pasos[n] = 1;
   for (const p in d.votos || {}) if (K.piezas[p]) s.votos[p] = +d.votos[p] || 0;
   return s;
@@ -103,6 +104,11 @@ const TXT = {
   colorear: 'Cada célula tiene un color. Una zona solo se pinta cuando el grupo reconoce una conducta concreta, no un elogio vago.',
   rompecabezas: 'Seis células, seis fragmentos. Encuentren qué respuesta necesita cada una y cuidado: hay piezas que encajan, pero traen un error.'
 };
+/* Desbloqueo: cada paso abre el que sigue y cada grupo jugado abre el siguiente. S.libre abre todo para presentar */
+const abreP = n => S.libre || [1, 2, 3, 4].slice(0, n - 1).every(k => S.pasos[k]);
+const abreS = (w, d) => S.libre || !!S.hecho[w + '-' + d] || (abreP(5) && (w + d === 0 || !!S.hecho[d ? w + '-' + (d - 1) : (w - 1) + '-4']));
+const CAND = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="11" width="15" height="10" rx="2" fill="currentColor"/></svg>';
+const puntosAdn = () => { try { const b = JSON.parse(localStorage.getItem('adn-evoforma-v2'))?.best; if (!b) return null; return Math.min(100, Object.entries(b).reduce((n, [k, v]) => n + (+v || 0) * (k === 'marca' || k === 'zonas' ? 1 : 2), 0)); } catch { return null; } };
 const siguiente = () => { for (let w = 0; w < 8; w++) for (let d = 0; d < 5; d++) if (!S.hecho[w + '-' + d]) return [w, d]; return null; };
 const inicio = () => {
   $('inicio').hidden = false; $('sesion').hidden = true;
@@ -110,22 +116,29 @@ const inicio = () => {
   const s = siguiente(), va = [1, 2, 3, 4].find(n => !S.pasos[n]) || 5, jugado = Object.keys(S.hecho).length;
   $('seguir').textContent = va === 1 && !jugado ? 'Empezar la misión' : 'Continuar la misión';
   document.querySelectorAll('.paso').forEach(e => {
-    const n = +e.dataset.n, ok = n < 5 ? S.pasos[n] : !s; e.classList.toggle('va', n === va); e.classList.toggle('ok', !!ok); e.querySelector('.num5').textContent = ok ? '✓' : n;
-    e.querySelector('.est').textContent = ok ? 'Hecho' : n === va ? 'Sigue este paso' : ''; e.querySelector('.acc').classList.toggle('pri', n === va);
+    const n = +e.dataset.n, ok = n < 5 ? S.pasos[n] : !s, ab = !!abreP(n), b = e.querySelector('.acc');
+    e.classList.toggle('va', n === va); e.classList.toggle('ok', !!ok); e.classList.toggle('cer', !ab);
+    e.querySelector('.num5').innerHTML = ok ? '✓' : ab ? n : CAND;
+    e.querySelector('.est').textContent = ok ? 'Hecho' : n === va ? 'Sigue este paso' : ab ? '' : `Se abre al terminar el paso ${n - 1}`;
+    b.classList.toggle('pri', n === va); b.disabled = !ab; if (b.tagName === 'A') b.hidden = !ab;
   });
-  $('jugar').textContent = !s ? 'Ver el cierre' : s[0] + s[1] ? `Seguir: nivel ${s[0] + 1}, ${K.dias[s[1]].toLowerCase()}` : 'Jugar el nivel 1';
-  $('juegos').innerHTML = ['laberinto', 'colorear', 'rompecabezas'].map((j, i) => `<article class="jg">${mini[j]()}<div><h3>${JUEGO[j]}</h3><p>${TXT[j]}</p><button class="pri" data-ir="${[0, 2, 4][i]}-0">Probar este juego</button></div></article>`).join('');
+  const pa = puntosAdn(); $('adnVisto').hidden = !abreP(4) || !!S.pasos[4] || !(mem.adn || pa); $('adnPts').textContent = pa ? `Llevas ${pa} de 100 puntos en este dispositivo.` : '';
+  $('abrir').textContent = S.libre ? 'Volver a pedir los pasos en orden' : 'Abrir todos los pasos para presentar';  $('jugar').textContent = !abreP(5) ? 'Jugar el nivel 1' : !s ? 'Ver el cierre' : s[0] + s[1] ? `Seguir: nivel ${s[0] + 1}, ${K.dias[s[1]].toLowerCase()}` : 'Jugar el nivel 1';
+  $('juegos').innerHTML = ['laberinto', 'colorear', 'rompecabezas'].map((j, i) => `<article class="jg">${mini[j]()}<div><h3>${JUEGO[j]}</h3><p>${TXT[j]}</p>${abreS([0, 2, 4][i], 0) ? `<button class="pri" data-ir="${[0, 2, 4][i]}-0">Jugar</button>` : `<button disabled>Se abre en el nivel ${[1, 3, 5][i]}</button>`}</div></article>`).join('');
   $('figJuego').innerHTML = mini.colorear();
-  $('tablero').innerHTML = K.semanas.map((x, w) => `<div class="sem"><b>${w + 1}</b><div><h3>${x.t}</h3><small>${JUEGO[x.juego]}${x.p.length ? ': ' + x.p.map(p => K.piezas[p].n).join(' y ') : ': toda la célula, medidores y compromisos'}</small></div><div class="dd">${K.dias.map((n, d) => `<button data-ir="${w}-${d}" class="${S.hecho[w + '-' + d] ? 'ok' : ''}" aria-label="Nivel ${w + 1}, ${n}${S.hecho[w + '-' + d] ? ', jugada' : ''}">${n}</button>`).join('')}</div></div>`).join('');
+  $('tablero').innerHTML = K.semanas.map((x, w) => `<div class="sem"><b>${w + 1}</b><div><h3>${x.t}</h3><small>${JUEGO[x.juego]}${x.p.length ? ': ' + x.p.map(p => K.piezas[p].n).join(' y ') : ': toda la célula, medidores y compromisos'}</small></div><div class="dd">${K.dias.map((n, d) => `<button data-ir="${w}-${d}" ${abreS(w, d) ? '' : 'disabled'} class="${S.hecho[w + '-' + d] ? 'ok' : ''}" aria-label="Nivel ${w + 1}, ${n}${S.hecho[w + '-' + d] ? ', jugada' : abreS(w, d) ? '' : ', bloqueado'}">${n}</button>`).join('')}</div></div>`).join('');
 };
 tocar($('anillo'), '.pz', t => capsula(t.dataset.p));
 $('inicio').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) empezar(...b.dataset.ir.split('-').map(Number)); });
 document.querySelectorAll('[data-vista]').forEach(b => { b.onclick = () => { location.hash = b.dataset.vista; }; });
 $('jugar').onclick = () => empezar(...(siguiente() || [7, 4]));
 $('seguir').onclick = () => irPaso([1, 2, 3, 4].find(n => !S.pasos[n]) || 5);
-$('verAdn').addEventListener('click', () => { hecho(4); inicio(); });
+$('verAdn').addEventListener('click', () => { mem.adn = 1; setTimeout(inicio, 300); });
+$('adnVisto').onclick = () => { hecho(4); inicio(); irPaso(5); };
+$('abrir').onclick = () => { S.libre = S.libre ? 0 : 1; guardar(); inicio(); scrollTo(0, 0); };
+addEventListener('focus', () => { if (!ses && !vista) inicio(); }); // al volver de la página del ADN
 $('reinicio').onclick = () => { $('reinicioSi').hidden = !$('reinicioSi').hidden; };
-$('reinicioSi').onclick = () => { S = nuevo(); guardar(); $('reinicioSi').hidden = true; inicio(); scrollTo(0, 0); };
+$('reinicioSi').onclick = () => { S = nuevo(); for (const k in mem) delete mem[k]; guardar(); $('reinicioSi').hidden = true; inicio(); scrollTo(0, 0); };
 
 /* SESIÓN */
 const PASOS = ['Relevo', 'Juego', 'Cosecha', 'Compromiso'];
@@ -377,7 +390,9 @@ const abrirVista = v => {
 
 /* ARRANQUE */
 const listo = Promise.race([window.claude?.use ? window.claude.use('db').then(d => { db = d; }).catch(() => {}) : Promise.resolve(), new Promise(f => setTimeout(f, 10000))]);
-const porHash = () => { const h = location.hash.slice(1); if (Object.hasOwn(VISTAS, h)) { if (vista !== h) abrirVista(h); return; } const m = /^#s([1-8])-([1-5])$/.exec(location.hash); if (m) { if (!ses || ses.w !== m[1] - 1 || ses.d !== m[2] - 1) empezar(m[1] - 1, m[2] - 1); } else if (ses || vista) irInicio(); };
+const porHash = () => { const h = location.hash.slice(1), pide = { recorrido: 2, celula: 3 }[h], q = /^#s([1-8])-([1-5])$/.exec(location.hash);
+  if ((pide && !abreP(pide)) || (q && !abreS(q[1] - 1, q[2] - 1))) { irInicio(); return irPaso([1, 2, 3, 4].find(n => !S.pasos[n]) || 5); }
+  if (Object.hasOwn(VISTAS, h)) { if (vista !== h) abrirVista(h); return; } const m = /^#s([1-8])-([1-5])$/.exec(location.hash); if (m) { if (!ses || ses.w !== m[1] - 1 || ses.d !== m[2] - 1) empezar(m[1] - 1, m[2] - 1); } else if (ses || vista) irInicio(); };
 addEventListener('hashchange', porHash);
 const arranca = d => { Object.assign(mem, d?.mem); if (d && d.ses) { ses = d.ses; pintar(); } else { inicio(); porHash(); } };
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ ses: ses && JSON.parse(JSON.stringify(ses)), mem: JSON.parse(JSON.stringify(mem)) }));
