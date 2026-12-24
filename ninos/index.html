@@ -443,7 +443,7 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
 <section class="band" id="galeria"><div class="in">
  <p class="kick">Galería</p>
  <h2>Niños y niñas haciendo</h2>
- <p class="lead" style="margin-top:12px">Por respeto a la protección de la imagen de los niños y niñas, los mostramos en acción, de espaldas o desde arriba, nunca con su rostro de frente.</p>
+ <p class="lead" style="margin-top:12px">Talleres, obras y momentos de nuestras experiencias con niños, niñas y sus familias.</p>
  <div class="gal" id="gal"></div>
 </div></section>
 
@@ -500,10 +500,14 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
 <script>
 {
  const g=[
-  ['materiales','Explorar semillas, tierra y hojas en el aula'],['pintar','Acuarela botánica'],['mascara','Decorar el antifaz entre dos'],
-  ['tierra','Preparar el terrario con las manos'],['lectura','Lectura en voz alta en el centro comercial'],['sembrar','Sembrar con cuchara de madera'],
-  ['tenis','Rayuela de charcos'],['manos','Stickers para el antifaz'],['mascara2','Cada niño personaliza su antifaz'],
-  ['ronda-piso','Trabajo en grupo sobre el piso'],['aros','Saltar entre aros'],['feria','Activación en el centro comercial']
+  ['g-acuarela','Acuarela en el atelier'],['g-astronautas','Trajes de astronauta hechos por los niños'],['g-cubismo1','Retratos inspirados en el cubismo'],
+  ['pintar','Acuarela botánica'],['g-clown','Clown y maquillaje artístico'],['g-vaca','Matera de papel maché'],
+  ['g-mache','Modelar con papel maché'],['mascara','Decorar el antifaz entre dos'],['g-peces','Peces de papel'],
+  ['g-camara','Una cámara de cartón para mirar la ciudad'],['tierra','Preparar el terrario con las manos'],['g-unicornio','Máscara de animal fantástico'],
+  ['g-mosaico','Mosaico de papel seda'],['lectura','Lectura en voz alta en el centro comercial'],['g-cubismo2','Cada retrato, una forma de verse'],
+  ['g-mariquitas','Mariquitas de plastilina en la huerta'],['sembrar','Sembrar con cuchara de madera'],['g-gato','Las familias también crean'],
+  ['g-ave','Ave pintada a mano'],['tenis','Rayuela de charcos'],['manos','Stickers para el antifaz'],
+  ['mascara2','Cada niño personaliza su antifaz'],['aros','Saltar entre aros'],['feria','Activación en el centro comercial']
  ];
  document.getElementById('gal').innerHTML=g.map(([f,c])=>`<figure><img src="img/${f}.webp" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 }
