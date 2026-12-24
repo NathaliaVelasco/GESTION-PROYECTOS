@@ -105,6 +105,11 @@ nav a:hover,nav a:focus-visible{background:var(--leaf2)}
 .list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .list li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:baseline}
 .list li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,var(--heart));transform:translateY(1px)}
+.media .libro{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:start;gap:10px}
+.media .libro a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.media .libro a:first-child{grid-row:span 2}
+.media .libro img{border-radius:0;width:100%;height:100%;object-fit:cover;aspect-ratio:1059/1500}
+.media .libro a:first-child img{aspect-ratio:auto}
 .panels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .panels img{border-radius:8px;aspect-ratio:1/2;object-fit:cover;width:100%}
 .route{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line)}
@@ -210,10 +215,10 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
   <a class="cta" href="#contacto">Diseñemos tu próxima experiencia</a>
  </div>
  <div class="collage" aria-hidden="true">
-  <figure class="a"><img src="img/siembra-ronda.webp" alt=""></figure>
-  <figure class="b"><img src="img/aros.webp" alt=""></figure>
-  <figure class="c"><img src="img/stickers.webp" alt=""></figure>
-  <svg viewBox="0 0 60 56" style="width:13%;right:4%;top:2%"><path d="M30 55C11 41 1 31 1 17A15 15 0 0 1 30 9a15 15 0 0 1 29 8c0 14-10 24-29 38Z" fill="#8A3300"/><path d="M30 46C16 36 9 29 9 19a10 10 0 0 1 21-5 10 10 0 0 1 21 5c0 10-7 17-21 27Z" fill="#BE1A82"/><path d="M30 39C20 32 15 27 15 20a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 7-5 12-15 19Z" fill="#F2A03D"/></svg>
+  <figure class="a"><img src="img/madres-pegar.webp" alt=""></figure>
+  <figure class="b"><img src="img/madres-tarjeta.webp" alt="" style="object-position:50% 72%"></figure>
+  <figure class="c"><img src="img/madres-pintar.webp" alt="" style="object-position:50% 60%"></figure>
+  <svg viewBox="-2 -8 64 66" overflow="visible" style="width:13%;right:4%;top:2%"><path d="M30 55C11 41 1 31 1 17A15 15 0 0 1 30 9a15 15 0 0 1 29 8c0 14-10 24-29 38Z" fill="#8A3300"/><path d="M30 46C16 36 9 29 9 19a10 10 0 0 1 21-5 10 10 0 0 1 21 5c0 10-7 17-21 27Z" fill="#BE1A82"/><path d="M30 39C20 32 15 27 15 20a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 7-5 12-15 19Z" fill="#F2A03D"/></svg>
   <svg viewBox="0 0 40 40" style="width:9%;left:0;bottom:20%"><path d="M20 2l4.7 12.2L38 15l-10 8.6L31 37l-11-7-11 7 3-13.4L2 15l13.3-.8Z" fill="#F2A03D"/></svg>
  </div>
 </div></section>
@@ -351,6 +356,36 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
 
  <article class="case flip">
   <div class="media">
+   <div class="libro">
+    <a href="img/libro-portada.webp" target="_blank"><img src="img/libro-portada.webp" alt="Portada del cuento: May y su abuelo Manolo junto al globo" loading="lazy"></a>
+    <a href="img/libro-pg3.webp" target="_blank"><img src="img/libro-pg3.webp" alt="Página para colorear: el globo sobre las nubes" loading="lazy"></a>
+    <a href="img/libro-pg7.webp" target="_blank"><img src="img/libro-pg7.webp" alt="Página para colorear: el reino de las botellas" loading="lazy"></a>
+    <a href="img/libro-pg11.webp" target="_blank"><img src="img/libro-pg11.webp" alt="Página para colorear: el reino del agua" loading="lazy"></a>
+    <a href="img/libro-pg15.webp" target="_blank"><img src="img/libro-pg15.webp" alt="Página para colorear: May y Manolo con el mago" loading="lazy"></a>
+   </div>
+   <p class="cap">Portada a color y páginas para colorear. Toca cada página para verla completa.</p>
+  </div>
+  <div>
+   <span class="tag">Experiencia focalizada · Cuento para colorear</span>
+   <h3>Expedición a un mundo mágico</h3>
+   <p class="sub">Un cuento ilustrado que se lee, se colorea y se recorre</p>
+   <p class="d">Creamos este cuento ilustrado para la campaña de octubre de Centro Mayor, dedicada a la magia, la imaginación y la creatividad. May, una niña de 7 años, y su abuelo Manolo viajan en globo por siete reinos y conocen a sus guardianes: los personajes que, como esculturas, habitan las plazoletas del centro comercial.</p>
+   <div class="big">
+    <div><b>7</b><span>reinos y guardianes</span></div>
+    <div><b>24</b><span>páginas ilustradas</span></div>
+    <div><b>1</b><span>recorrido real por el centro comercial</span></div>
+   </div>
+   <ul class="list">
+    <li>La historia empieza en la entrada principal y termina en la puerta 3: cada lector puede hacer el recorrido a pie y encontrarse con los personajes.</li>
+    <li>Inspirado en los viajes de Julio Verne, con un circo como mundo mágico.</li>
+    <li>Personajes propios, con historia y personalidad, creados para la marca.</li>
+    <li>Portada a color y páginas en línea para que cada niño las coloree.</li>
+   </ul>
+  </div>
+ </article>
+
+ <article class="case">
+  <div class="media">
    <img src="img/biblioteca.webp" alt="Escenografía de biblioteca con poltrona, tapete y libros" loading="lazy" style="aspect-ratio:4/5">
    <p class="cap">La escenografía de biblioteca: poltrona, tapete y el personaje del libro en relieve.</p>
   </div>
@@ -372,7 +407,7 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
   </div>
  </article>
 
- <article class="case">
+ <article class="case flip">
   <div>
    <span class="tag">Campaña educativa · Club infantil 2024</span>
    <h3>Explorando el mundo de las emociones</h3>
@@ -404,7 +439,7 @@ footer.f .in{border-top:1px solid #565a31;padding-top:18px}
   </div>
  </article>
 
- <article class="case flip">
+ <article class="case">
   <div class="media">
    <div class="trio">
     <img src="img/feria.webp" alt="Vista desde arriba de la activación en el centro comercial" loading="lazy">
