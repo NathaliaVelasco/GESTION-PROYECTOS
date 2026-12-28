@@ -8,4 +8,5 @@ Disallow: /el-expreso-de-la-salud/
 Disallow: /megalabs-circuito-del-reconocimiento/
 Disallow: /megalabs-ruta-de-experiencia/
 Disallow: /ninos/
+Disallow: /cultivando/
 Sitemap: https://www.experienciasimone.com/sitemap.xml
