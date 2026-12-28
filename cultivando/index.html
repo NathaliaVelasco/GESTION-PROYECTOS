@@ -26,7 +26,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .cen{height:150px;margin:auto calc(50% - 50vw) 0;background:var(--fc);-webkit-mask:var(--cenAb) center bottom/auto 100% repeat-x;mask:var(--cenAb) center bottom/auto 100% repeat-x;pointer-events:none}
 .cen.arr{height:150px;margin:-18px calc(50% - 50vw) 0;-webkit-mask:var(--cenArr) center top/auto 100% repeat-x;mask:var(--cenArr) center top/auto 100% repeat-x}
 nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linea);z-index:5}
-nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{font-size:14px;font-weight:600;color:var(--gris);display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px}
 nav button[aria-current=page]{color:var(--verde);background:var(--suave)}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -95,6 +95,13 @@ textarea:focus,input:focus{border-color:var(--verde);outline:0}
 .op button[aria-pressed=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
 .sem7{display:flex;gap:7px;justify-content:center}.sem7 i{width:26px;height:26px;border-radius:2px 60% 2px 60%;background:#e6edd8}
 .fras button{font:italic 600 18px/1.35 var(--mano);border-radius:20px;padding:10px 18px}
+.lee{font:500 23px/1.5 var(--mano)!important;color:var(--tinta);max-width:30ch;text-wrap:pretty}
+.asoma{animation:asoma 1.2s ease var(--d) both}@keyframes asoma{from{opacity:0;filter:blur(3px)}}
+.semana{margin-top:26px}.semana h2{font-size:21px}.album{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.lam{position:relative;aspect-ratio:.8;border-radius:14px;border:2px solid var(--linea);background:#fff;padding:0;overflow:hidden;display:grid;place-items:center;transition:transform .2s}.lam canvas{width:100%;height:100%;display:block}.lam:is(button):hover{transform:translateY(-4px)}
+.lam i{position:absolute;left:0;bottom:0;font:600 14px/1 Fredoka,sans-serif;background:#fff;color:var(--gris);padding:5px 8px 5px 6px;border-radius:0 12px 0 0}.lam.si{border:3px solid var(--k)}.lam.si i{color:var(--tinta)}.lam.no{border:2px dashed #d5dfc0;background:#fafcf5}.lam.no i{position:static;background:none;color:#6d7657;font-size:19px}
+.grande{width:min(230px,calc(40svh*.8));border:3px solid var(--k);border-radius:18px;background:#fff}
+@media(max-width:400px){nav button{font-size:13px;letter-spacing:-.01em}}@media(min-width:900px){.album{grid-template-columns:repeat(7,1fr);gap:14px}}
 /* avatar */
 .duo{display:grid;gap:14px}
 .ops{display:grid;gap:10px}.ops button{border:2px solid var(--linea);border-radius:18px;padding:12px 16px;text-align:left;line-height:1.3;background:#fff}
@@ -162,6 +169,7 @@ dialog>div{display:grid;gap:14px;justify-items:center}dialog h2{font-size:27px}
 <nav id="nav" aria-label="Secciones"><div>
 <button data-ir="hoy"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V10M12 13C7 13 5 10 5 6c4 0 7 2 7 7zM12 11c0-4 3-7 7-7 0 4-2 7-7 7z"/></svg>Hoy</button>
 <button data-ir="abonos"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h9v11H5zM13 14l7-6M18 6l4 4M5 9c0-6 7-6 7 0"/></svg>Abonos</button>
+<button data-ir="coleccion"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M8 6V5a2 2 0 012-2h8a2 2 0 012 2v11a2 2 0 01-2 2h-3M9.500 17v-5M9.500 14c-2 0-3-1-3-3 2 0 3 1 3 3zM9.500 13c0-2 1-3 3-3 0 2-1 3-3 3z"/></svg>Colección</button>
 <button data-ir="avance"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Avance</button>
 <button data-ir="cuaderno"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 012 2v16H7a2 2 0 01-2-2zM9 8h6M9 12h6"/></svg>Cuaderno</button></div></nav>
 <section id="est" aria-label="Taller de dibujo"><header><button class="b3" id="desh">Deshacer</button><p id="inv"></p><button class="b3" id="listo">Listo</button></header>
@@ -274,7 +282,7 @@ const G = { especie: 'M12 22v-8M12 14c-6 0-8-4-7-8 2 0 3 0 4 1 0-2 1-4 3-5 2 1 3
 const INS = [
   {k: 'semilla', g: 0, c: '#5b7a1f', n: 'Semilla', de: 'Sacaste tu primera tarjeta', m: 1, v: () => S.dias.length},
   {k: 'raiz', g: 0, c: '#8a5a2b', n: 'Raíz', de: 'Le diste un lugar en tu día', m: 1, v: () => S.cal ? 1 : 0},
-  {k: 'mano', g: 0, c: '#be1a82', n: 'Mano creadora', de: '3 dibujos intervenidos', m: 3, v: conArte},
+  {k: 'mano', g: 0, c: '#be1a82', n: 'Mano creadora', de: '3 tarjetas coloreadas', m: 3, v: conArte},
   {k: 'voz', g: 0, c: '#0a8a90', n: 'Voz visible', de: '5 preguntas respondidas', m: 5, v: conTexto},
   {k: 'sol', g: 0, c: '#e8960c', n: 'Volver a la luz', de: 'Regresaste después de una pausa', m: 1, v: volvio},
   {k: 'especie', g: 0, c: '#7a4aa0', n: 'Especie única', de: 'Armaste tu avatar', m: 1, v: () => lst(S.av?.c).length ? 1 : 0},
@@ -366,7 +374,7 @@ const deDia = x => x.k === 'f' ? CITAS[x.n] : x.k === 'r' ? RESP[x.n] : CARTAS[x
 const toca = () => { const l = delCiclo(), e = RUTA[l.length + 1], libreE = Object.values(RUTA).filter(q => !l.some(x => x.k === q[0] && x.n === q[1])); return e && libreE.includes(e) ? e : quedan(-1).length ? null : libreE[0] || 'fin' };
 /* los dibujos rotan: siempre sale uno de los que menos se han usado y que no se haya visto en los últimos días */
 const GENTE = ['calma', 'abrazo', 'viento', 'quietud', 'abrir', 'pensar', 'pasto', 'pintar', 'estirar', 'respirar', 'escribir', 'taza', 'dormir', 'caminar', 'rodillas', 'yoga', 'regar', 'leer'], PROPIO = ['arbol', 'manos', 'frasco', 'materiales'];
-const turno = c => { if (c != null && PROPIO.includes(CARTAS[c].d)) return CARTAS[c].d; const u = S.dias.filter(x => x.k !== 'r').map(dib), v = n => u.filter(x => x === n).length, L = GENTE.filter(n => !u.slice(-4).includes(n)), m = Math.min(...L.map(v)), q = L.filter(n => v(n) === m); return q[Math.random() * q.length | 0] };
+const turno = c => { if (c != null && PROPIO.includes(CARTAS[c].d)) return CARTAS[c].d; const u = S.dias.map(dib), v = n => u.filter(x => x === n).length, L = GENTE.filter(n => !u.slice(-4).includes(n)), m = Math.min(...L.map(v)), q = L.filter(n => v(n) === m); return q[Math.random() * q.length | 0] };
 
 /* ---------- abonos: habitarse, sostener y encontrarse ---------- */
 const SPR = ['palabra', 'gesto', 'tiempo', 'respeto'], NACE = ['una mariposa', 'un hongo', 'una amapola', 'un brote'];
@@ -567,14 +575,28 @@ const DAR = {
 };
 const dar = () => [...(para === 'otro' ? lst(S.av?.u).map(u => DAR[u]).filter(Boolean) : []), ...GRUPOS[para].l];
 let paso = 0, para = 'mi', dosis = null;
-const LADOS = {portada: 'siembra', hola: 'brote', necesitas: 'riego', especie: 'pala', ficha: 'tutor', momento: 'cielo', hoy: 'cielo', mazo: 'siembra', carta: 'tijeras', frase: 'sobre', respira: 'brote', abonos: 'riego', avance: 'cosecha', cuaderno: 'pala', palabras: 'sobre'};
-const mitad = (h, c) => `<div class="sec"><h2>Intervén el dibujo</h2><p>${invita(h)}</p><button class="lienzo" data-a="taller" aria-label="Abrir el taller de dibujo"><canvas id="mi" width="720" height="900"></canvas><span>${(ARTE[h.d] || []).length ? 'Seguir dibujando' : 'Colorear, rayar o escribir'}</span></button></div>
+const LADOS = {portada: 'siembra', hola: 'brote', necesitas: 'riego', especie: 'pala', ficha: 'tutor', momento: 'cielo', hoy: 'cielo', mazo: 'siembra', carta: 'tijeras', frase: 'sobre', respira: 'brote', abonos: 'riego', avance: 'cosecha', cuaderno: 'pala', palabras: 'sobre', coleccion: 'sobre'};
+// el mensaje aparece solo, frase por frase; lo demás espera a que la persona termine de leer
+const leida = h => h.leido || h.visto || h.est;
+const pausado = (t, h) => { if (leida(h)) return t; let d = .7; return t.match(/[^.!?:;]+[.!?:;]*”?\s*/g).map(f => { const r = `<span class="asoma" style="--d:${d.toFixed(1)}s">${f}</span>`; d += 1.1 + f.length * .032; return r }).join('') };
+const espera = (t, h) => leida(h) ? '' : `<div class="pie asoma" style="--d:${(1.4 + t.length * .032 + (t.match(/[.!?:;]/g) || []).length * 1.1).toFixed(1)}s"><button class="b" data-a="leida">Ya la leí con calma</button></div><p class="nota" style="text-align:center">Léela despacio. Si quieres verla completa, toca el mensaje.</p>`;
+const haz = c => `<div class="haz" id="haz"><div><h3>Hoy</h3>${c.h}</div><div><h3>Se nota cuando</h3>${c.n}</div></div>`;
+const mitad = (h, c) => `
     <div class="sec"><h2><label for="txt">${c.p}</label></h2><textarea id="txt" maxlength="600" placeholder="Una frase basta. También puede ser una sola palabra.">${E(h.txt)}</textarea></div>
     <div class="sec"><h2>¿Cómo se notó en lo que hiciste?</h2><p>Si ya la pusiste en práctica, escoge lo que más se parezca.</p><div class="op">${SENAS.map((s, i) => `<button data-s="${i}" aria-pressed="${h.s === i}">${s}</button>`).join('')}</div>
-    <div class="pie" style="margin-top:12px"><button class="b" data-a="hecha">${h.est ? 'Guardar cambios' : 'La puse en práctica'}</button>${h.est ? '' : '<button class="b2" data-a="brote">La dejo como brote para más tarde</button>'}</div></div>`;
+    <div class="pie" style="margin-top:12px"><button class="b" data-a="hecha">${h.est ? 'Guardar cambios' : 'La puse en práctica'}</button>${h.est ? '' : '<button class="b2" data-a="brote">La dejo como brote para más tarde</button>'}</div><p class="nota" style="text-align:center">Esta tarjeta ya está en tu colección. La puedes colorear cuando quieras.</p></div>`;
 const palabras = () => `<div class="sec"><h1 style="font-size:28px">Todo está en la palabra</h1><p>Cuando relatamos lo que nos pasa por dentro, le damos orden al caos. No siempre encontramos las palabras adecuadas, pero las bien hilvanadas abren las ventanas de otra alma.</p>
     <div class="pals">${[['si', 'Palabras que me potencian', 'Ej.: puedo'], ['no', 'Palabras que quiero soltar', 'Ej.: nunca']].map(([k, n, h]) => `<form data-pf="${k}"><b>${n}</b><input type="text" maxlength="28" placeholder="${h}" aria-label="${n}"><button class="b2" style="min-height:44px;padding:8px">Agregar</button><ul>${S.pal[k].map((w, i) => `<li><button type="button" data-pw="${k}${i}" class="${w.x ? 'x' : ''}">${E(w.w)}</button></li>`).join('')}</ul></form>`).join('')}</div><p class="nota">Toca una palabra de la segunda lista para tacharla. Si tocas una de la primera, se borra.</p></div>`;
+/* ---------- la colección del mes: cada tarjeta leída entra en línea y toma color cuando la persona quiere ---------- */
+const DIAS = 35, conColor = x => !!(ARTE[x.d] || []).length;
+const lamina = (x, i) => x ? `<button class="lam${conColor(x) ? ' si' : ''}" style="--k:${colDe(x)}" data-l="${x.d}" aria-label="Día ${i + 1}: ${E(deDia(x).t)}${conColor(x) ? ', con color' : ', sin colorear'}"><canvas width="184" height="230" data-mini="${x.d}"></canvas><i>${i + 1}</i></button>` : `<div class="lam no"><i>${i + 1}</i></div>`;
 const V = {
+  coleccion() {
+    const l = delCiclo(), n = l.filter(conColor).length;
+    return `${marca()}<div class="sec" style="margin-top:14px"><h1>Mi colección</h1><p>Cada tarjeta que lees se guarda aquí en blanco y negro. Tócala para colorearla hoy, el domingo o cuando tengas ganas. Nada se vence.</p>
+    <p style="font-weight:700">${l.length ? `${l.length} de ${DIAS} ${l.length > 1 ? 'tarjetas reunidas' : 'tarjeta reunida'}, ${n} con color` : 'Saca tu primera tarjeta y empieza la colección.'}</p></div>
+    ${[0, 1, 2, 3, 4].map(w => { const s = l.slice(w * 7, w * 7 + 7), c = s.filter(conColor).length; return `<section class="semana"><h2>Semana ${w + 1}${c === 7 ? ' <span class="estr" style="display:inline" role="img" aria-label="completa">★</span>' : ''}</h2><p class="nota">${c === 7 ? 'Toda la semana tiene tus colores' : s.length ? `${c} de 7 con color` : 'Por descubrir'}</p><div class="album">${[...Array(7)].map((_, i) => lamina(s[i], w * 7 + i)).join('')}</div></section>` }).join('')}
+    <div class="pie">${n ? '<button class="b2" data-a="poster">Guardar mi colección como imagen</button>' : ''}</div>${cen}` },
   portada() { return `<div class="cen arr" aria-hidden="true"></div><div class="port"><canvas id="po" role="img" aria-label="Rostro con cabello de hojas que se llena de color"></canvas><h1>Cultivando</h1><h2>Equilibrio y armonía para el alma</h2><p class="frase" style="font-size:19px;max-width:26ch">Una ruta para ser jardinero o jardinera de tus propias emociones</p></div>
     <div class="pie"><button class="b" data-ve="hola">Explorar mi jardín</button></div>${cen}` },
   hola() { return `${marca(1)}${peq('p_regar')}<div class="centro" style="margin-top:16px"><h1 style="font-size:44px">¡Hola!</h1><p style="font-size:18px;font-weight:600">Este es un espacio para ti, una persona valiente que valora el presente, el equilibrio y la armonía.</p>
@@ -582,7 +604,7 @@ const V = {
     <input type="text" id="per" maxlength="24" placeholder="¿Cómo te llamas?" aria-label="Tu nombre" autocomplete="given-name" value="${E(S.per)}" style="max-width:360px;text-align:center"></div>
     <div class="pie"><button class="b" data-ve="necesitas">Seguir</button></div>${cen}` },
   necesitas() { return `${marca(2)}<div class="sec" style="margin-top:14px"><img src="${DIB.materiales.l}" alt="" style="height:170px;margin:0 auto -6px;display:block"><h1>${S.per ? E(S.per) + ', ¿qué necesitas?' : '¿Qué necesitas?'}</h1><div class="lista">
-    <div>${im('pala', '')}<p><b>Tus manos</b>Confía en su poder creador. Aquí se colorea, se raya y se escribe.</p></div>
+    <div>${im('pala', '')}<p><b>Tus manos</b>Confía en su poder creador. Cada tarjeta que lees entra a tu colección para que la colorees, la rayes o escribas en ella.</p></div>
     <div>${im('sobre', '')}<p><b>Cinco minutos</b>Una tarjeta al día, al azar, para tu mente, tu respiración o tu alimentación.</p></div>
     <div>${im('lata', '')}<p><b>Abonos emocionales</b>Palabras, gestos y tiempo que das y te das.</p></div></div>
     <h2 style="margin-top:12px">Y una frase que te riegue</h2><div class="op fras">${FRASES.map(f => `<button data-fr="${f}" aria-pressed="${S.fra === f}">${f}</button>`).join('')}</div>
@@ -611,19 +633,19 @@ const V = {
     const fin = e === 'fin' && (!h || h.visto);
     return `${marca()}<div class="duo hoy"><div class="planta" id="pla"><canvas id="pl" role="img" aria-label="Tu planta: ${n} de 27 ramos con color"></canvas>${vuelan(S.av?.h)}<button class="regar" data-ir2="abonos">${im('lata', '')}Abonar</button></div><div class="centro">
     <h1>${S.per ? 'Hola, ' + E(S.per) : E(S.nom || 'Tu planta')}</h1>${S.fra ? `<p class="frase">${E(S.fra)}</p>` : ''}<p>${n ? `${n} de 27 ramos ya ${n > 1 ? 'tienen' : 'tiene'} color` : 'Tu follaje espera su primer color'}${br ? `. Hay ${br} ${br > 1 ? 'brotes' : 'brote'} por poner en práctica` : ''}.</p>
-    ${fin ? '<button class="b" data-a="ciclo">Sembrar otra temporada</button>' : !h ? `<button class="b" data-a="sacar">${!e ? 'Sacar mi tarjeta de hoy' : e[0] === 'r' ? 'Hoy toca respirar' : 'Abrir la frase de hoy'}</button>` : !h.visto ? '<button class="b" data-a="carta">Seguir donde iba</button>' : `<p style="font-weight:700">Por hoy es suficiente. Mañana seguimos.</p><button class="b2" data-a="carta">${h.est ? 'Volver a lo de hoy' : 'Ya la puse en práctica'}</button><button class="b3" data-a="respiro">Respirar un minuto</button>`}
+    ${fin ? '<button class="b" data-a="ciclo">Sembrar otra temporada</button>' : !h ? `<button class="b" data-a="sacar">${!e ? 'Sacar mi tarjeta de hoy' : e[0] === 'r' ? 'Hoy toca respirar' : 'Abrir la frase de hoy'}</button>` : !h.visto ? '<button class="b" data-a="carta">Seguir donde iba</button>' : `<p style="font-weight:700">Por hoy es suficiente. Mañana seguimos.</p><button class="b2" data-a="carta">${h.est ? 'Volver a lo de hoy' : 'Ya la puse en práctica'}</button><button class="b3" data-a="colorea">${conColor(h) ? 'Seguir coloreando la tarjeta de hoy' : 'Colorear la tarjeta de hoy'}</button><button class="b3" data-a="respiro">Respirar un minuto</button>`}
     <div class="sem7" role="img" aria-label="Tus últimos siete días">${sem}</div></div></div>${pruebas()}${cen}` },
   mazo() { return `${marca()}<div class="centro" style="margin-top:26px"><h1>¿Qué quieres cultivar hoy?</h1><p>El amarillo es la mente, el azul es la respiración y el naranja es la alimentación consciente. La tarjeta la escoge el azar.</p></div>
     <div class="mazo">${FAM.map((f, i) => `<button data-f="${i}" style="background:${f.col};color:#fff" ${quedan(i).length ? '' : 'disabled hidden'}><span style="color:${f.tinta}">${f.nom}</span></button>`).join('')}</div>
     <div class="centro" style="margin-bottom:24px"><button class="b2" data-f="-1">Que decida el azar</button></div>${cen}` },
   carta() {
     const h = hoy(), c = CARTAS[h.c], f = FAM[c.f];
-    return `<div class="cen arr" aria-hidden="true"></div><article class="carta"><p class="lema">${f.lema}</p><h1>${c.t}</h1><p>${c.i}</p>
-    <div class="haz"><div><h3>Hoy</h3>${c.h}</div><div><h3>Se nota cuando</h3>${c.n}</div></div></article>${mitad(h, c)}${cen}` },
+    return `<div class="cen arr" aria-hidden="true"></div><article class="carta"><p class="lema">${f.lema}</p><h1>${c.t}</h1><p class="lee">${pausado(c.i, h)}</p>
+    ${leida(h) ? haz(c) : ''}</article>${leida(h) ? mitad(h, c) : espera(c.i, h)}${cen}` },
   frase() {
     const h = hoy(), c = CITAS[h.n];
-    return `<div class="cen arr" aria-hidden="true"></div><article class="carta"><div class="estr" aria-hidden="true">★★★★★★</div><blockquote class="cita" style="margin:0">“${c.q}”</blockquote><p class="autor">${c.a}</p>
-    <div class="haz"><div><h3>Hoy</h3>${c.h}</div><div><h3>Se nota cuando</h3>${c.n}</div></div></article>${c.pal ? palabras() : ''}${mitad(h, c)}${cen}` },
+    return `<div class="cen arr" aria-hidden="true"></div><article class="carta"><div class="estr" aria-hidden="true">★★★★★★</div><blockquote class="cita" style="margin:0">${pausado('“' + c.q + '”', h)}</blockquote><p class="autor">${c.a}</p>
+    ${leida(h) ? haz(c) : ''}</article>${leida(h) ? (c.pal ? palabras() : '') + mitad(h, c) : espera(c.q, h)}${cen}` },
   respira() {
     const h = hoy(), r = resp(), dia = !libre && h?.k === 'r';
     return `${marca()}<div class="centro resp" style="margin-top:12px"><h1>${r.t}</h1><p>${r.i}</p><canvas id="re" width="720" height="900" role="img" aria-label="El personaje respira contigo"></canvas>
@@ -650,12 +672,12 @@ const V = {
     ${T.length > 1 ? `<div class="sec"><h2>Tu pensamiento, visible</h2><div class="dos"><p><b>Lo primero que escribiste</b>${E(T[0].txt)}</p><p><b>Lo más reciente</b>${E(T.at(-1).txt)}</p></div><p>¿Qué ves distinto entre las dos?</p></div>` : ''}
     <div class="sec"><h2>Insignias por poner en práctica</h2><div class="ins">${gr(1)}</div></div><div class="sec"><h2>Insignias por avanzar</h2><div class="ins">${gr(0)}</div></div>
     <div class="pie"><button class="b2" data-ve="ficha">Ver mi ficha</button><button class="b2" data-a="recordar">Cambiar mi recordatorio</button><p class="nota" style="text-align:center;max-width:44ch">Cultivando acompaña tu bienestar desde el arte. No reemplaza la atención de un profesional de la salud.</p></div>${cen}` },
-  cuaderno() { return `${marca()}<div class="sec" style="margin-top:14px;margin-bottom:26px"><h1>Mi cuaderno</h1><p>${S.dias.length ? 'Tus dibujos, tus palabras y lo que hiciste con ellas.' : 'Aquí se guardarán tus dibujos y tus palabras. Todavía está en blanco.'}</p><button class="b2" data-ve="palabras">Mis dos listas de palabras</button>
+  cuaderno() { return `${marca()}<div class="sec" style="margin-top:14px;margin-bottom:26px"><h1>Mi cuaderno</h1><p>${S.dias.length ? 'Tus palabras y lo que hiciste con ellas.' : 'Aquí se guardarán tus dibujos y tus palabras. Todavía está en blanco.'}</p><button class="b2" data-ve="palabras">Mis dos listas de palabras</button>
     ${[...S.dias].reverse().map(x => { const c = deDia(x); return `<article class="hoja"><button class="l" data-t="${x.d}" aria-label="Abrir dibujo de ${c.t}"><canvas width="184" height="230" data-mini="${x.d}"></canvas></button><div><small>${bonita(x.d)}</small><h3>${c.t}</h3>${x.txt ? `<p>${E(x.txt)}</p>` : ''}${x.est ? `<p style="font-weight:700;color:var(--verde)">${x.s != null ? SENAS[x.s] : 'En práctica'}</p>` : `<button class="b2" data-p="${x.d}">Ya la puse en práctica</button>`}</div></article>` }).join('')}</div>${cen}` },
 };
 const pruebas = () => `<div class="prueba">Solo para probar el prototipo<br><button class="b3" data-a="manana">Pasar al día siguiente</button><button class="b3" data-a="pausa">Saltar cuatro días</button><button class="b3" data-ve="portada">Ver la bienvenida</button><button class="b3" data-a="cero">Empezar de cero</button></div>`;
 const quedan = f => { const u = new Set(delCiclo().map(x => x.c)); return CARTAS.map((c, i) => i).filter(i => !u.has(i) && (f < 0 || CARTAS[i].f === f)) };
-const INTRO = ['portada', 'hola', 'necesitas', 'especie', 'ficha', 'momento'], ANCHAS = ['especie', 'ficha', 'hoy', 'portada'];
+const INTRO = ['portada', 'hola', 'necesitas', 'especie', 'ficha', 'momento'], ANCHAS = ['especie', 'ficha', 'hoy', 'portada', 'coleccion'];
 
 function pinta(o = {}) {
   if ((!S.av || !S.listo) && !INTRO.includes(vista)) vista = 'portada';
@@ -669,7 +691,6 @@ function pinta(o = {}) {
   document.querySelectorAll('nav button').forEach(b => { const s = b.dataset.ir === (['mazo', 'carta', 'frase', 'respira'].includes(vista) ? 'hoy' : vista === 'palabras' ? 'cuaderno' : vista); s ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') });
   if ($('re')) preparaResp(); if ($('po')) despierta($('po')); if ($('av')) avatar($('av'), {pleno: true, sinAbonos: true});
   if ($('pl')) { avatar($('pl'), {nuevo: o.nuevo, nuevoAb: o.abono}); if (o.abono && !quieto()) { $('pla').insertAdjacentHTML('beforeend', `<div class="riega">${im('lata', '')}${gotas(94, 62, 8, 170)}</div>`); setTimeout(() => app.querySelector('.riega')?.remove(), 3100) } }
-  if ($('mi')) mini($('mi'), hoy());
   app.querySelectorAll('[data-mini]').forEach(c => mini(c, S.dias.find(x => x.d === c.dataset.mini)));
 }
 const ir = (v, o) => { vista = v; app.style.animation = 'none'; void app.offsetWidth; app.style.animation = ''; pinta(o); scrollTo(0, 0) };
@@ -683,6 +704,23 @@ async function fichaImagen() {
   x.textAlign = 'left'; let y = 1010;
   for (const [k, n] of FICHA) { const t = k === 'nom' ? S.nom : S.fi[k] || ''; x.fillStyle = v; x.font = 'italic 600 28px Montserrat, sans-serif'; x.fillText(n, 90, y); const w = Math.max(270, x.measureText(n).width + 24); x.strokeStyle = '#cfdcb5'; x.lineWidth = 3; x.beginPath(); x.moveTo(90 + w, y + 10); x.lineTo(990, y + 10); x.stroke(); x.fillStyle = '#2a3517'; let z = 36; do x.font = `italic 600 ${z--}px Lora, serif`; while (x.measureText(t).width > 890 - w && z > 20); x.fillText(t, 96 + w, y); y += 64 }
   x.save(); x.beginPath(); x.rect(0, 1275, W, 225); x.clip(); x.drawImage(tinte(ab, v), 0, 1290, W, W * ab.height / ab.width); x.restore();
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+
+function verLamina(k) {
+  const x = S.dias.find(q => q.d === k), c = deDia(x);
+  dialogo(`<canvas width="432" height="540" id="gr" class="grande" style="--k:${colDe(x)}"></canvas><h2>${c.t}</h2><p>${c.q ? '“' + c.q + '”' : c.i}</p><button class="b" id="pint">${conColor(x) ? 'Seguir coloreando' : 'Colorear'}</button><button class="b3" data-x>Cerrar</button>`);
+  mini($('gr'), x); $('pint').onclick = () => { $('dlg').close(); abre(k) };
+}
+async function coleccionImagen() { // las 35 tarjetas en una sola lámina
+  try { await Promise.all(['500 58px Montserrat', '600 34px Fredoka'].map(f => document.fonts.load(f))) } catch {}
+  const W = 1080, H = 2080, c = lona(W, H), x = c.getContext('2d'), l = delCiclo(), ab = await img(IC.cenAb); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.fillStyle = '#8e0f14'; x.font = '500 58px Montserrat, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '9px'; x.fillText('CULTIVANDO', W / 2, 100); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  x.fillStyle = '#35500f'; x.font = '600 34px Fredoka, sans-serif'; x.fillText(S.per ? 'La colección de ' + S.per : 'Mi colección', W / 2, 156);
+  for (let i = 0; i < DIAS; i++) { const X = 60 + i % 5 * 195, Y = 196 + (i / 5 | 0) * 240, q = l[i]; x.save(); x.beginPath(); x.roundRect(X, Y, 180, 225, 16); x.save(); x.clip();
+    if (q) { const m = lona(360, 450); await mini(m, q); x.drawImage(m, X, Y, 180, 225) } else { x.fillStyle = '#f3f7ea'; x.fill(); x.fillStyle = '#9aa684'; x.fillText(i + 1, X + 90, Y + 124) }
+    x.restore(); x.lineWidth = 4; x.strokeStyle = q ? colDe(q) : '#dfe7cd'; x.stroke(); x.restore() }
+  const im = tinte(ab, '#35500f'); x.drawImage(im, 0, 0, im.width, im.height * .62, 0, 1890, W, W * im.height * .62 / im.width);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 
@@ -708,12 +746,14 @@ const A = {
   entrar() { S.listo = true; guardar(); ir('hoy') },
   recordar() { ir('momento') },
   async ics() { if (await baja('cultivando.ics', new Blob([ics()], {type: 'text/calendar'}))) { S.cal = true; S.listo = true; guardar(); revisa(() => ir('hoy')) } else dialogo('<h2>No se pudo descargar aquí</h2><p>Pon una alarma diaria en tu celular con el nombre “Mi tarjeta de Cultivando”.</p><button class="b" data-x>Entendido</button>') },
-  sacar() { const e = toca(); if (!e) return ir('mazo'); if (e === 'fin') return; libre = 0; S.dias.push({d: dia(), k: e[0], n: e[1], g: e[0] === 'f' ? turno() : RESP[e[1]].d, est: 0, visto: false, txt: '', s: null, ciclo: S.ciclo}); guardar(); ir(e[0] === 'f' ? 'frase' : 'respira') },
+  sacar() { const e = toca(); if (!e) return ir('mazo'); if (e === 'fin') return; libre = 0; S.dias.push({d: dia(), k: e[0], n: e[1], g: turno(), est: 0, visto: false, txt: '', s: null, ciclo: S.ciclo}); guardar(); ir(e[0] === 'f' ? 'frase' : 'respira') },
   carta() { libre = 0; ir('carta') },
+  leida() { hoy().leido = 1; guardar(); queda(); $('haz').scrollIntoView({block: 'center', behavior: quieto() ? 'auto' : 'smooth'}) },
+  colorea() { abre(hoy().d) },
+  async poster(b) { const t = b.textContent; b.textContent = 'Preparando…'; const ok = await baja('mi-coleccion-cultivando.png', await coleccionImagen()); b.textContent = ok ? 'Imagen guardada' : 'No se pudo guardar aquí'; setTimeout(() => b.textContent = t, 2500) },
   respiro() { libre = 1 + (Math.random() * RESP.length | 0); ir('respira') }, volver() { libre = 0; ir('hoy') },
   respirar() { $('emp').hidden = true; empiezaResp() },
   respire() { const h = hoy(); h.txt = $('txt').value; h.est = 1; h.visto = true; h.s = 3; guardar(); ir('hoy'); setTimeout(() => revisa(), 1200) },
-  taller() { abre(hoy().d) },
   hecha() { const h = hoy(), n = !h.est; h.txt = $('txt').value; h.est = 1; h.visto = true; guardar(); ir('hoy', {nuevo: n && h.d}); setTimeout(() => revisa(), n ? 2000 : 0) },
   brote() { const h = hoy(); h.txt = $('txt').value; h.visto = true; guardar(); ir('hoy'); revisa() },
   ciclo() { S.ciclo++; guardar(); ir('hoy') },
@@ -723,6 +763,7 @@ const A = {
 app.addEventListener('submit', ev => { ev.preventDefault(); const k = ev.target.dataset.pf, i = ev.target.querySelector('input'), w = i.value.trim(); if (!w) return; const g = $('txt'); if (g && hoy()) hoy().txt = g.value; S.pal[k].push({w}); guardar(); queda(); app.querySelector(`[data-pf=${k}] input`).focus({preventScroll: true}) });
 const queda = () => { const y = scrollY; app.style.animation = 'none'; pinta(); scrollTo(0, y) };
 app.addEventListener('click', ev => {
+  if (ev.target.closest('.carta')) app.querySelectorAll('.asoma').forEach(x => x.style.animation = 'none');
   const b = ev.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.a) return A[d.a](b);
   if (d.ve) { if (d.ve === 'especie') paso = 0; return ir(d.ve) }
@@ -736,6 +777,7 @@ app.addEventListener('click', ev => {
   if (d.do) { const q = dar()[d.do]; dosis = {x: q[0], t: q[3]}; $('nace').textContent = `Junto a tu planta aparecerá ${NACE[dosis.t]}.`; $('dos').value = ''; app.querySelectorAll('[data-do]').forEach(x => x.setAttribute('aria-pressed', x === b)); app.querySelector('[data-a=abonar]').disabled = false }
   if (d.f) { let q = quedan(+d.f); if (!q.length) q = quedan(-1); const c = q[Math.random() * q.length | 0]; S.dias.push({d: dia(), c, g: turno(c), est: 0, visto: false, txt: '', s: null, ciclo: S.ciclo}); guardar(); ir('carta') }
   if (d.s) { const h = hoy(); h.s = h.s === +d.s ? null : +d.s; h.txt = $('txt').value; guardar(); app.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', h.s === +x.dataset.s)) }
+  if (d.l) verLamina(d.l);
   if (d.t) abre(d.t);
   if (d.p) preguntaPractica(d.p);
 });
@@ -785,6 +827,6 @@ $('frm').onsubmit = e => { e.preventDefault(); const t = $('txd').value.trim(); 
 $('desh').onclick = () => { if (T.ops.pop()) { rehace(); salva() } };
 $('listo').onclick = () => { $('est').classList.remove('v'); T = null; queda() };
 pinta(); document.fonts?.ready.then(() => { if (vista === 'carta' || vista === 'cuaderno') queda() });
-window.__c = {S: () => S, ir, fichaImagen, toca};
+window.__c = {S: () => S, ir, fichaImagen, coleccionImagen, toca};
 }
 </script></body></html>
