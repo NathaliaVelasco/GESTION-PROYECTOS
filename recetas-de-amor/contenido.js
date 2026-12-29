@@ -14,9 +14,11 @@ const TEXTOS = {
     'Recuerda que eres cuerpo, emoción y pensamiento, por ello, necesitas cuidados y hábitos para una vida saludable.',
     'Trabaja en tu salud emocional. Centra tu energía en el presente. Despréndete de esa maleta en la que guardas las nostalgias del pasado y las añoranzas del futuro. La salud emocional solo podrá ser alcanzada cuando te permitas abrirte a ti mismo, a los demás y al entorno.',
   ],
+  // página 6 del libro, tal cual
   compartir: [
     'Procura encontrar las respuestas en tu interior, escucha tu cuerpo y dialoga con tus emociones y pensamientos.',
-    'También nos hace bien estar con otros: una comida agradable, un baile lleno de risas, una conversación con un amigo o un familiar. Ahí se crean vínculos y lazos personales fuertes, resistentes y duraderos. Así que date tiempo para reír y compartir.',
+    'Ten en cuenta que, algunas hormonas que produce tu cuerpo, te ayudan a experimentar bienestar, placer y afectividad, además de ayudarte con tu estado anímico y con las relaciones con los demás. <b class="v">¡La oxitocina es una de ellas!</b> Es agente directo de nuestra confianza y sociabilidad, creando vínculos y lazos personales fuertes, resistentes y duraderos. La falta de esta, puede acarrear la predisposición de una persona a la depresión o ausencia de empatía, además de afectar sus habilidades sociales.',
+    '¿Sabías que existen algunos alimentos que estimulan su producción? De hecho, se cree que ciertos ingredientes pueden ayudarnos a estimularla, como el <b class="v">romero</b>, el <b class="v">perejil</b> y el <b class="v">tomillo</b>; los cuales puedes usar aderezando tus comidas o en infusión. También se segrega oxitocina en diversas situaciones como una comida agradable, un baile lleno de risas o en una conversación con un amigo o familiar, así que date tiempo para reír y compartir.',
   ],
   metas: [
     'Antes de continuar, piensa en todo lo que deseas que suceda en tu vida y marca mes a mes las metas y retos que te has propuesto. No olvides que hay ciertas cosas que te convienen y otras que no; por ello es importante que aprendas a hacer únicamente lo que es estrictamente necesario para conseguir tu equilibrio vital.',

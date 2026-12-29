@@ -161,10 +161,9 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--fondo);max-width:n
 .anual{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}.anual>div{background:var(--crema);border-radius:18px;padding:4px 16px 16px}.anual label.c{font:600 20px var(--l);color:var(--barro);margin-top:8px}.anual .chi{margin-top:8px}
 /* camino a la tienda y bienvenida de la cocina */
 #puesto{position:absolute;left:0;top:0;height:100%;z-index:0;visibility:hidden;pointer-events:none;background:url(img/f-sierra.webp) 50% 34%/auto 46% repeat-x #faf1e0;-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}#puesto img{position:absolute;left:50%;bottom:5%;height:84%;width:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply}#puesto i{position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(#d9cbb7,#e9dfcf 70%,#faf1e0)}#calle,#carro,#titulo,#frase{z-index:1}
-#bienvenida{position:absolute;left:50%;bottom:5%;z-index:2;width:min(620px,calc(100% - 28px));display:flex;align-items:center;gap:24px;background:#fffaf0;border-radius:26px;padding:24px 24px;box-shadow:0 10px 40px #3d2a1855;color:#3d2a18;color-scheme:light;visibility:hidden}#bienvenida .per{height:min(200px,26cqh);width:auto;flex:none}#bienvenida p{color:#4b5613;font:italic 400 20px var(--l)}#bienvenida h2{color:#b04f1f;font-size:clamp(28px,3.6vw,42px);margin:4px 0 16px}
+
 @media(max-width:860px){.llama{grid-template-columns:minmax(0,1fr)}.cocinando{grid-template-columns:minmax(0,1fr)}.fogon{position:static}.cuaderno{grid-template-columns:minmax(0,1fr);border-width:8px}.hoja-iz{padding:26px 18px 14px;border-radius:10px 10px 0 0}.hoja-iz .per{height:170px;margin-top:10px}.hoja-de{padding:20px 14px 20px}.espiral{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='34'%3E%3Ccircle cx='17' cy='6' r='3.4' fill='%235c3a22'/%3E%3Ccircle cx='17' cy='28' r='3.4' fill='%235c3a22'/%3E%3Cpath d='M16 6C5 7 5 27 16 28' fill='none' stroke='%238b8178' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") 6px 50%/30px 34px repeat-x}.tapa{inset:-8px;border-radius:20px}.candela{max-width:300px;margin:auto}}
-@media(max-width:560px){.elige{grid-template-columns:1fr 1fr}.elige button{flex-direction:column;text-align:center;gap:2px;padding:8px 8px;font-size:16px}.elige img{width:62px}#bienvenida{padding:16px;gap:16px}#bienvenida .per{height:150px}.mando{gap:8px}.mando .sep{display:none}.mando input{width:98px}.mando select{font-size:20px;max-width:138px}}
-@media(max-height:480px){#bienvenida .per{height:120px}#bienvenida{padding:8px 16px}#bienvenida h2{margin-bottom:8px}}
+@media(max-width:560px){.elige{grid-template-columns:1fr 1fr}.elige button{flex-direction:column;text-align:center;gap:2px;padding:8px 8px;font-size:16px}.elige img{width:62px}.mando{gap:8px}.mando .sep{display:none}.mando input{width:98px}.mando select{font-size:20px;max-width:138px}}
 @media(prefers-reduced-motion:reduce){.tapa{display:none}}
 #magia{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .tacha{display:none}#b-musica[aria-pressed=false] .tacha{display:inline}
@@ -193,9 +192,9 @@ a.ct{min-height:46px;padding:8px 24px;border:2px solid var(--raya);border-radius
 @media(max-width:760px){#esquina{right:1.5vw;bottom:.6%;height:21cqh}#carro{width:74vw;bottom:10%}}
 
 /* VERSIÓN 7. Vidrio en dos niveles: 1 la barra y los rótulos, 2 la ventana. Escala 14 16 20 28 40 64 96. Espacios de ocho en ocho. */
-.barra,.punto b,#frase,#bienvenida,#ventana,#indice,#respira{background:var(--vidrio);border:1px solid var(--filo);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 var(--brillo),0 16px 48px var(--sombra);color:var(--tinta)}
+.barra,.punto b,#frase,#ventana,#indice,#respira{background:var(--vidrio);border:1px solid var(--filo);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 var(--brillo),0 16px 48px var(--sombra);color:var(--tinta)}
 #ventana,#indice,#respira{background:var(--vidrio2);-webkit-backdrop-filter:blur(34px) saturate(1.5);backdrop-filter:blur(34px) saturate(1.5);box-shadow:inset 0 1px 0 var(--brillo),0 32px 96px var(--sombra)}
-.barra,.barra *,.punto b,.punto i,#frase,#bienvenida,#ventana,#pagina *,#titulo *,.lugar,#mapa{transition-property:background-color,border-color,color,box-shadow,opacity,transform;transition-duration:1s,1s,1s,1s,.35s,.25s}
+.barra,.barra *,.punto b,.punto i,#frase,#ventana,#pagina *,#titulo *,.lugar,#mapa{transition-property:background-color,border-color,color,box-shadow,opacity,transform;transition-duration:1s,1s,1s,1s,.35s,.25s}
 .barra{position:fixed;inset:16px 16px auto;height:64px;padding:0 16px;gap:8px;border-radius:32px}
 .barra .marca{flex:none;font-size:20px;padding:8px 16px}.barra button{border-radius:24px}.barra .ic{padding:8px}.barra .ic:hover{background:var(--crema)}.barra svg{color:var(--barro)}.lugar-n{display:none}
 #ruta{height:48px;margin:0 40px}#ruta .via{top:15px;border-top:4px solid var(--raya);border-radius:4px}#ruta .hecha{border-top-color:var(--ambar)}
@@ -207,7 +206,7 @@ a.ct{min-height:46px;padding:8px 24px;border:2px solid var(--raya);border-radius
 #titulo{padding:104px 24px 48px;background:radial-gradient(60% 100% at 50% 30%,light-dark(#faf1e0e6,#26304ee6) 40%,light-dark(#faf1e000,#26304e00))}#titulo h1{font-size:clamp(48px,min(8vw,13cqh),96px);letter-spacing:-.02em;line-height:1;color:light-dark(#a3451a,#fff0dc)}#titulo h1 span{font-size:.5em;letter-spacing:0;margin-top:8px;color:light-dark(#4b5613,#e9dcc6)}#titulo .firma{color:var(--suave);margin-top:16px}
 .punto b{border-radius:16px;padding:8px 16px;font-weight:600;color:var(--tinta)}.punto:hover b,.punto:focus-visible b{background:light-dark(#fffffff2,#0d0f1ff2);color:var(--tinta)}
 .punto.mio b{background:light-dark(#fff3cfd9,rgb(var(--tono)/.7));box-shadow:0 0 0 2px var(--ambar)}
-#bienvenida{color-scheme:inherit;bottom:32px;padding:24px 32px;border-radius:32px;gap:24px}#bienvenida p{color:var(--suave)}#bienvenida h2{color:var(--barro);font-size:clamp(28px,4vw,40px)}
+
 #velo{background:light-dark(#fff3df33,#0406144d)}
 #ventana{inset:96px 16px 16px;width:min(1184px,calc(100% - 32px));border-radius:32px;grid-template-rows:auto minmax(0,1fr)}
 .cab-v{padding:12px 16px 12px 32px;gap:8px;border-color:var(--raya)}.cab-v b{font:600 20px/1.2 var(--l);flex:none}.cab-v .hilo{max-width:320px;margin:0 auto 0 16px;background:var(--raya)}.hilo i{background:var(--ambar)}
@@ -232,10 +231,10 @@ dialog{background:none}dialog::backdrop{background:light-dark(#fff3df33,#0406144
 #ruta{order:9;flex:0 0 calc(100% - 48px);margin:0 24px;height:32px}#ruta button{min-height:32px;min-width:44px}#ruta .via{top:12px}#ruta button i{margin-top:8px}#ruta button span{display:none}#carrito{top:-4px;width:32px}
 #frase{top:112px;left:16px;padding:16px;font-size:20px}#titulo{padding:112px 16px 40px}#titulo h1{font-size:clamp(40px,13.5vw,64px)}
 #ventana{inset:104px 8px 8px;width:calc(100% - 16px);border-radius:24px}.cab-v{padding:8px 8px 8px 16px;gap:4px}.cab-v .hilo{margin:0 8px}.cab-v .ct,.cab-v button{padding:8px 16px}.cab-v .tx{display:none}
-#bienvenida{bottom:16px;padding:16px;border-radius:24px;gap:16px}.big,.lee.big{font-size:18px}#taza{background:light-dark(#fffaf0,#1d2138)!important}#taza .vapor{display:none}
+.big,.lee.big{font-size:18px}#taza{background:light-dark(#fffaf0,#1d2138)!important}#taza .vapor{display:none}
 }
 @media(max-height:480px){.barra{inset:8px 8px auto;height:56px}#ventana{inset:72px 8px 8px}#titulo{padding-top:72px}#titulo h1{font-size:40px}#frase{top:80px}}
-@media(prefers-reduced-transparency:reduce){.barra,.punto b,#frase,#bienvenida,#ventana,#indice,#respira{background:light-dark(#fffaf0,#1d2138);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.barra,.punto b,#frase,#ventana,#indice,#respira{background:light-dark(#fffaf0,#1d2138);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.barra *,#pagina *,.nocturna{transition:none!important}}
 .noche #l-ciudad::after{content:"";position:absolute;inset:0 0 0 auto;width:12%;background:linear-gradient(90deg,#2b2d5200,#2b2d52);pointer-events:none}
 #taza,#taza>img{border-radius:24px}.mando select,.mando input{font-size:20px}.mando .ct{padding:8px 16px}
@@ -258,3 +257,11 @@ body:not(.noche)[data-lugar=noche]{--vidrio:rgb(255 255 255/.7);--barro:#6f2a0c}
 #pagina>.b:first-child:not(.escritorio)::before,#pagina>.b:first-child:not(.escritorio)::after{content:"";position:absolute;pointer-events:none;top:16px;right:32px;width:48px;aspect-ratio:1;background:url(img/destellos.webp) 100% 0/400% 300%}#pagina>.b:first-child:not(.escritorio)::after{top:40px;right:80px;width:24px;background-position:0 100%}
 #sobre{position:absolute;inset:0;z-index:2;pointer-events:none}
 @media(max-width:760px){#estrella{left:12px;width:112px;justify-items:start}.barra #b-viaja{min-height:40px;min-width:40px;height:40px;width:40px;padding:0;margin:2px 4px 0 0}#pagina>.b:first-child:not(.escritorio)::before{width:32px;top:8px;right:12px}#pagina>.b:first-child:not(.escritorio)::after{width:16px;top:24px;right:44px}}
+
+/* v9: las dos personas frente al café, ¡Comencemos! como primer paso */
+.usuarios{width:min(100%,340px);height:auto;margin:24px auto 0;align-self:start}
+.lee .v{color:light-dark(#4b5613,#c9d68a);font-weight:600}
+.punto.alto span{position:absolute;bottom:100%;flex-direction:column-reverse}
+.punto.primero{z-index:2}.punto.primero i{width:30px;height:30px;background:#b34a1c}.punto.primero b,.punto.primero:hover b,.punto.primero:focus-visible b{background:#b34a1c;border-color:#fff8;color:#fff;font-size:22px;font-weight:700;max-width:none;padding:16px 24px;box-shadow:inset 0 1px 0 #ffffff66,0 8px 32px #85330f80}.punto.primero:hover b{background:#96400f}
+.noche .punto.primero b,.noche .punto.primero:hover b,.noche .punto.primero:focus-visible b{background:#b34a1c;color:#fff;box-shadow:0 0 32px #ffb76599}
+@media(max-width:760px){.punto.primero b{font-size:18px;padding:12px 16px}}
