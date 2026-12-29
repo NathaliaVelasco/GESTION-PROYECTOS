@@ -190,3 +190,6 @@ dialog{border:0;padding:0;color:var(--tinta);background:var(--fondo);max-width:n
 @media(max-width:760px){#vuelve{width:80vw;bottom:7%}}@media(max-height:480px){#vuelve{width:min(34vw,86cqh)}}@media(prefers-reduced-motion:reduce){.lista #vuelve,.lista #vuelve .rin{transition:none}}
 #tarjeta{width:100%;max-width:440px;height:auto;display:block;margin:auto;border-radius:14px;box-shadow:0 6px 24px #3d2a1840}.clara{background:#ffe0b5!important;color:#5c1510!important}#ficha .chi.he{border-color:#e3933a}a.ct{text-decoration:none;display:inline-flex;align-items:center}
 a.ct{min-height:46px;padding:10px 20px;border:2px solid var(--raya);border-radius:999px;color:inherit;font:500 16px/1.2 var(--m)}#ficha ul+p+.fila{margin-top:14px}
+/* Nathalia da la bienvenida sentada en la esquina */
+#esquina{position:absolute;z-index:1;right:5vw;bottom:2.5%;height:38cqh;width:auto;pointer-events:none}
+@media(max-width:760px){#esquina{right:1.5vw;bottom:.6%;height:21cqh}#carro{width:74vw;bottom:10%}}

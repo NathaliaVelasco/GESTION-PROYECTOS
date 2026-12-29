@@ -25,11 +25,11 @@ const Mapa = (() => {
   const FIN = LUGARES.at(-1).b; let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
 
   tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div>${l.id === 'noche' ? '<div class="calle-n" aria-hidden="true"></div><div id="vuelve" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>' : ''}</section>`).join('')
-    + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>
+    + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div><img id="esquina" src="img/nathalia-esquina.webp" alt="Nathalia Velasco, directora de Simoné, sentada en la esquina de la ciudad" width="760" height="1067">
     <div id="titulo"><h1>Recetas de amor <span>para el alma</span></h1><p class="firma">Un libro de Simoné para pintar, escribir y hacer una pausa</p></div><p id="frase" aria-live="polite"></p>
     <div id="bienvenida">${personaje('trae')}<div><p>Te damos la bienvenida a la cocina</p><h2>¿Cómo llegas hoy?</h2><button class="ll" data-ir="hoy">Armar mi receta</button></div></div>`;
   ruta.innerHTML = `<i class="via"></i><i class="via hecha"></i>${LUGARES.map((l, i) => `<button data-l="${i}" style="left:${i / (LUGARES.length - 1) * 100}%"><i></i><span>${l.nombre}</span></button>`).join('')}<img src="img/carro.webp" alt="" id="carrito">`;
-  const lug = $$('.lugar', tab), capas = lug.map(l => $('.capa', l)), carro = $('#carro'), calle = $('#calle'), rines = $$('.rin', carro), hojas = $$('.hoja', tab), frase = $('#frase'), titulo = $('#titulo'), puesto = $('#puesto'), saludo = $('#bienvenida'), bot = $$('button', ruta);
+  const lug = $$('.lugar', tab), capas = lug.map(l => $('.capa', l)), carro = $('#carro'), calle = $('#calle'), rines = $$('.rin', carro), hojas = $$('.hoja', tab), frase = $('#frase'), titulo = $('#titulo'), esquina = $('#esquina'), puesto = $('#puesto'), saludo = $('#bienvenida'), bot = $$('button', ruta);
 
   function mide() {
     const p = viaje.scrollTop / H; W = viaje.clientWidth; H = viaje.clientHeight; if (!H) return;
@@ -49,7 +49,7 @@ const Mapa = (() => {
   const HUECO = () => W < 700 ? 2.15 : 1.75;
   let va01 = 0, meta = 0, ruedaCarro = 0, hc = 0;
   function mueve() {
-    const cw = carro.offsetWidth, k = va01, x = k > 1 ? va(-cw - 20, W + 40, k - 1) : va(va(-cw - 20, W < 700 ? (W - cw) / 2 : W * .08, llegada), W + 40, k * k * (1.6 - .6 * k)), ve = k < 1 || (k > 1 && k < 2);
+    const cw = carro.offsetWidth, k = va01, x = k > 1 ? va(-cw - 20, W + 40, k - 1) : va(va(-cw - 20, W < 700 ? W * .015 : W * .08, llegada), W + 40, k * k * (1.6 - .6 * k)), ve = k < 1 || (k > 1 && k < 2);
     carro.style.visibility = ve ? 'visible' : 'hidden'; carro.style.transform = `translate3d(${x}px,${calma.matches ? 0 : Math.sin(x / 26) * 1.6}px,0)`;
     if (ve && x > -cw * .5) Magia.rastro(x + cw * .1, H * .9 - Math.random() * cw * .4); rines.forEach(r => { r.style.transform = `rotate(${x / (cw * .078)}rad)`; });
     if (Math.abs(meta - va01) > .0005 && !ruedaCarro) { ruedaCarro = requestAnimationFrame(h => sigueCarro(h)); }
@@ -68,7 +68,7 @@ const Mapa = (() => {
       if (l.id === 'fachada') { const e = suave(tope((t - .34) / .42)) * 104; hojas[0].style.transform = `rotateY(${-e}deg)`; hojas[1].style.transform = `rotateY(${e}deg)`; }
     });
     const en = tope((p - LUGARES[0].b) / LUGARES[1].paso); puesto.style.visibility = en > 0 && en < 1 ? 'visible' : 'hidden'; puesto.style.width = W * (hueco - 1 + .24) + 'px'; puesto.style.transform = `translate3d(${W * hueco * (1 - suave(en)) - W * (hueco - 1) - W * .12}px,0,0)`;
-    const sube = tope(p / (LUGARES[0].b * .6)); calle.style.transform = `translateY(${tope((sube - .45) / .5) * 105}%)`; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden';
+    const sube = tope(p / (LUGARES[0].b * .6)); const baja = tope((sube - .45) / .5); calle.style.transform = `translateY(${baja * 105}%)`; esquina.style.transform = `translateY(${baja * 115}%)`; esquina.style.visibility = baja < 1 ? 'visible' : 'hidden'; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden';
     // el carro persigue al dedo sin correr: 0 a 1 sale de la ciudad, 1 a 2 cruza camino de la tienda
     meta = p > LUGARES[0].b - .1 ? 1 + tope((p - LUGARES[0].b + .1) / (LUGARES[1].paso + .3)) : tope((p - .15) / (LUGARES[0].b * .62)); if (cual > 1 || calma.matches) va01 = meta; carro.style.opacity = 1 - tope((p - LUGARES[1].a - LUGARES[1].tramo * .4) / .2); mueve();
     const co = LUGARES.find(l => l.espera), cp = (p - co.a) / co.tramo, br = tope((cp + .1) / .1) * (1 - tope((cp - .22) / .07)); saludo.style.opacity = br; saludo.style.transform = `translate(-50%,${(1 - br) * 24}px)`; saludo.style.visibility = br > .05 ? 'visible' : 'hidden';

@@ -1,7 +1,6 @@
 // Magia del recorrido: música original en dos capas y destellos que cambian con cada lugar.
-// Con <html data-cancion="archivo.mp3"> suena esa canción completa en lugar de las dos capas (versión privada de Natha).
+// Si pista.js nombra un archivo en CANCION, suena esa canción completa en lugar de las dos capas.
 const Musica = (() => {
-  const CANCION = document.documentElement.dataset.cancion;
   // cuánto suena la capa brillante (caja de música y kalimba) en cada lugar; la base acompaña siempre
   const BRILLO = { ciudad: .15, fachada: .7, cocina: 1, comedor: .85, mesa: .45, libro: .75, noche: .5 }, VUELTA = 32 * 4 * 60 / 112;
   let ac, sal, gb, lugar = 'ciudad', pide, baja = false; const b = $('#b-musica'), quiere = () => S.musica !== false;
