@@ -31,10 +31,10 @@ const RayosX = (() => {
   function pinta() { if (caja.hidden) return; turno++; $('#rx-p', caja).innerHTML = placa(); }
   const di = s => { $('.leer', caja).textContent = s; };
   function abre(si = caja.hidden) {
-    caja.hidden = !si; boton.setAttribute('aria-pressed', si); turno++; if (!si) return;
+    caja.hidden = !si; boton?.setAttribute('aria-pressed', si); turno++; if (!si) return;
     caja.innerHTML = `<div class="cie"><h3>Port X-Ray (Simulado)</h3><button data-c aria-label="Cerrar Port X-Ray">Cerrar</button></div><p class="rot">Simulación visual. No mide equipos reales ni hace lecturas clínicas. Las latencias son inventadas.</p><div id="rx-p"></div>
       <ul>${Object.keys(EST).map(k => `<li style="--k:${EST[k][0]};--l:${EST[k][1]}">${NOM[k]}</li>`).join('')}</ul><button class="ll" data-e>Simular escaneo</button><p class="leer" role="status">Lista para el escaneo simulado. El libro no cambia mientras se recorre.</p>`;
-    $('[data-c]', caja).onclick = () => { abre(false); boton.focus(); }; $('[data-e]', caja).onclick = escanea; pinta(); $('[data-e]', caja).focus();
+    $('[data-c]', caja).onclick = () => { abre(false); boton?.focus(); }; $('[data-e]', caja).onclick = escanea; pinta(); $('[data-e]', caja).focus();
   }
   async function escanea() {
     ruido++; pinta(); const yo = turno, P = puertos(), pausa = ms => new Promise(r => setTimeout(r, ms)), g = $$('.p', caja), l = $('#rx-l', caja);
@@ -46,7 +46,7 @@ const RayosX = (() => {
     if (turno !== yo) return; g.forEach(x => x.classList.remove('on')); l.style.transform = ''; const c = k => P.filter(p => p[2] === k).length;
     di(`Escaneo simulado completo: ${c('abierto')} abiertos, ${c('espera')} en espera, ${c('bloqueado')} bloqueados o latentes. El contenido del libro quedó igual.`);
   }
-  boton.onclick = () => abre();
-  addEventListener('keydown', e => { if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,textarea') && !$('dialog[open]')) abre(); else if (e.key === 'Escape' && !caja.hidden) abre(false); });
+  if (boton) boton.onclick = () => abre();
+  addEventListener('keydown', e => { if (TALLER && e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,textarea') && !$('dialog[open]')) abre(); else if (e.key === 'Escape' && !caja.hidden) abre(false); });
   return { pinta };
 })();
