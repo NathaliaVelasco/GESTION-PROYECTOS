@@ -126,7 +126,23 @@ async function lienzoCarta() {
 async function descargaCarta() {
   const a = $('#mesa .aviso'), di = s => { if (a?.isConnected) a.textContent = s; };
   if (!(S.t['carta-1'] || '').trim()) { di('Escribe primero tu carta y luego la descargas.'); return $('#carta-1')?.focus(); }
-  const b = await new Promise(async r => (await lienzoCarta()).toBlob(r, 'image/png')), filename = 'una-carta-para-mi.png';
-  try { const d = await window.claude?.use?.('downloads'); if (d) { await d.save({ filename, data: b }); return di('Tu carta quedó descargada.'); } } catch { return di('No se descargó. Puedes intentarlo otra vez.'); }
-  const e = document.createElement('a'); e.href = URL.createObjectURL(b); e.download = filename; e.click(); setTimeout(() => URL.revokeObjectURL(e.href), 9000); di('Tu carta quedó descargada.');
+  bajaImagen(lienzoCarta, 'una-carta-para-mi.png', di, 'Tu carta quedó descargada.');
+}
+// Entrega una imagen a la persona: dentro de Claude con su permiso, en la web como descarga normal
+async function bajaImagen(hace, filename, di = s => { const a = $('#pagina .aviso'); if (a) a.textContent = s; }, bien = 'Tu tarjeta quedó descargada.') {
+  const b = await new Promise(async r => (await hace()).toBlob(r, 'image/png'));
+  try { const d = await window.claude?.use?.('downloads'); if (d) { await d.save({ filename, data: b }); return di(bien); } } catch { return di('No se descargó. Puedes intentarlo otra vez.'); }
+  const e = document.createElement('a'); e.href = URL.createObjectURL(b); e.download = filename; e.click(); setTimeout(() => URL.revokeObjectURL(e.href), 9000); di(bien);
+}
+// Tarjeta de regalo: la ciudad de noche arriba y las palabras de la persona abajo
+const parte = (g, s, w) => { const l = []; for (const r of s.split('\n')) { let a = ''; for (let p of r.split(' ')) { while (g.measureText(p).width > w) { let k = p.length; while (g.measureText(p.slice(0, k)).width > w) k--; if (a) l.push(a); a = ''; l.push(p.slice(0, k)); p = p.slice(k); } const n = a ? a + ' ' + p : p; if (g.measureText(n).width > w) { l.push(a); a = p; } else a = n; } l.push(a); } return l; };
+let turnoT = 0;
+async function tarjeta(c) {
+  const yo = ++turnoT, visible = c.isConnected, im = tarjeta.im ||= Object.assign(new Image(), { src: 'img/tarjeta.webp' }); await Promise.all([im.decode(), document.fonts.load('600 40px Lora'), document.fonts.load('italic 400 40px Lora'), document.fonts.load('400 40px Lora')]).catch(() => {}); if (visible && yo !== turnoT) return c;
+  const g = c.getContext('2d'), W = c.width = 1200, H = c.height = 1500, v = k => (S.t['regalo-' + k] || '').trim(), F = 'Lora, Georgia, serif';
+  g.fillStyle = '#faf1e0'; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, 960); const d = g.createLinearGradient(0, 790, 0, 960); d.addColorStop(0, '#faf1e000'); d.addColorStop(1, '#faf1e0'); g.fillStyle = d; g.fillRect(0, 790, W, 171);
+  g.textAlign = 'center'; g.fillStyle = '#a3471a'; g.font = `600 58px ${F}`; g.fillText(v('para') ? `Para ${v('para')}` : 'Para ti', W / 2, 1020, W - 160);
+  g.fillStyle = '#3d2a18'; let t = 42, l; do { g.font = `italic 400 ${t}px ${F}`; l = parte(g, v('dice') || 'Te regalo una pausa para cocinar amor.', W - 220); t -= 2; } while (l.length * t * 1.4 > 260 && t > 22); const L = (t + 2) * 1.36; l.forEach((s, i) => g.fillText(s, W / 2, 1100 + i * L));
+  if (v('de')) { g.font = `400 34px ${F}`; g.fillStyle = '#6d5640'; g.fillText(`Con cariño, ${v('de')}`, W / 2, 1394, W - 200); }
+  g.font = `400 26px ${F}`; g.fillStyle = '#6d5640'; g.fillText('Recetas de amor para el alma · Simoné · www.experienciasimone.com', W / 2, 1454); return c;
 }

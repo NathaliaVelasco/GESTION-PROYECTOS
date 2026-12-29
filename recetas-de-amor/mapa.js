@@ -1,19 +1,21 @@
-// El viaje: seis lugares ilustrados que se recorren bajando. Cada objeto abre su ventana.
+// El viaje: siete lugares ilustrados que se recorren bajando. Cada objeto abre su ventana.
 // Lugar: id, nombre, frase del libro, alto del tramo y objetos [página, rótulo, x, y, ancho, alto] en % de la imagen.
 const LUGARES = [
   { id: 'ciudad', nombre: 'La ciudad', frase: 'Vivimos en un mundo inmerso en un afán constante.', tramo: 2.6, cielo: .3, puntos: [
     ['maleta', 'Asume el riesgo de vivir', 64.5, 87.5, 13, 9], ['metas', 'Tu mente y tu corazón', 18, 83, 8, 12]] },
   { id: 'fachada', nombre: 'La tienda', frase: 'A partir de este momento te invitamos a cocinar amor.', paso: 2, tramo: 1.9, puntos: [
     ['montana', 'Cuatro reglas para la montaña', 27, 61, 13, 14], ['cocinar', 'A cocinar amor', 85, 75, 11, 23]] },
-  { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 2.6, espera: .3, puntos: [
-    ['hoy', '¿Cómo llegas hoy?', 42.5, 71, 9, 10], ['oportunidad', 'Cada día es una oportunidad', 46, 30, 13, 7], ['espejo', 'Una sonrisa por 21 días', 82, 29, 14, 24], ['compartir', 'Reír y compartir', 88, 82, 10, 11], ['conozcamos', 'Conozcamos nuestras emociones', 24.5, 19, 14, 13]] },
   { id: 'comedor', nombre: 'El comedor', frase: 'Todos estamos en la capacidad de crear a partir de lo que sentimos.', tramo: 2, puntos: [
     ['comencemos', '¡Comencemos!', 75, 56, 8, 14], ['manchas', 'Manchas de color', 13, 61, 14, 22], ['replica', 'La obra que te gusta', 24, 84, 10, 16], ['olas', 'Olas y círculos', 26, 47, 10, 10], ['patrones', 'Patrones para soltar', 34, 40, 9, 8], ['laberinto', 'El laberinto y los caminos', 67, 38, 11, 25],
     ['arcoiris', 'Un gran arcoíris', 71, 15, 16, 6], ['retrato', 'Tu autorretrato', 87, 41, 15, 24], ['espirales', 'Espirales', 56, 73, 7, 9], ['flor', 'La flor de puntos', 84, 64, 6, 11]] },
+  { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 2.6, espera: .3, puntos: [
+    ['hoy', '¿Cómo llegas hoy?', 42.5, 71, 9, 10], ['oportunidad', 'Cada día es una oportunidad', 46, 30, 13, 7], ['espejo', 'Una sonrisa por 21 días', 82, 29, 14, 24], ['compartir', 'Reír y compartir', 88, 82, 10, 11], ['conozcamos', 'Conozcamos nuestras emociones', 24.5, 19, 14, 13]] },
   { id: 'mesa', nombre: 'La mesa', frase: 'Una taza, una vela, un aroma. Escoge uno y regálate unos minutos.', tramo: 2.1, puntos: [
     ['carta', 'Una carta para ti', 60, 71, 17, 20], ['r-taza', '', 52, 55, 11, 11], ['r-vela', '', 85.5, 63, 6, 9], ['r-panuelo', '', 28, 65, 12, 11], ['r-pies', '', 20, 57, 13, 12], ['r-tetera', '', 58, 38, 14, 21], ['r-ramo', '', 13, 71, 13, 13], ['r-olla', '', 46, 71, 9, 9], ['r-frasco', '', 24, 42, 8, 18], ['jardin', 'El jardín de los aromas', 73, 20, 21, 26]] },
   { id: 'libro', nombre: 'El recetario', frase: '¿Qué deseas transformar o mejorar?', tramo: 1.5, puntos: [
-    ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['calendario', 'Programador', 33, 48, 28, 28], ['notas', 'Notas', 33, 74, 22, 20], ['cierre', 'Experiencias que perduran', 74, 69, 9, 12]] },
+    ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['calendario', 'Programador', 33, 48, 28, 28], ['notas', 'Notas', 33, 74, 22, 20]] },
+  { id: 'noche', nombre: 'La ciudad de noche', frase: 'Cae la noche. Lo que cocinaste se queda contigo y también se comparte.', tramo: 1.6, puntos: [
+    ['cierre', 'Experiencias que perduran', 19, 47.5, 19, 15], ['regalar', 'Regala esta experiencia', 84.4, 45.5, 13, 11]] },
 ];
 
 const Mapa = (() => {
@@ -22,7 +24,7 @@ const Mapa = (() => {
   let y0 = 0; LUGARES.forEach((l, i) => { if (i) y0 += l.paso ||= .7; l.a = y0; l.b = y0 += l.tramo; });
   const FIN = LUGARES.at(-1).b; let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
 
-  tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div></section>`).join('')
+  tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div>${l.id === 'noche' ? '<div class="calle-n" aria-hidden="true"></div><div id="vuelve" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>' : ''}</section>`).join('')
     + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>
     <div id="titulo"><h1>Recetas de amor <span>para el alma</span></h1><p class="firma">Un libro de Simoné para pintar, escribir y hacer una pausa</p></div><p id="frase" aria-live="polite"></p>
     <div id="bienvenida">${personaje('trae')}<div><p>Te damos la bienvenida a la cocina</p><h2>¿Cómo llegas hoy?</h2><button class="ll" data-ir="hoy">Armar mi receta</button></div></div>`;

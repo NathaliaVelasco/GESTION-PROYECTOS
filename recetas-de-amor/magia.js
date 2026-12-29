@@ -3,7 +3,7 @@
 const Musica = (() => {
   const CANCION = document.documentElement.dataset.cancion;
   // cuánto suena la capa brillante (caja de música y kalimba) en cada lugar; la base acompaña siempre
-  const BRILLO = { ciudad: .15, fachada: .7, cocina: 1, comedor: .85, mesa: .45, libro: .75 }, VUELTA = 32 * 4 * 60 / 112;
+  const BRILLO = { ciudad: .15, fachada: .7, cocina: 1, comedor: .85, mesa: .45, libro: .75, noche: .5 }, VUELTA = 32 * 4 * 60 / 112;
   let ac, sal, gb, lugar = 'ciudad', pide, baja = false; const b = $('#b-musica'), quiere = () => S.musica !== false;
   const di = () => { b.setAttribute('aria-pressed', quiere()); $('span', b).textContent = quiere() ? 'Silenciar' : 'Música'; b.setAttribute('aria-label', quiere() ? 'Silenciar la música' : 'Poner música'); };
   const nivel = (g, v, s = 2) => { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(v, ac.currentTime, s / 3); };
@@ -25,7 +25,7 @@ const Musica = (() => {
 })();
 
 const Magia = (() => {
-  const c = $('#magia'), g = c.getContext('2d'), P = [], TIPOS = { ciudad: ['e'], fachada: ['p', 'p', 'e'], cocina: ['e', 'c', 'e'], comedor: ['e', 'm', 'c'], mesa: ['l', 'e', 'p'], libro: ['e', 'c', 'e'] };
+  const c = $('#magia'), g = c.getContext('2d'), P = [], TIPOS = { ciudad: ['e'], fachada: ['p', 'p', 'e'], cocina: ['e', 'c', 'e'], comedor: ['e', 'm', 'c'], mesa: ['l', 'e', 'p'], libro: ['e', 'c', 'e'], noche: ['e'] };
   let lugar = 'ciudad', W = 0, H = 0, d = 1, ult = 0, va = 0, ventana = false;
   const mide = () => { d = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; };
   const rnd = (a, b) => a + Math.random() * (b - a);
