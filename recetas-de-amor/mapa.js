@@ -1,0 +1,100 @@
+// El viaje: seis lugares ilustrados que se recorren bajando. Cada objeto abre su ventana.
+// Lugar: id, nombre, frase del libro, alto del tramo y objetos [página, rótulo, x, y, ancho, alto] en % de la imagen.
+const LUGARES = [
+  { id: 'ciudad', nombre: 'La ciudad', frase: 'Vivimos en un mundo inmerso en un afán constante.', tramo: 2.6, cielo: .3, puntos: [
+    ['maleta', 'Asume el riesgo de vivir', 64.5, 87.5, 13, 9], ['metas', 'Tu mente y tu corazón', 18, 83, 8, 12]] },
+  { id: 'fachada', nombre: 'La tienda', frase: 'A partir de este momento te invitamos a cocinar amor.', paso: 2, tramo: 1.9, puntos: [
+    ['montana', 'Cuatro reglas para la montaña', 27, 61, 13, 14], ['cocinar', 'A cocinar amor', 85, 75, 11, 23]] },
+  { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 2.6, espera: .3, puntos: [
+    ['hoy', '¿Cómo llegas hoy?', 42.5, 71, 9, 10], ['oportunidad', 'Cada día es una oportunidad', 46, 30, 13, 7], ['espejo', 'Una sonrisa por 21 días', 82, 29, 14, 24], ['compartir', 'Reír y compartir', 88, 82, 10, 11], ['conozcamos', 'Conozcamos nuestras emociones', 24.5, 19, 14, 13]] },
+  { id: 'comedor', nombre: 'El comedor', frase: 'Todos estamos en la capacidad de crear a partir de lo que sentimos.', tramo: 2, puntos: [
+    ['comencemos', '¡Comencemos!', 75, 56, 8, 14], ['manchas', 'Manchas de color', 13, 61, 14, 22], ['replica', 'La obra que te gusta', 24, 84, 10, 16], ['olas', 'Olas y círculos', 26, 47, 10, 10], ['patrones', 'Patrones para soltar', 34, 40, 9, 8], ['laberinto', 'El laberinto y los caminos', 67, 38, 11, 25],
+    ['arcoiris', 'Un gran arcoíris', 71, 15, 16, 6], ['retrato', 'Tu autorretrato', 87, 41, 15, 24], ['espirales', 'Espirales', 56, 73, 7, 9], ['flor', 'La flor de puntos', 84, 64, 6, 11]] },
+  { id: 'mesa', nombre: 'La mesa', frase: 'Una taza, una vela, un aroma. Escoge uno y regálate unos minutos.', tramo: 2.1, puntos: [
+    ['carta', 'Una carta para ti', 60, 71, 17, 20], ['r-taza', '', 52, 55, 11, 11], ['r-vela', '', 85.5, 63, 6, 9], ['r-panuelo', '', 28, 65, 12, 11], ['r-pies', '', 20, 57, 13, 12], ['r-tetera', '', 58, 38, 14, 21], ['r-ramo', '', 13, 71, 13, 13], ['r-olla', '', 46, 71, 9, 9], ['r-frasco', '', 24, 42, 8, 18], ['jardin', 'El jardín de los aromas', 73, 20, 21, 26]] },
+  { id: 'libro', nombre: 'El recetario', frase: '¿Qué deseas transformar o mejorar?', tramo: 1.5, puntos: [
+    ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['calendario', 'Programador', 33, 48, 28, 28], ['notas', 'Notas', 33, 74, 22, 20], ['cierre', 'Experiencias que perduran', 74, 69, 9, 12]] },
+];
+
+const Mapa = (() => {
+  const viaje = $('#viaje'), pista = $('#pista'), tab = $('#escena'), ruta = $('#ruta'), M = .045, R = 4 / 3;
+  const tope = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t), va = (a, b, t) => a + (b - a) * t;
+  let y0 = 0; LUGARES.forEach((l, i) => { if (i) y0 += l.paso ||= .7; l.a = y0; l.b = y0 += l.tramo; });
+  const FIN = LUGARES.at(-1).b; let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
+
+  tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div></section>`).join('')
+    + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>
+    <div id="titulo"><h1>Recetas de amor <span>para el alma</span></h1><p class="firma">Un libro de Simoné para pintar, escribir y hacer una pausa</p></div><p id="frase" aria-live="polite"></p>
+    <div id="bienvenida">${personaje('trae')}<div><p>Te damos la bienvenida a la cocina</p><h2>¿Cómo llegas hoy?</h2><button class="ll" data-ir="hoy">Armar mi receta</button></div></div>`;
+  ruta.innerHTML = `<i class="via"></i><i class="via hecha"></i>${LUGARES.map((l, i) => `<button data-l="${i}" style="left:${i / (LUGARES.length - 1) * 100}%"><i></i><span>${l.nombre}</span></button>`).join('')}<img src="img/carro.webp" alt="" id="carrito">`;
+  const lug = $$('.lugar', tab), capas = lug.map(l => $('.capa', l)), carro = $('#carro'), calle = $('#calle'), rines = $$('.rin', carro), hojas = $$('.hoja', tab), frase = $('#frase'), titulo = $('#titulo'), puesto = $('#puesto'), saludo = $('#bienvenida'), bot = $$('button', ruta);
+
+  function mide() {
+    const p = viaje.scrollTop / H; W = viaje.clientWidth; H = viaje.clientHeight; if (!H) return;
+    pista.style.height = (FIN + 1) * H + 'px'; if (Number.isFinite(p)) viaje.scrollTop = p * H; pinta();
+  }
+  // Cámara: en pantallas altas pasea de izquierda a derecha, en las anchas baja un poco. Nunca muestra el borde de la acuarela.
+  function camara(l, t) {
+    const t0 = t, alto = W / H < 1.1, util = 1 - 2 * M; if (l.cielo) t = alto ? tope((t - .5) / .5) : tope(t * 1.3); if (l.espera) t = tope((t - l.espera) / (1 - l.espera)); let w = Math.max(W, H * R) / util, x = alto ? va(0, 1, suave(tope(t * 1.12 - .06))) : .5, y = alto ? .55 : va(.12, .92, suave(tope(t * 1.1 - .05))), z = 1;
+    if (alto && (l.id === 'libro' || l.id === 'mesa')) w *= .8;
+    if (l.id === 'fachada') { const e = suave(tope((t - .42) / .58)); if (alto) x = t < .26 ? suave(t / .26) : va(1, .5, suave(tope((t - .26) / .18))); z = va(1, W / H > 1 ? 4.6 : 3.2, e * e); y = va(y, .62, e); }
+    if (l.id === 'libro') z = 1; const h = w / R, W2 = w * z, H2 = h * z;
+    let cx = va(M * W2 + W / 2, (1 - M) * W2 - W / 2, x), cy = va(M * H2 + H / 2, (1 - M) * H2 - H / 2, y);
+    if (H2 * util < H) cy = H2 / 2; if (l.id === 'fachada' && z > 1) { const e = tope((z - 1) / 1.4); cx = va(cx, .5015 * W2, e); cy = va(cy, .62 * H2, e); }
+    if (l.cielo) cy -= H * l.cielo * (1 - suave(tope(t0 * 2.6)));
+    return { w, z, x: W / 2 - cx, y: H / 2 - cy };
+  }
+  const HUECO = () => W < 700 ? 2.15 : 1.75;
+  let va01 = 0, meta = 0, ruedaCarro = 0, hc = 0;
+  function mueve() {
+    const cw = carro.offsetWidth, k = va01, x = k > 1 ? va(-cw - 20, W + 40, k - 1) : va(va(-cw - 20, W < 700 ? (W - cw) / 2 : W * .08, llegada), W + 40, k * k * (1.6 - .6 * k)), ve = k < 1 || (k > 1 && k < 2);
+    carro.style.visibility = ve ? 'visible' : 'hidden'; carro.style.transform = `translate3d(${x}px,${calma.matches ? 0 : Math.sin(x / 26) * 1.6}px,0)`;
+    if (ve && x > -cw * .5) Magia.rastro(x + cw * .1, H * .9 - Math.random() * cw * .4); rines.forEach(r => { r.style.transform = `rotate(${x / (cw * .078)}rad)`; });
+    if (Math.abs(meta - va01) > .0005 && !ruedaCarro) { ruedaCarro = requestAnimationFrame(h => sigueCarro(h)); }
+  }
+  // tarda al menos unos siete segundos en cruzar la pantalla, aunque se baje de golpe
+  function sigueCarro(h) { ruedaCarro = 0; const dt = hc ? Math.min(.05, (h - hc) / 1000) : .016, d = meta - va01, tk = Math.min(Math.abs(d), Math.max(.004, Math.min(.145, Math.abs(d) * 1.8)) * dt * (d < 0 ? 3 : 1)); hc = h; va01 += Math.sign(d) * tk; if (Math.abs(meta - va01) <= .0005) { va01 = meta; hc = 0; } mueve(); }
+  function pinta() {
+    pide = 0; const p = viaje.scrollTop / H, hueco = HUECO(); let cual = 0;
+    LUGARES.forEach((l, i) => {
+      const antes = i && LUGARES[i - 1], ent = antes ? tope((p - antes.b) / l.paso) : 1, sig = LUGARES[i + 1], sal = sig ? tope((p - l.b) / sig.paso) : 0, ve = ent > 0 && sal < 1, c = capas[i], s = lug[i];
+      s.style.visibility = ve ? 'visible' : 'hidden'; if (!ve) return; if (ent >= .5) cual = i;
+      const t = (p - l.a) / l.tramo, k = camara(l, tope(t)); c.style.width = k.w + 'px'; c.style.setProperty('--q', 1 / k.z);
+      // de la ciudad a la tienda se viaja de lado; hacia adentro una escena se disuelve en la otra
+      const lado = i === 1 && ent < 1 ? (1 - suave(ent)) * W * hueco : i ? 0 : -suave(sal) * W * hueco;
+      s.style.transform = lado ? `translate3d(${lado}px,0,0)` : ''; c.style.transform = `translate3d(${k.x}px,${k.y}px,0) scale(${k.z})`; s.style.opacity = i > 1 ? suave(ent) : 1; s.classList.toggle('lista', ent > .85 && sal < .15 && !(l.id === 'fachada' && k.z > 1.25));
+      if (l.id === 'fachada') { const e = suave(tope((t - .34) / .42)) * 104; hojas[0].style.transform = `rotateY(${-e}deg)`; hojas[1].style.transform = `rotateY(${e}deg)`; }
+    });
+    const en = tope((p - LUGARES[0].b) / LUGARES[1].paso); puesto.style.visibility = en > 0 && en < 1 ? 'visible' : 'hidden'; puesto.style.width = W * (hueco - 1 + .24) + 'px'; puesto.style.transform = `translate3d(${W * hueco * (1 - suave(en)) - W * (hueco - 1) - W * .12}px,0,0)`;
+    const sube = tope(p / (LUGARES[0].b * .6)); calle.style.transform = `translateY(${tope((sube - .45) / .5) * 105}%)`; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden';
+    // el carro persigue al dedo sin correr: 0 a 1 sale de la ciudad, 1 a 2 cruza camino de la tienda
+    meta = p > LUGARES[0].b - .1 ? 1 + tope((p - LUGARES[0].b + .1) / (LUGARES[1].paso + .3)) : tope((p - .15) / (LUGARES[0].b * .62)); if (cual > 1 || calma.matches) va01 = meta; carro.style.opacity = 1 - tope((p - LUGARES[1].a - LUGARES[1].tramo * .4) / .2); mueve();
+    const co = LUGARES.find(l => l.espera), cp = (p - co.a) / co.tramo, br = tope((cp + .1) / .1) * (1 - tope((cp - .22) / .07)); saludo.style.opacity = br; saludo.style.transform = `translate(-50%,${(1 - br) * 24}px)`; saludo.style.visibility = br > .05 ? 'visible' : 'hidden';
+    const f = (p - LUGARES[cual].a) / LUGARES[cual].tramo; frase.style.opacity = LUGARES[cual].espera ? tope((f - .3) / .05) * (1 - tope((f - .42) / .08)) : cual ? 1 - tope((f - .14) / .12) : tope((p - .5) / .2) * (1 - tope((f - .8) / .15));
+    if (cual !== ahora) { ahora = cual; frase.textContent = LUGARES[cual].frase; bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
+    const q = avance(p); $('#carrito').style.left = q + '%'; $('.hecha', ruta).style.width = q + '%';
+  }
+  const avance = p => { let i = LUGARES.findIndex(l => p <= l.b); if (i < 0) i = LUGARES.length - 1; const e = i && p < LUGARES[i].a ? i - 1 + tope((p - LUGARES[i - 1].b) / LUGARES[i].paso) : i; return e / (LUGARES.length - 1) * 100; };
+  const lleva = (p, ya) => viaje.scrollTo({ top: p * H, behavior: ya || calma.matches ? 'auto' : 'smooth' });
+  const brilla = () => { const m = S.o.receta || []; $$('.punto', tab).forEach(b => b.classList.toggle('mio', !S.hechas[b.dataset.ir] && (m.includes(b.dataset.ir) || (m.includes('rituales') && b.dataset.ir === 'r-vela')))); };
+  // dónde queda a la vista un lugar o un objeto
+  const llega = i => LUGARES[i].a + (i ? .02 : 0);
+  function muestra(id, ya) { const i = LUGARES.findIndex(l => l.puntos.some(p => p[0] === id)); if (i < 0) return; const l = LUGARES[i], q = l.puntos.find(p => p[0] === id); let t = l.id === 'fachada' ? (W / H < 1.1 ? (q[2] > 50 ? .24 : .03) : .2) : W / H < 1.1 ? tope((q[2] - 15) / 70, .04, .96) : tope((q[3] - 15) / 70, .04, .96); if (l.espera) t = l.espera + t * (1 - l.espera); lleva(l.a + (i ? t : Math.max(.5 + t / 2, .64)) * l.tramo, ya); }
+
+  viaje.addEventListener('scroll', () => { pide ||= requestAnimationFrame(pinta); }, { passive: true });
+  new ResizeObserver(mide).observe(viaje);
+  ruta.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { para(); lleva(llega(+b.dataset.l)); } });
+  tab.addEventListener('focusin', e => { const b = e.target.closest('.punto'); if (b && b.matches(':focus-visible')) muestra(b.dataset.ir); });
+
+  // Viaje sin manos
+  const bv = $('#b-viaja'); let rueda = 0, ult = 0, y = 0;
+  const para = () => { cancelAnimationFrame(rueda); rueda = 0; $('span', bv).textContent = 'Viajar'; bv.setAttribute('aria-pressed', false); };
+  const anda = h => { y += Math.min(50, h - ult) / 1000 * H * .22; ult = h; viaje.scrollTop = y; if (y >= FIN * H) return para(); rueda = requestAnimationFrame(anda); };
+  bv.onclick = () => { if (rueda) return para(); y = viaje.scrollTop >= FIN * H - 5 ? 0 : viaje.scrollTop; ult = performance.now(); $('span', bv).textContent = 'Parar'; bv.setAttribute('aria-pressed', true); rueda = requestAnimationFrame(anda); };
+  for (const k of ['wheel', 'touchstart', 'pointerdown']) viaje.addEventListener(k, () => rueda && para(), { passive: true });
+
+  mide(); brilla();
+  if (!llegada) { let t0 = 0; const entra = h => { t0 ||= h; const t = tope((h - t0) / 6000); llegada = 1 - (1 - t) ** 2.2; mueve(); if (t < 1) requestAnimationFrame(entra); }; requestAnimationFrame(entra); }
+  return { brilla, sigue: () => LUGARES[ahora + 1] && lleva(llega(ahora + 1)), muestra, para, pinta, paso: d => { const p = viaje.scrollTop / H; let i = ahora + d; if (d < 0 && p > LUGARES[ahora].a + .1) i = ahora; if (LUGARES[i]) lleva(llega(i)); }, lugar: () => LUGARES[Math.max(0, ahora)].nombre, hay: () => ahora < LUGARES.length - 1, inicio: () => { para(); lleva(0); } };
+})();
+Libro.abre();
