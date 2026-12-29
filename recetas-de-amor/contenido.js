@@ -1,28 +1,21 @@
 // Textos de Recetas de amor para el alma. Aquí se corrige una palabra sin tocar nada más.
 const TEXTOS = {
-  // página 4 del libro, tal cual
+  // versión digital, ligera; los textos completos de 2023 están en taller/v10/contenido-textos-2023.js
   oportunidad: [
-    'Haz algo por ti y por otra persona, recuerda que basta con un sencillo gesto para alegrar a otros, esto te hará sentir muy bien.',
-    'Agradece la posibilidad de despertar, ver el sol o poder disfrutar de las mañanas de lluvia. También por el alimento, la compañía de quienes amas y todo lo que rodea tu vida; gracias a ellos sigues creciendo, aprendiendo y construyendo un futuro esperanzador.',
-    'Ten presente que el agradecimiento surge de la capacidad de tomar conciencia y valorar la vida con todo su contenido y reto. Dar gracias es importante, sobre todo cuando lo decimos de corazón y deja de ser una palabra convencional.',
-    'Procura concretar los motivos por los que te sientes agradecido y manifiéstalo a través de la palabra: <em>gracias por darme tu tiempo, gracias por tu alegría, gracias por ayudarme a cumplir mis objetivos</em>. Así, fomentas la cultura del agradecimiento. Las personas a tu alrededor se sentirán motivadas, aumentarás su creatividad y colaboración; al tiempo que reduces los niveles de agresividad.',
+    'Haz algo por ti y por otra persona. Basta un gesto sencillo para alegrar el día de alguien, y también el tuyo.',
+    'Agradece despertar, ver el sol o disfrutar una mañana de lluvia. Y cuando des las gracias, di el motivo: <em>gracias por darme tu tiempo, gracias por tu alegría, gracias por ayudarme a cumplir mis objetivos</em>.',
   ],
-  // página 5 del libro, completa
   maleta: [
-    'Mírate al espejo y regálate una sonrisa; reconoce en ella su poder para transformarlo todo. Durante las mañanas y las noches, intenta hacerlo por al menos 21 días continuos, como una recarga de energía para seguir adelante.',
-    'Asume el riesgo de vivir, esto te permitirá explorar, experimentar, aprender a construirte y a ser en plenitud. Escoge y asume las responsabilidades de tu historia personal para lograr obrar coherentemente. Toma tiempo para conocerte, indagar quién eres, qué te fortalece y qué te limita.',
-    'Recuerda que eres cuerpo, emoción y pensamiento, por ello, necesitas cuidados y hábitos para una vida saludable.',
-    'Trabaja en tu salud emocional. Centra tu energía en el presente. Despréndete de esa maleta en la que guardas las nostalgias del pasado y las añoranzas del futuro. La salud emocional solo podrá ser alcanzada cuando te permitas abrirte a ti mismo, a los demás y al entorno.',
+    'Explora, experimenta y aprende a construirte. Toma tiempo para conocer quién eres, qué te fortalece y qué te limita.',
+    'Centra tu energía en el presente. Despréndete de esa maleta en la que guardas las nostalgias del pasado y las añoranzas del futuro.',
   ],
-  // página 6 del libro, tal cual
   compartir: [
-    'Procura encontrar las respuestas en tu interior, escucha tu cuerpo y dialoga con tus emociones y pensamientos.',
-    'Ten en cuenta que, algunas hormonas que produce tu cuerpo, te ayudan a experimentar bienestar, placer y afectividad, además de ayudarte con tu estado anímico y con las relaciones con los demás. <b class="v">¡La oxitocina es una de ellas!</b> Es agente directo de nuestra confianza y sociabilidad, creando vínculos y lazos personales fuertes, resistentes y duraderos. La falta de esta, puede acarrear la predisposición de una persona a la depresión o ausencia de empatía, además de afectar sus habilidades sociales.',
-    '¿Sabías que existen algunos alimentos que estimulan su producción? De hecho, se cree que ciertos ingredientes pueden ayudarnos a estimularla, como el <b class="v">romero</b>, el <b class="v">perejil</b> y el <b class="v">tomillo</b>; los cuales puedes usar aderezando tus comidas o en infusión. También se segrega oxitocina en diversas situaciones como una comida agradable, un baile lleno de risas o en una conversación con un amigo o familiar, así que date tiempo para reír y compartir.',
+    'Busca las respuestas en tu interior. Escucha tu cuerpo y dialoga con tus emociones y pensamientos.',
+    'También nos hace bien estar con otros: una comida agradable, un baile lleno de risas, una conversación con un amigo o un familiar. La <b class="v">oxitocina</b>, una hormona relacionada con la confianza y los vínculos, hace parte de esos momentos. Lleva a la mesa el aroma del <b class="v">romero</b>, el <b class="v">perejil</b> y el <b class="v">tomillo</b>, y date tiempo para reír y compartir.',
   ],
   metas: [
-    'Antes de continuar, piensa en todo lo que deseas que suceda en tu vida y marca mes a mes las metas y retos que te has propuesto. No olvides que hay ciertas cosas que te convienen y otras que no; por ello es importante que aprendas a hacer únicamente lo que es estrictamente necesario para conseguir tu equilibrio vital.',
-    'Recuerda que eres libre de escoger tu actitud y conducta. Procura entonces poner de acuerdo a tu mente con tu corazón. Reconoce tus emociones, valóralas, gobiérnalas y haz uso inteligente de la información que ellas te brindan para conseguir una vida feliz.',
+    'Piensa en lo que deseas que suceda en tu vida. Hay cosas que te convienen y otras que no: quédate con lo necesario para conseguir tu equilibrio.',
+    'Eres libre de escoger tu actitud. Pon de acuerdo a tu mente con tu corazón: reconoce tus emociones, valóralas y gobiérnalas.',
   ],
 };
 

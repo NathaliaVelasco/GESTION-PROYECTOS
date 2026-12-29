@@ -8,10 +8,10 @@ const LUGARES = [
   { id: 'comedor', nombre: 'El comedor', frase: 'Todos estamos en la capacidad de crear a partir de lo que sentimos.', tramo: 2, puntos: [
     ['comencemos', '¡Comencemos!', 13, 61, 14, 22, 'primero'], ['manchas', 'Manchas de color', 75, 56, 8, 14], ['replica', 'La obra que te gusta', 24, 84, 10, 16], ['olas', 'Olas y círculos', 26, 47, 10, 10], ['patrones', 'Patrones para soltar', 34, 40, 9, 8], ['laberinto', 'El laberinto y los caminos', 67, 38, 11, 25],
     ['arcoiris', 'Un gran arcoíris', 71, 15, 16, 6], ['retrato', 'Tu autorretrato', 87, 41, 15, 24], ['espirales', 'Espirales', 56, 73, 7, 9], ['flor', 'La flor de puntos', 84, 64, 6, 11]] },
-  { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 1.6, puntos: [
-    ['conozcamos', 'Conozcamos nuestras emociones', 68, 57, 16, 15]] },
-  { id: 'mesa', nombre: 'La mesa', frase: 'Una taza, una vela, un aroma. Escoge uno y regálate unos minutos.', tramo: 2.1, puntos: [
-    ['carta', 'Una carta para ti', 60, 71, 17, 20], ['r-taza', '', 52, 55, 11, 11], ['r-vela', '', 85.5, 63, 6, 9], ['r-panuelo', '', 28, 65, 12, 11], ['r-pies', '', 20, 57, 13, 12], ['r-tetera', '', 58, 38, 14, 21], ['r-ramo', '', 13, 71, 13, 13], ['r-olla', '', 46, 71, 9, 9], ['r-frasco', '', 24, 42, 8, 18], ['jardin', 'El jardín de los aromas', 73, 20, 21, 26]] },
+  { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 2.4, puntos: [
+    ['conozcamos', 'Conozcamos nuestras emociones', 68, 57, 16, 15], ['r-olla', '', 30, 51, 9, 13], ['r-tetera', '', 84, 65, 10, 11], ['r-vela', '', 86.5, 42, 6, 9], ['r-frasco', '', 34, 68, 8, 15]] },
+  { id: 'mesa', nombre: 'La mesa', frase: 'Una taza, un aroma, una carta. Escoge uno y regálate unos minutos.', tramo: 2.1, puntos: [
+    ['carta', 'Una carta para ti', 60, 71, 17, 20], ['r-taza', '', 52, 55, 11, 11], ['r-panuelo', '', 28, 65, 12, 11], ['r-pies', '', 20, 57, 13, 12], ['r-ramo', '', 13, 71, 13, 13], ['jardin', 'El jardín de los aromas', 73, 20, 21, 26]] },
   { id: 'libro', nombre: 'El recetario', frase: '¿Qué deseas transformar o mejorar?', tramo: 1.5, puntos: [
     ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['calendario', 'Programador', 33, 50, 28, 24], ['notas', 'Notas', 33, 74, 22, 20]] },
   { id: 'noche', nombre: 'La ciudad de noche', frase: 'Cae la noche. Lo que cocinaste se queda contigo y también se comparte.', tramo: 1.6, puntos: [

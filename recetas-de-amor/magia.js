@@ -3,7 +3,7 @@
 const Musica = (() => {
   // cuánto suena la capa brillante (caja de música y kalimba) en cada lugar; la base acompaña siempre
   const BRILLO = { ciudad: .15, fachada: .7, cocina: 1, comedor: .85, mesa: .45, libro: .75, noche: .5 }, VUELTA = 32 * 4 * 60 / 112;
-  let ac, sal, gb, lugar = 'ciudad', pide, baja = false; const b = $('#b-musica'), quiere = () => S.musica !== false;
+  let ac, sal, gb, lugar = 'ciudad', pide, baja = false; const b = $('#b-musica'), quiere = () => HAY_MUSICA && S.musica !== false; b.hidden = !HAY_MUSICA;
   const di = () => { b.setAttribute('aria-pressed', quiere()); $('span', b).textContent = quiere() ? 'Silenciar' : 'Música'; b.setAttribute('aria-label', quiere() ? 'Silenciar la música' : 'Poner música'); };
   const nivel = (g, v, s = 2) => { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(v, ac.currentTime, s / 3); };
   const ajusta = () => { if (ac && sal) { nivel(sal, quiere() ? (baja ? .32 : .62) : 0, quiere() ? 2.4 : .5); nivel(gb, BRILLO[lugar] ?? .6, 3); } };
