@@ -75,7 +75,7 @@ const Mapa = (() => {
     // el carro persigue al dedo sin correr: 0 a 1 sale de la ciudad, 1 a 2 cruza camino de la tienda
     meta = p > LUGARES[0].b - .1 ? 1 + tope((p - LUGARES[0].b + .1) / (LUGARES[1].paso + .1)) : tope((p - .15) / (LUGARES[0].b * .62)); if (cual > 1 || calma.matches) va01 = meta; carro.style.opacity = 1 - tope((p - LUGARES[1].a - LUGARES[1].tramo * .4) / .2); mueve();
     const f = (p - LUGARES[cual].a) / LUGARES[cual].tramo; frase.style.opacity = cual ? 1 - tope((f - .14) / .12) : tope((p - .5) / .2) * (1 - tope((f - .8) / .15));
-    if (cual !== ahora) { ahora = cual; document.body.dataset.lugar = LUGARES[cual].id; $('.lugar-n').textContent = LUGARES[cual].nombre.replace('La ciudad de noche', 'De noche'); frase.textContent = LUGARES[cual].frase; bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
+    if (cual !== ahora) { ahora = cual; document.body.dataset.lugar = LUGARES[cual].id; $('.lugar-n').textContent = LUGARES[cual].nombre.replace('La ciudad de noche', 'De noche'); frase.innerHTML = `<small>Parada ${cual + 1} de ${LUGARES.length}</small>${LUGARES[cual].frase}`; if (S.x.bienvenida && S.x.parada !== cual) { S.x.parada = cual; guarda(); } bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
     const q = avance(p); $('#carrito').style.left = q + '%'; $('.hecha', ruta).style.width = q + '%';
   }
   const avance = p => { let i = LUGARES.findIndex(l => p <= l.b); if (i < 0) i = LUGARES.length - 1; const e = i && p < LUGARES[i].a ? i - 1 + tope((p - LUGARES[i - 1].b) / LUGARES[i].paso) : i; return e / (LUGARES.length - 1) * 100; };
@@ -106,6 +106,6 @@ const Mapa = (() => {
     Object.assign(v.style, { left: a.x + 'px', top: a.y + 'px', width: a.width + 'px' }); document.body.append(v); t.style.opacity = 0;
     v.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy * .15}px) rotate(200deg) scale(.9)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(400deg) scale(.3)` }], { duration: 1500, easing: 'ease-in-out' }).onfinish = () => { v.remove(); t.style.opacity = 1; fin(); };
   }
-  return { estrena, brilla, sigue: () => LUGARES[ahora + 1] && lleva(llega(ahora + 1)), muestra, para, pinta, paso: d => { const p = viaje.scrollTop / H; let i = ahora + d; if (d < 0 && p > LUGARES[ahora].a + .1) i = ahora; if (LUGARES[i]) lleva(llega(i)); }, lugar: () => LUGARES[Math.max(0, ahora)].nombre, hay: () => ahora < LUGARES.length - 1, inicio: () => { para(); lleva(0); } };
+  return { estrena, brilla, va: i => lleva(llega(i), true), sigue: () => LUGARES[ahora + 1] && lleva(llega(ahora + 1)), muestra, para, pinta, paso: d => { const p = viaje.scrollTop / H; let i = ahora + d; if (d < 0 && p > LUGARES[ahora].a + .1) i = ahora; if (LUGARES[i]) lleva(llega(i)); }, lugar: () => LUGARES[Math.max(0, ahora)].nombre, hay: () => ahora < LUGARES.length - 1, inicio: () => { para(); lleva(0); } };
 })();
-vallas(); placas(); Libro.luz(); Libro.abre();
+vallas(); placas(); Libro.luz(); Libro.abre(); S.x.parada = PARADA; Carta.inicia(); Senales.mira();
