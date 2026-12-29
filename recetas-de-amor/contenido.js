@@ -1,16 +1,18 @@
 // Textos de Recetas de amor para el alma. Aquí se corrige una palabra sin tocar nada más.
 const TEXTOS = {
+  // página 4 del libro, tal cual
   oportunidad: [
-    'Haz algo por ti y por otra persona. Recuerda que basta con un sencillo gesto para alegrar a otros, y esto te hará sentir muy bien.',
-    'Agradece la posibilidad de despertar, ver el sol o poder disfrutar de las mañanas de lluvia. También el alimento, la compañía de quienes amas y todo lo que rodea tu vida; gracias a ellos sigues creciendo, aprendiendo y construyendo un futuro esperanzador.',
+    'Haz algo por ti y por otra persona, recuerda que basta con un sencillo gesto para alegrar a otros, esto te hará sentir muy bien.',
+    'Agradece la posibilidad de despertar, ver el sol o poder disfrutar de las mañanas de lluvia. También por el alimento, la compañía de quienes amas y todo lo que rodea tu vida; gracias a ellos sigues creciendo, aprendiendo y construyendo un futuro esperanzador.',
     'Ten presente que el agradecimiento surge de la capacidad de tomar conciencia y valorar la vida con todo su contenido y reto. Dar gracias es importante, sobre todo cuando lo decimos de corazón y deja de ser una palabra convencional.',
-    'Procura concretar los motivos por los que sientes gratitud y manifiéstalo a través de la palabra: gracias por darme tu tiempo, gracias por tu alegría, gracias por ayudarme a cumplir mis objetivos. Así fomentas la cultura del agradecimiento. Las personas a tu alrededor se sentirán motivadas y con más ganas de crear y colaborar.',
+    'Procura concretar los motivos por los que te sientes agradecido y manifiéstalo a través de la palabra: <em>gracias por darme tu tiempo, gracias por tu alegría, gracias por ayudarme a cumplir mis objetivos</em>. Así, fomentas la cultura del agradecimiento. Las personas a tu alrededor se sentirán motivadas, aumentarás su creatividad y colaboración; al tiempo que reduces los niveles de agresividad.',
   ],
-  espejo: ['Mírate al espejo y regálate una sonrisa; reconoce en ella su poder para transformarlo todo. Durante las mañanas y las noches, intenta hacerlo por al menos 21 días continuos, como una recarga de energía para seguir adelante.'],
+  // página 5 del libro, completa
   maleta: [
-    'Asume el riesgo de vivir. Esto te permitirá explorar, experimentar, aprender a construirte y a ser en plenitud. Escoge y asume las responsabilidades de tu historia personal para lograr obrar coherentemente. Toma tiempo para conocerte, indagar quién eres, qué te fortalece y qué te limita.',
-    'Recuerda que eres cuerpo, emoción y pensamiento; por ello necesitas cuidados y hábitos para una vida saludable.',
-    'Trabaja en tu salud emocional. Centra tu energía en el presente. Despréndete de esa maleta en la que guardas las nostalgias del pasado y las añoranzas del futuro. La salud emocional solo podrá ser alcanzada cuando te permitas abrirte a ti, a los demás y al entorno.',
+    'Mírate al espejo y regálate una sonrisa; reconoce en ella su poder para transformarlo todo. Durante las mañanas y las noches, intenta hacerlo por al menos 21 días continuos, como una recarga de energía para seguir adelante.',
+    'Asume el riesgo de vivir, esto te permitirá explorar, experimentar, aprender a construirte y a ser en plenitud. Escoge y asume las responsabilidades de tu historia personal para lograr obrar coherentemente. Toma tiempo para conocerte, indagar quién eres, qué te fortalece y qué te limita.',
+    'Recuerda que eres cuerpo, emoción y pensamiento, por ello, necesitas cuidados y hábitos para una vida saludable.',
+    'Trabaja en tu salud emocional. Centra tu energía en el presente. Despréndete de esa maleta en la que guardas las nostalgias del pasado y las añoranzas del futuro. La salud emocional solo podrá ser alcanzada cuando te permitas abrirte a ti mismo, a los demás y al entorno.',
   ],
   compartir: [
     'Procura encontrar las respuestas en tu interior, escucha tu cuerpo y dialoga con tus emociones y pensamientos.',

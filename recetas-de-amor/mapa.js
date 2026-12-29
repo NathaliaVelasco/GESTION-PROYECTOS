@@ -2,18 +2,18 @@
 // Lugar: id, nombre, frase del libro, alto del tramo y objetos [página, rótulo, x, y, ancho, alto] en % de la imagen.
 const LUGARES = [
   { id: 'ciudad', nombre: 'La ciudad', frase: 'Vivimos en un mundo inmerso en un afán constante.', tramo: 2.6, cielo: .3, puntos: [
-    ['maleta', 'Asume el riesgo de vivir', 64.5, 87.5, 13, 9], ['metas', 'Tu mente y tu corazón', 18, 83, 8, 12]] },
+    ['oportunidad', 'Cada día es una oportunidad', 46, 76, 13, 13], ['maleta', 'Asume el riesgo de vivir', 64.5, 87.5, 13, 9]] },
   { id: 'fachada', nombre: 'La tienda', frase: 'A partir de este momento te invitamos a cocinar amor.', paso: 2, tramo: 1.9, puntos: [
     ['montana', 'Cuatro reglas para la montaña', 27, 61, 13, 14], ['cocinar', 'A cocinar amor', 85, 75, 11, 23]] },
   { id: 'comedor', nombre: 'El comedor', frase: 'Todos estamos en la capacidad de crear a partir de lo que sentimos.', tramo: 2, puntos: [
     ['comencemos', '¡Comencemos!', 75, 56, 8, 14], ['manchas', 'Manchas de color', 13, 61, 14, 22], ['replica', 'La obra que te gusta', 24, 84, 10, 16], ['olas', 'Olas y círculos', 26, 47, 10, 10], ['patrones', 'Patrones para soltar', 34, 40, 9, 8], ['laberinto', 'El laberinto y los caminos', 67, 38, 11, 25],
     ['arcoiris', 'Un gran arcoíris', 71, 15, 16, 6], ['retrato', 'Tu autorretrato', 87, 41, 15, 24], ['espirales', 'Espirales', 56, 73, 7, 9], ['flor', 'La flor de puntos', 84, 64, 6, 11]] },
   { id: 'cocina', nombre: 'La cocina', frase: 'Reconoce tus emociones, valóralas, gobiérnalas.', tramo: 2.6, espera: .3, puntos: [
-    ['hoy', '¿Cómo llegas hoy?', 42.5, 71, 9, 10], ['oportunidad', 'Cada día es una oportunidad', 46, 30, 13, 7], ['espejo', 'Una sonrisa por 21 días', 82, 29, 14, 24], ['compartir', 'Reír y compartir', 88, 82, 10, 11], ['conozcamos', 'Conozcamos nuestras emociones', 24.5, 19, 14, 13]] },
+    ['hoy', '¿Cómo llegas hoy?', 42.5, 71, 9, 10], ['compartir', 'Reír y compartir', 88, 82, 10, 11], ['conozcamos', 'Conozcamos nuestras emociones', 24.5, 19, 14, 13]] },
   { id: 'mesa', nombre: 'La mesa', frase: 'Una taza, una vela, un aroma. Escoge uno y regálate unos minutos.', tramo: 2.1, puntos: [
     ['carta', 'Una carta para ti', 60, 71, 17, 20], ['r-taza', '', 52, 55, 11, 11], ['r-vela', '', 85.5, 63, 6, 9], ['r-panuelo', '', 28, 65, 12, 11], ['r-pies', '', 20, 57, 13, 12], ['r-tetera', '', 58, 38, 14, 21], ['r-ramo', '', 13, 71, 13, 13], ['r-olla', '', 46, 71, 9, 9], ['r-frasco', '', 24, 42, 8, 18], ['jardin', 'El jardín de los aromas', 73, 20, 21, 26]] },
   { id: 'libro', nombre: 'El recetario', frase: '¿Qué deseas transformar o mejorar?', tramo: 1.5, puntos: [
-    ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['calendario', 'Programador', 33, 48, 28, 28], ['notas', 'Notas', 33, 74, 22, 20]] },
+    ['receta', 'Mi receta', 66, 34, 24, 20], ['propositos', '¿Cuáles son tus propósitos?', 60, 69, 8, 16], ['metas', 'Tu mente y tu corazón', 33, 27, 26, 12], ['calendario', 'Programador', 33, 50, 28, 24], ['notas', 'Notas', 33, 74, 22, 20]] },
   { id: 'noche', nombre: 'La ciudad de noche', frase: 'Cae la noche. Lo que cocinaste se queda contigo y también se comparte.', tramo: 1.6, puntos: [
     ['cierre', 'Experiencias que perduran', 19, 47.5, 19, 15], ['regalar', 'Regala esta experiencia', 84.4, 45.5, 13, 11]] },
 ];
@@ -24,12 +24,14 @@ const Mapa = (() => {
   let y0 = 0; LUGARES.forEach((l, i) => { if (i) y0 += l.paso ||= .7; l.a = y0; l.b = y0 += l.tramo; });
   const FIN = LUGARES.at(-1).b; let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
 
-  tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id === 'noche' ? 'n-noche' : l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div>${l.id === 'noche' ? '<div class="calle-n" aria-hidden="true"></div><div id="vuelve" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div>' : ''}</section>`).join('')
-    + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt=""><i class="rin"></i><i class="rin"></i></div><img id="esquina" src="img/nathalia-esquina.webp" alt="Nathalia Velasco, directora de Simoné, sentada en la esquina de la ciudad" width="760" height="1067">
-    <div id="titulo"><h1>Recetas de amor <span>para el alma</span></h1><p class="firma">Un libro de Simoné para pintar, escribir y hacer una pausa</p></div><p id="frase" aria-live="polite"></p>
+  tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id === 'noche' ? 'n-noche' : l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div>${l.id === 'noche' ? '<div class="calle-n" aria-hidden="true"></div><div id="vuelve" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt="">' + PLACA + '<i class="rin"></i><i class="rin"></i></div>' : ''}</section>`).join('')
+    + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt="">${PLACA}<i class="rin"></i><i class="rin"></i></div><img id="esquina" src="img/nathalia-esquina.webp" alt="Nathalia Velasco, directora de Simoné, sentada en la esquina de la ciudad" width="760" height="1067">
+    <div id="titulo"><h1>Recetas de amor <span>para el alma</span></h1><p class="firma">Un libro de Simoné para pintar, escribir y hacer una pausa</p></div><button id="estrella" data-ir="nombre"><span><img class="aro" src="img/aro.webp" alt=""><img class="cinco" src="img/estrella-nombre.webp" alt=""></span><b>Escribe tu nombre</b></button><p id="frase" aria-live="polite"></p>
     <div id="bienvenida">${personaje('trae')}<div><p>Te damos la bienvenida a la cocina</p><h2>¿Cómo llegas hoy?</h2><button class="ll" data-ir="hoy">Armar mi receta</button></div></div>`;
   ruta.innerHTML = `<i class="via"></i><i class="via hecha"></i>${LUGARES.map((l, i) => `<button data-l="${i}" style="left:${i / (LUGARES.length - 1) * 100}%"><i></i><span>${l.nombre}</span></button>`).join('')}<img src="img/carro.webp" alt="" id="carrito">`;
-  const lug = $$('.lugar', tab), capas = lug.map(l => $('.capa', l)), carro = $('#carro'), calle = $('#calle'), rines = $$('.rin', carro), hojas = $$('.hoja', tab), frase = $('#frase'), titulo = $('#titulo'), esquina = $('#esquina'), puesto = $('#puesto'), saludo = $('#bienvenida'), bot = $$('button', ruta);
+  // los objetos de la ciudad van delante del carro, para que nunca los tape
+  const sobre = crea('<div id="sobre"><div class="capa"></div></div>'), sobreCapa = sobre.firstElementChild; sobreCapa.append(...$$('#l-ciudad .punto', tab)); tab.append(sobre);
+  const lug = $$('.lugar', tab), capas = lug.map(l => $('.capa', l)), carro = $('#carro'), calle = $('#calle'), rines = $$('.rin', carro), hojas = $$('.hoja', tab), frase = $('#frase'), titulo = $('#titulo'), astro = $('#estrella'), esquina = $('#esquina'), puesto = $('#puesto'), saludo = $('#bienvenida'), bot = $$('button', ruta);
 
   function mide() {
     const p = viaje.scrollTop / H; W = viaje.clientWidth; H = viaje.clientHeight; if (!H) return;
@@ -68,12 +70,12 @@ const Mapa = (() => {
       if (l.id === 'fachada') { const e = suave(tope((t - .34) / .42)) * 104; hojas[0].style.transform = `rotateY(${-e}deg)`; hojas[1].style.transform = `rotateY(${e}deg)`; }
     });
     const en = tope((p - LUGARES[0].b) / LUGARES[1].paso); puesto.style.visibility = en > 0 && en < 1 ? 'visible' : 'hidden'; puesto.style.width = W * (hueco - 1 + .24) + 'px'; puesto.style.transform = `translate3d(${W * hueco * (1 - suave(en)) - W * (hueco - 1) - W * .12}px,0,0)`;
-    const sube = tope(p / (LUGARES[0].b * .6)); const baja = tope((sube - .45) / .5); calle.style.transform = `translateY(${baja * 105}%)`; esquina.style.transform = `translateY(${baja * 115}%)`; esquina.style.visibility = baja < 1 ? 'visible' : 'hidden'; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden';
+    const sube = tope(p / (LUGARES[0].b * .6)); const baja = tope((sube - .45) / .5); calle.style.transform = `translateY(${baja * 105}%)`; for (const k of ['width', 'transform']) sobreCapa.style[k] = capas[0].style[k]; sobre.style.transform = lug[0].style.transform; sobre.classList.toggle('lista', baja > .7 && lug[0].classList.contains('lista') && lug[0].style.visibility !== 'hidden'); esquina.style.transform = `translateY(${baja * 115}%)`; esquina.style.visibility = baja < 1 ? 'visible' : 'hidden'; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden'; astro.style.opacity = titulo.style.opacity; astro.style.visibility = titulo.style.visibility;
     // el carro persigue al dedo sin correr: 0 a 1 sale de la ciudad, 1 a 2 cruza camino de la tienda
     meta = p > LUGARES[0].b - .1 ? 1 + tope((p - LUGARES[0].b + .1) / (LUGARES[1].paso + .3)) : tope((p - .15) / (LUGARES[0].b * .62)); if (cual > 1 || calma.matches) va01 = meta; carro.style.opacity = 1 - tope((p - LUGARES[1].a - LUGARES[1].tramo * .4) / .2); mueve();
     const co = LUGARES.find(l => l.espera), cp = (p - co.a) / co.tramo, br = tope((cp + .1) / .1) * (1 - tope((cp - .22) / .07)); saludo.style.opacity = br; saludo.style.transform = `translate(-50%,${(1 - br) * 24}px)`; saludo.style.visibility = br > .05 ? 'visible' : 'hidden';
     const f = (p - LUGARES[cual].a) / LUGARES[cual].tramo; frase.style.opacity = LUGARES[cual].espera ? tope((f - .3) / .05) * (1 - tope((f - .42) / .08)) : cual ? 1 - tope((f - .14) / .12) : tope((p - .5) / .2) * (1 - tope((f - .8) / .15));
-    if (cual !== ahora) { ahora = cual; document.body.dataset.lugar = LUGARES[cual].id; $('.lugar-n').textContent = LUGARES[cual].nombre; frase.textContent = LUGARES[cual].frase; bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
+    if (cual !== ahora) { ahora = cual; document.body.dataset.lugar = LUGARES[cual].id; $('.lugar-n').textContent = LUGARES[cual].nombre.replace('La ciudad de noche', 'De noche'); frase.textContent = LUGARES[cual].frase; bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
     const q = avance(p); $('#carrito').style.left = q + '%'; $('.hecha', ruta).style.width = q + '%';
   }
   const avance = p => { let i = LUGARES.findIndex(l => p <= l.b); if (i < 0) i = LUGARES.length - 1; const e = i && p < LUGARES[i].a ? i - 1 + tope((p - LUGARES[i - 1].b) / LUGARES[i].paso) : i; return e / (LUGARES.length - 1) * 100; };
@@ -81,7 +83,7 @@ const Mapa = (() => {
   const brilla = () => { const m = S.o.receta || []; $$('.punto', tab).forEach(b => b.classList.toggle('mio', !S.hechas[b.dataset.ir] && (m.includes(b.dataset.ir) || (m.includes('rituales') && b.dataset.ir === 'r-vela')))); };
   // dónde queda a la vista un lugar o un objeto
   const llega = i => LUGARES[i].a + (i ? .02 : 0);
-  function muestra(id, ya) { const i = LUGARES.findIndex(l => l.puntos.some(p => p[0] === id)); if (i < 0) return; const l = LUGARES[i], q = l.puntos.find(p => p[0] === id); let t = l.id === 'fachada' ? (W / H < 1.1 ? (q[2] > 50 ? .24 : .03) : .2) : W / H < 1.1 ? tope((q[2] - 15) / 70, .04, .96) : tope((q[3] - 15) / 70, .04, .96); if (l.espera) t = l.espera + t * (1 - l.espera); lleva(l.a + (i ? t : Math.max(.5 + t / 2, .64)) * l.tramo, ya); }
+  function muestra(id, ya) { if (id === 'nombre') return lleva(0, ya); const i = LUGARES.findIndex(l => l.puntos.some(p => p[0] === id)); if (i < 0) return; const l = LUGARES[i], q = l.puntos.find(p => p[0] === id); let t = l.id === 'fachada' ? (W / H < 1.1 ? (q[2] > 50 ? .24 : .03) : .2) : W / H < 1.1 ? tope((q[2] - 15) / 70, .04, .96) : tope((q[3] - 15) / 70, .04, .96); if (l.espera) t = l.espera + t * (1 - l.espera); lleva(l.a + (i ? t : Math.max(.5 + t / 2, .64)) * l.tramo, ya); }
 
   viaje.addEventListener('scroll', () => { pide ||= requestAnimationFrame(pinta); }, { passive: true });
   new ResizeObserver(mide).observe(viaje);
@@ -97,6 +99,13 @@ const Mapa = (() => {
 
   mide(); brilla();
   if (!llegada) { let t0 = 0; const entra = h => { t0 ||= h; const t = tope((h - t0) / 6000); llegada = 1 - (1 - t) ** 2.2; mueve(); if (t < 1) requestAnimationFrame(entra); }; requestAnimationFrame(entra); }
-  return { brilla, sigue: () => LUGARES[ahora + 1] && lleva(llega(ahora + 1)), muestra, para, pinta, paso: d => { const p = viaje.scrollTop / H; let i = ahora + d; if (d < 0 && p > LUGARES[ahora].a + .1) i = ahora; if (LUGARES[i]) lleva(llega(i)); }, lugar: () => LUGARES[Math.max(0, ahora)].nombre, hay: () => ahora < LUGARES.length - 1, inicio: () => { para(); lleva(0); } };
+  // la estrella baja del cielo y deja el nombre en la puerta
+  function estrena() {
+    const fin = () => { const r = $('.placa text', carro).getBoundingClientRect(), m = $('#mapa').getBoundingClientRect(); Magia.estalla(r.x + r.width / 2 - m.x, r.y + r.height / 2 - m.y, 16); };
+    if (calma.matches) return; const a = $('.cinco', astro).getBoundingClientRect(), t = $('.placa text', carro), b = t.getBoundingClientRect(), v = crea('<img class="vuelo" src="img/estrella-nombre.webp" alt="">'), dx = b.x + b.width / 2 - a.x - a.width / 2, dy = b.y - a.y - a.height / 2;
+    Object.assign(v.style, { left: a.x + 'px', top: a.y + 'px', width: a.width + 'px' }); document.body.append(v); t.style.opacity = 0;
+    v.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy * .15}px) rotate(200deg) scale(.9)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(400deg) scale(.3)` }], { duration: 1500, easing: 'ease-in-out' }).onfinish = () => { v.remove(); t.style.opacity = 1; fin(); };
+  }
+  return { estrena, brilla, sigue: () => LUGARES[ahora + 1] && lleva(llega(ahora + 1)), muestra, para, pinta, paso: d => { const p = viaje.scrollTop / H; let i = ahora + d; if (d < 0 && p > LUGARES[ahora].a + .1) i = ahora; if (LUGARES[i]) lleva(llega(i)); }, lugar: () => LUGARES[Math.max(0, ahora)].nombre, hay: () => ahora < LUGARES.length - 1, inicio: () => { para(); lleva(0); } };
 })();
-Libro.luz(); Libro.abre();
+placas(); Libro.luz(); Libro.abre();

@@ -24,13 +24,14 @@ const Musica = (() => {
 })();
 
 const Magia = (() => {
+  const hoja = Object.assign(new Image(), { src: 'img/destellos.webp' }), DEST = ['oro', 'ocho', 'verde', 'rombo', 'oro', 'cinco'].map(k => DESTELLO[k]);
   const c = $('#magia'), g = c.getContext('2d'), P = [], TIPOS = { ciudad: ['e'], fachada: ['p', 'p', 'e'], cocina: ['e', 'c', 'e'], comedor: ['e', 'm', 'c'], mesa: ['l', 'e', 'p'], libro: ['e', 'c', 'e'], noche: ['e'] };
   let lugar = 'ciudad', W = 0, H = 0, d = 1, ult = 0, va = 0, ventana = false;
   const mide = () => { d = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; };
   const rnd = (a, b) => a + Math.random() * (b - a);
   const nace = (x, y, k, o = {}) => { if (P.length > 110) return; P.push({ x, y, k, vx: rnd(-8, 8), vy: k === 'p' || k === 'l' ? rnd(14, 30) : rnd(-22, -8), s: rnd(5, 11), a: rnd(0, 6), w: rnd(-.9, .9), t: 0, T: rnd(3, 6), ...o }); };
   const forma = {
-    e(s) { g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? s * .28 : s, a = i * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fillStyle = '#f0b843'; g.fill(); g.strokeStyle = '#8a5a1c'; g.lineWidth = .8; g.stroke(); },
+    e(s, p) { p.i ??= DEST[Math.random() * DEST.length | 0]; if (hoja.complete && hoja.naturalWidth) g.drawImage(hoja, p.i[0] * 200, p.i[1] * 200, 200, 200, -s * 1.5, -s * 1.5, s * 3, s * 3); },
     c(s) { g.beginPath(); g.moveTo(0, s * .8); g.bezierCurveTo(-s * 1.3, -s * .1, -s * .7, -s * 1.1, 0, -s * .35); g.bezierCurveTo(s * .7, -s * 1.1, s * 1.3, -s * .1, 0, s * .8); g.fillStyle = '#e08a7a'; g.fill(); g.strokeStyle = '#8a3b2c'; g.lineWidth = .8; g.stroke(); },
     p(s) { g.beginPath(); g.ellipse(0, 0, s, s * .55, 0, 0, 7); g.fillStyle = '#eba493'; g.fill(); g.strokeStyle = '#a5594a'; g.lineWidth = .6; g.stroke(); },
     l(s) { g.beginPath(); g.ellipse(0, 0, s * .75, s * .4, 0, 0, 7); g.fillStyle = '#a89bc4'; g.fill(); g.strokeStyle = '#6a5c88'; g.lineWidth = .6; g.stroke(); },
@@ -40,7 +41,7 @@ const Magia = (() => {
     va = 0; const dt = Math.min(.05, (h - ult) / 1000 || 0); ult = h; const L = TIPOS[lugar] || ['e'];
     if (Math.random() < dt * (W < 700 ? 1.6 : 3)) { const k = L[Math.floor(Math.random() * L.length)], cae = k === 'p' || k === 'l'; nace(rnd(0, W), cae ? rnd(-10, H * .5) : rnd(H * .2, H), k); }
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-    for (let i = P.length; i--;) { const p = P[i]; p.t += dt; if (p.t > p.T) { P.splice(i, 1); continue; } p.x += (p.vx + Math.sin(p.t * 1.6 + p.a) * 10) * dt; p.y += p.vy * dt; const q = p.t / p.T, br = p.k === 'e' ? .55 + .45 * Math.sin(p.t * 4 + p.a) : 1; g.save(); g.globalAlpha = Math.min(1, q * 6, (1 - q) * 2.5) * br; g.translate(p.x, p.y); g.rotate(p.k === 'm' || p.k === 'c' ? Math.sin(p.t + p.a) * .25 : p.k === 'e' ? 0 : p.a + p.t * p.w); forma[p.k](p.s); g.restore(); }
+    for (let i = P.length; i--;) { const p = P[i]; p.t += dt; if (p.t > p.T) { P.splice(i, 1); continue; } p.x += (p.vx + Math.sin(p.t * 1.6 + p.a) * 10) * dt; p.y += p.vy * dt; const q = p.t / p.T, br = p.k === 'e' ? .55 + .45 * Math.sin(p.t * 4 + p.a) : 1; g.save(); g.globalAlpha = Math.min(1, q * 6, (1 - q) * 2.5) * br; g.translate(p.x, p.y); g.rotate(p.k === 'm' || p.k === 'c' ? Math.sin(p.t + p.a) * .25 : p.k === 'e' ? 0 : p.a + p.t * p.w); forma[p.k](p.s, p); g.restore(); }
     sigue();
   }
   const vive = () => !calma.matches && !document.hidden && !ventana, sigue = () => { if (vive() && !va) va = requestAnimationFrame(pinta); };

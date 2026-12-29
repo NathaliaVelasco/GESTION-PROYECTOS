@@ -82,9 +82,11 @@ function papel(caja, id, { alto = 600, alfa = .8, encima = '', colores = COLORES
 const dibujo = (k, c = '') => `<svg class="coc ${c}" viewBox="${COCINA[k].v}" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${COCINA[k].t}"/></svg>`;
 const ESTRELLA = 'M0-10L2.9-3.6 9.8-2.9 4.6 1.8 6.1 8.6 0 5.1-6.1 8.6-4.6 1.8-9.8-2.9-2.9-3.6Z', TONOS = ['#a3231d', '#4b5613', '#c98a5b', '#e3bd55', '#cfc8ba'];
 const estrella = (c, giro = 0) => `<svg viewBox="-11 -11 22 22" aria-hidden="true"><path fill="${c}" transform="rotate(${giro})" d="${ESTRELLA}"/></svg>`;
+// Destellos dibujados por Simoné: una hoja de 4 por 3. [columna, fila]
+const DESTELLO = { rombo: [1, 0], oro: [2, 0], rayos: [3, 0], ocho: [1, 1], cinco: [2, 1], fugaz: [3, 1], verde: [0, 2], brote: [1, 2], chispa: [2, 2] };
 const cielo = (n, semilla = 7) => {
-  let s = semilla; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r();
-  return `<div class="cielo" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="left:${(i % 2 ? 82 : 1) + r() * 15}%;top:${3 + r() * 86}%;width:${6 + r() * 16}px">${estrella(TONOS[i % 5], r() * 40)}</i>`).join('')}</div>`;
+  let s = semilla; const r = () => (s = s * 16807 % 2147483647) / 2147483647, K = ['oro', 'ocho', 'verde', 'rombo', 'cinco', 'chispa', 'rayos', 'brote']; r();
+  return `<div class="cielo" aria-hidden="true">${Array.from({ length: n }, (_, i) => { const k = K[i % 8], [x, y] = DESTELLO[k], w = k === 'verde' || k === 'chispa' ? 14 + r() * 8 : 24 + r() * 32; return `<i class="des" style="left:${(i % 2 ? 82 : 1) + r() * 15}%;top:${3 + r() * 86}%;width:${w}px;background-position:${x / 3 * 100}% ${y / 2 * 100}%"></i>`; }).join('')}</div>`;
 };
 
 // Zonas que se colorean con un toque o arrastrando
