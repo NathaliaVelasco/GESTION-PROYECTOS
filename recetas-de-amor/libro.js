@@ -57,7 +57,7 @@ const PAGINAS = [
   }, 5],
   ['calendario', 'Programador', () => `<div class="b"><div class="cab"><div><h2>Programador</h2><p class="big">Escoge el mes y el año. Marca mes a mes las metas y retos que te has propuesto, y toca un día para anotar algo.</p></div></div><div class="mando"><button class="ct" id="m-a" aria-label="Anterior">‹</button><label id="l-mes">Mes<select id="mes">${MESES.map((m, i) => `<option value="${i}">${m}</option>`).join('')}</select></label><label>Año<input type="number" id="ano" min="1900" max="2999" inputmode="numeric"></label><button class="ct" id="m-d" aria-label="Siguiente">›</button><span class="sep"></span><button class="chi" data-v="mes">El mes</button><button class="chi" data-v="ano">Todo el año</button></div><div id="programa"></div></div>`, () => programador(), 5],
   ['notas', 'Notas', () => `<div class="b"><div class="cab">${personaje('trae')}<h2>Notas</h2></div><div class="hoja-carta" style="margin-top:20px">${campo('notas', 'Lo que quieras guardar', 16)}</div></div>`, , 5],
-  ['cierre', 'Experiencias que perduran y transforman', () => `<section class="b centro vino">${cielo(14, 91)}<img src="img/logo-claro.png" alt="Simoné" width="1242" height="309" class="logo"><h2>Experiencias que perduran y transforman</h2><div class="anfitriona"><img src="img/nathalia.webp" alt="Nathalia Velasco sonríe mientras hojea un recetario ilustrado en la mesa de la cocina, en acuarela" width="760" height="760"><p>Gracias por cocinar con nosotros<b>Nathalia Velasco</b><small>Directora de Simoné</small></p></div><p><button class="ll clara" data-ir="regalar">Regalar esta experiencia</button></p><p class="big">${LEMA}</p><p class="big"><a href="https://wa.me/573217738039" target="_blank" rel="noopener">WhatsApp 321 773 8039</a><br><a href="https://www.experienciasimone.com" target="_blank" rel="noopener">www.experienciasimone.com</a><br>nathalia@experienciasimone.com<br>@experienciasimone</p>${CANCION ? '' : '<p class="chica">Música original compuesta para este libro.</p>'}<p class="chica">© Simoné, Desarrollo humano a través del arte. Bogotá, Colombia. Lo que pintas y escribes se guarda solo en este navegador. Simoné no lo recibe.</p></section>`, , 6],
+  ['cierre', 'Experiencias que perduran y transforman', () => `<section class="b centro vino">${cielo(14, 91)}<img src="img/logo.png" alt="Simoné" class="logo osc"><img src="img/logo-claro.png" alt="Simoné" width="1242" height="309" class="logo cla"><h2>Experiencias que perduran y transforman</h2><div class="anfitriona"><img src="img/nathalia.webp" alt="Nathalia Velasco sonríe mientras hojea un recetario ilustrado en la mesa de la cocina, en acuarela" width="760" height="760"><p>Gracias por cocinar con nosotros<b>Nathalia Velasco</b><small>Directora de Simoné</small></p></div><p><button class="ll clara" data-ir="regalar">Regalar esta experiencia</button></p><p class="big">${LEMA}</p><p class="big"><a href="https://wa.me/573217738039" target="_blank" rel="noopener">WhatsApp 321 773 8039</a><br><a href="https://www.experienciasimone.com" target="_blank" rel="noopener">www.experienciasimone.com</a><br>nathalia@experienciasimone.com<br>@experienciasimone</p>${CANCION ? '' : '<p class="chica">Música original compuesta para este libro.</p>'}<p class="chica">© Simoné, Desarrollo humano a través del arte. Bogotá, Colombia. Lo que pintas y escribes se guarda solo en este navegador. Simoné no lo recibe.</p></section>`, , 6],
   ['regalar', 'Regala esta experiencia', () => `<div class="b"><div class="par"><div class="lee big"><h2>Regala esta experiencia</h2><p>¿Quién te gustaría que hiciera este viaje? Escríbele una tarjeta, descárgala y envíasela.</p>${campo('regalo-para', 'Para')}${campo('regalo-dice', 'Lo que quiero decirte', 3)}${campo('regalo-de', 'De')}<div class="fila" style="margin-top:18px"><button class="ll" id="baja">Descargar la tarjeta</button><a class="ct" href="https://wa.me/573217738039?text=${encodeURIComponent('Hola, quiero regalar la experiencia Recetas de amor para el alma.')}" target="_blank" rel="noopener">Regalar el libro por WhatsApp</a></div><p class="aviso" role="status"></p><p class="chica">La tarjeta se queda en tu dispositivo. Por WhatsApp te contamos cómo entregar el libro.</p></div><div><canvas id="tarjeta" width="1200" height="1500" role="img" aria-label="Tarjeta de regalo con la ciudad de noche"></canvas></div></div></div>`, () => {
     const pinta = () => tarjeta($('#tarjeta')); $('#regalo-dice').maxLength = 220; $('#regalo-para').maxLength = $('#regalo-de').maxLength = 40;
     $('#pagina .lee').oninput = () => setTimeout(pinta); $('#baja').onclick = () => bajaImagen(() => tarjeta(document.createElement('canvas')), 'recetas-de-amor-para-ti.png'); pinta();
@@ -138,11 +138,11 @@ function programador() {
 }
 
 const Libro = (() => {
-  let n = -1, vuelve; const pag = $('#pagina'), ven = $('#ventana'), fondo = ['#mapa', '.pie', '.barra .marca'].map(s => $(s)), noche = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  let n = -1, vuelve; const pag = $('#pagina'), ven = $('#ventana'), fondo = ['#mapa', '#ruta', '#b-viaja'].map(s => $(s)), noche = () => document.body.classList.contains('noche');
   // Sin página en la dirección se ve el mapa; con página, su ventana encima
   function abre() {
     const id = location.hash.slice(1), antes = n; n = PAGINAS.findIndex(p => p[0] === id); clearInterval(tic); tic = 0; const si = n >= 0;
-    ven.hidden = $('#velo').hidden = !si; Musica.ventana(si); Magia.ventana(si); fondo.slice(0, 1).forEach(x => { x.inert = si; });
+    ven.hidden = $('#velo').hidden = !si; Musica.ventana(si); Magia.ventana(si); fondo.forEach(x => { x.inert = si; }); document.body.classList.toggle('con-ventana', si);
     if (!si) { pag.innerHTML = ''; Mapa.brilla(); RayosX.pinta(); if (antes >= 0) { if (vuelve?.dataset.ir !== PAGINAS[antes][0]) { Mapa.muestra(PAGINAS[antes][0], true); vuelve = $(`.punto[data-ir="${PAGINAS[antes][0]}"]`); } (vuelve?.isConnected ? vuelve : $('#viaje')).focus({ preventScroll: true }); vuelve = null; } return; }
     Mapa.para(); pag.innerHTML = PAGINAS[n][2](); PAGINAS[n][3]?.(); pag.scrollTop = 0; $('#v-titulo').textContent = G[PAGINAS[n][4]]; $('#hilo').style.width = (n + 1) / PAGINAS.length * 100 + '%';
     $('#b-antes').disabled = !n; $('#b-despues').disabled = n === PAGINAS.length - 1; if (antes < 0) pag.focus({ preventScroll: true }); RayosX.pinta();
@@ -172,10 +172,16 @@ const Libro = (() => {
   re.addEventListener('close', () => { clearInterval(ai); RayosX.pinta(); });
 
   const bt = $('#b-tema'), rot = () => { $('span', bt).textContent = noche() ? 'Día' : 'Noche'; };
-  if (S.tema) document.documentElement.dataset.theme = S.tema;
-  bt.onclick = () => { S.tema = document.documentElement.dataset.theme = noche() ? 'light' : 'dark'; escribe(); };
-  new MutationObserver(() => { rot(); RayosX.pinta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); rot();
+  // De seis de la tarde a seis de la mañana es de noche, según la hora del celular. El botón la prueba hasta el siguiente cambio de hora.
+  const esHora = () => { const h = new Date().getHours(); return h >= 18 || h < 6; }; let toca = esHora(), pedido = 0;
+  const pon = async (v, ya) => {
+    const yo = ++pedido;
+    if (v) { const ims = $$('.lugar:not(#l-noche)').map(l => $('.nocturna', l) || $('.capa > img', l).insertAdjacentElement('afterend', Object.assign(new Image(), { className: 'nocturna', alt: '', draggable: false, src: `img/n-${l.id.slice(2)}.webp` }))), cerca = ims[Math.max(0, LUGARES.findIndex(l => l.id === document.body.dataset.lugar))]; if (!ya && cerca) await Promise.race([cerca.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]); }
+    if (yo === pedido) { document.body.classList.toggle('noche', v); rot(); RayosX.pinta(); }
+  };
+  bt.onclick = () => pon(!noche());
+  const reloj = () => { const h = esHora(); if (h !== toca) { toca = h; pon(h); } }; setInterval(reloj, 30000); document.addEventListener('visibilitychange', () => document.hidden || reloj());
 
   // Lo que Port X-Ray puede mirar, solo de lectura
-  return { abre, mira: () => ({ titulo: n < 0 ? 'Mapa: ' + Mapa.lugar() : PAGINAS[n][1], hay: n < 0 ? Mapa.hay() : n < PAGINAS.length - 1, poses: $$('#pagina .per').map(x => x.dataset.pose), aire: re.open, noche: noche() }) };
+  return { abre, luz: () => { pon(toca, true); rot(); }, mira: () => ({ titulo: n < 0 ? 'Mapa: ' + Mapa.lugar() : PAGINAS[n][1], hay: n < 0 ? Mapa.hay() : n < PAGINAS.length - 1, poses: $$('#pagina .per').map(x => x.dataset.pose), aire: re.open, noche: noche() }) };
 })();

@@ -14,7 +14,9 @@
 <body>
 <header class="barra">
   <button id="b-indice" class="ic" aria-label="Abrir el índice"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Índice</span></button>
-  <a href="#mapa" class="marca">Recetas de amor para el alma</a>
+  <a href="#mapa" class="marca"><span class="libro-n">Recetas de amor</span><span class="lugar-n" aria-hidden="true"></span></a>
+  <nav id="ruta" aria-label="Lugares del viaje"></nav>
+  <button id="b-viaja" class="ic" aria-pressed="false" aria-label="Viajar sin manos"><svg viewBox="0 0 24 24"><path class="va" d="M7 4.500v15l12-7.500Z"/><path class="alto" d="M8 5v14M16 5v14"/></svg><span>Viajar</span></button>
   <button id="b-respira" class="ic" aria-label="Hacer una pausa para respirar"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg><span>Respirar</span></button>
   <button id="b-musica" class="ic" aria-label="Música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="tacha" d="M3 3l18 18"/></svg><span>Música</span></button>
   <button id="b-tema" class="ic" aria-label="Cambiar entre día y noche"><svg viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg><span>Noche</span></button>
@@ -23,15 +25,10 @@
   <div id="viaje" tabindex="-1"><div id="pista"><div id="escena"></div></div></div>
   <canvas id="magia" aria-hidden="true"></canvas>
 </main>
-<nav class="pie" aria-label="Lugares del viaje">
-  <button id="b-viaja" class="ct" aria-pressed="false"><span>Viajar</span></button>
-  <div id="ruta"></div>
-</nav>
 <div id="velo" hidden></div>
 <section id="ventana" role="dialog" aria-modal="true" aria-labelledby="v-titulo" hidden>
-  <div class="cab-v"><b id="v-titulo"></b><button id="b-cierra" class="ct">Volver al mapa</button></div>
+  <div class="cab-v"><b id="v-titulo"></b><div class="hilo"><i id="hilo"></i></div><button id="b-antes" class="ct" aria-label="Página anterior">‹<span class="tx"> Anterior</span></button><button id="b-despues" class="ct" aria-label="Página siguiente"><span class="tx">Siguiente </span>›</button><button id="b-cierra" class="ct" aria-label="Volver al mapa"><span class="tx">Volver al mapa </span>✕</button></div>
   <div id="pagina" tabindex="-1"></div>
-  <div class="pie-v"><button id="b-antes">Anterior</button><div class="hilo"><i id="hilo"></i></div><button id="b-despues">Siguiente</button></div>
 </section>
 <dialog id="indice" aria-label="Índice"></dialog>
 <dialog id="respira" aria-label="Pausa para respirar"></dialog>
