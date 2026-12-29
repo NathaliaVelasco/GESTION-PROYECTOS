@@ -498,27 +498,25 @@ function anima(cv, cuadro) {
   const yo = cv._yo = {}; cuadro(0); if (quieto()) return; const t0 = performance.now(); let u = 0;
   const p = t => { if (!cv.isConnected || cv._yo !== yo) return; if (t - u > 30) { u = t; cuadro(Math.max(1, t - t0)) } requestAnimationFrame(p) }; requestAnimationFrame(p);
 }
-/* la planta empieza sencilla y cada día trae algo: ramos, hojas, tallos y frutos. g: cuánto se ve. o.pleno: la muestra de la creación y la ficha */
-const SALE = {t: [3, 0, 6, 2, 4, 1, 5], f: [2, 3, 6, 7, 0, 9, 4, 5, 8, 1, 10]};
+/* o.pleno: todo el follaje con color (ficha y creación); si no, solo los ramos ya practicados */
 async function avatar(cv, o = {}) {
   const D = await listoAv(), W = 720, H = 880, a = o.av || S.av || {}, hoja = rgb(a.h || '#ffffff'), piel = rgb(a.t || '#ffffff'), l = delCiclo().filter(q => q.k !== 'r'), col = {}, kn = o.nuevo ? l.findIndex(q => q.d === o.nuevo) + 1 : 0;
-  const g = o.pleno ? Math.max(5, l.length) : l.length, nt = Math.max(o.pleno ? 2 : 0, Math.floor((g + 1) / 4.5)), nf = Math.max(o.pleno ? 2 : 0, Math.floor((g - 1) / 2.6)), junto = (v, e) => CAB[e] + (v - CAB[e]) * (.7 + .3 * g / 31);
   const tono = f => [mezcla(hoja, BL, .22), hoja, mezcla(hoja, NE, .2), mezcla(hoja, NE, .36)][f], palido = mezcla(hoja, BL, .84);
   for (let k = 1; k < 32; k++) col[k] = o.pleno ? tono(k % 3) : palido;
   if (!o.pleno) l.forEach((q, i) => { const c = tono(q.k ? 3 : CARTAS[q.c].f); col[i + 1] = q.est ? c : mezcla(c, BL, .5) });
   const cap = f => { const c = lona(W, H); f(c.getContext('2d')); return c }, ab = o.sinAbonos ? [] : S.abo, F = lst(a.f), U = lst(a.u), C = lst(a.c), Ra = lst(a.r);
-  const atras = cap(x => { C.forEach((c, i) => clima(x, D, c, C.length > 1 ? i : null)); if (F.includes('enlace') && (o.pleno || g > 6)) x.drawImage(tinte(D.i.mariposa, '#be1a82'), 14, 196, 70, 70 * D.i.mariposa.height / D.i.mariposa.width); x.translate(0, 172); x.scale(1, .82); [...Ra].sort((p, q) => (p === 'fe') - (q === 'fe')).forEach(r => raices(x, r)) });
-  let T = F.map(f => follaje(D, f, hoja)).filter(q => q.length); T = (T.length > 1 ? T[0].map((q, i) => T[i % 2][i]) : T[0] || []).filter((q, i) => SALE.t.indexOf(i) < nt);
-  const yo = cuerpo(D, piel, hoja), R = LUGAR.map((g, i) => { const z = i % 27 + 1, r = D.R[z]; return {r, g, k: i + 1, c: ramo(D, z, col[i + 1])} }).filter(q => q.k <= g).sort((p, q) => p.g.d - q.g.d), nuevo = kn ? ramo(D, (kn - 1) % 27 + 1, col[kn]) : null;
-  const tup = F.includes('hojas') ? TUPIDO.map((q, i) => ({...q, o: i > 35 ? (i - 36) / 15 * .3 : i > 18 ? .3 + (i - 19) / 17 * .33 : .63 + i / 19 * .37, z: q.q * 7919 % 1})).sort((p, q) => (p.o > .3) - (q.o > .3) || (p.o > .63) - (q.o > .63) || p.z - q.z).slice(0, Math.round(51 * g / 31)).map(q => ({...q, x: junto(q.x, 0), y: junto(q.y, 1)})).map(q => { const c = lona(60, 76), x = c.getContext('2d'); x.translate(30, 68); hojita(x, !o.pleno && (q.q * 7919 % 1) >= hechas(l).length / 31 ? 'rgb(' + palido + ')' : 'rgb(' + mezcla(hoja, q.q < .5 ? BL : NE, q.q < .5 ? .5 - q.q * .6 : (q.q - .5) * .5) + ')', 15, q.h); return {...q, c} }) : [];
-  const Fr = U.length ? PFR.map(([X, Y], i) => ({c: D.i['f_' + U[i % U.length]], X: junto(X, 0), Y: junto(Y, 1)})).filter((q, i) => SALE.f.indexOf(i) < nf) : [];
+  const atras = cap(x => { C.forEach((c, i) => clima(x, D, c, C.length > 1 ? i : null)); if (F.includes('enlace')) x.drawImage(tinte(D.i.mariposa, '#be1a82'), 14, 196, 70, 70 * D.i.mariposa.height / D.i.mariposa.width); x.translate(0, 172); x.scale(1, .82); [...Ra].sort((p, q) => (p === 'fe') - (q === 'fe')).forEach(r => raices(x, r)) });
+  let T = F.map(f => follaje(D, f, hoja)).filter(q => q.length); T = T.length > 1 ? T[0].map((q, i) => T[i % 2][i]) : T[0] || [];
+  const yo = cuerpo(D, piel, hoja), R = LUGAR.map((g, i) => { const z = i % 27 + 1, r = D.R[z]; return {r, g, k: i + 1, c: ramo(D, z, i + 1 === kn ? palido : col[i + 1])} }).sort((p, q) => p.g.d - q.g.d), nuevo = kn ? ramo(D, (kn - 1) % 27 + 1, col[kn]) : null;
+  const tup = F.includes('hojas') ? TUPIDO.map(q => { const c = lona(60, 76), x = c.getContext('2d'); x.translate(30, 68); hojita(x, !o.pleno && (q.q * 7919 % 1) >= hechas(l).length / 31 ? 'rgb(' + palido + ')' : 'rgb(' + mezcla(hoja, q.q < .5 ? BL : NE, q.q < .5 ? .5 - q.q * .6 : (q.q - .5) * .5) + ')', 15, q.h); return {...q, c} }) : [];
+  const Fr = U.length ? PFR.map(([X, Y], i) => ({c: D.i['f_' + U[i % U.length]], X, Y})) : [];
   const suelo = cap(x => { if (Ra.length) x.drawImage(D.i.tierra, 90, 640, 540, 540 * D.i.tierra.height / D.i.tierra.width) }), frente = cap(x => crecen(x, D, ab, o.nuevoAb ? false : null)), llega = o.nuevoAb ? cap(x => crecen(x, D, ab, true)) : null;
   cv.width = W; cv.height = H; const c = cv.getContext('2d'), espera = o.nuevoAb ? 1900 : 300;
   anima(cv, t => {
     const k = quieto() || !cv.isConnected ? 1 : Math.max(0, Math.min(1, (t - espera) / 1500));
     c.clearRect(0, 0, W, H); c.drawImage(atras, 0, 0); c.drawImage(suelo, 0, 0); T.forEach(q => tallo(c, q, t));
     tup.forEach(q => { const v = viento(q.x, t); c.save(); c.translate(q.x + v * 6, q.y - v * 2); c.rotate(q.a + v * .2); c.drawImage(q.c, -30, -68); c.restore() });
-    const pon = d => R.forEach(({r, g, k: n, c: s}) => { if (g.d !== d) return; if (n !== kn) brota(c, r, s, g, t); else { c.globalAlpha = k; brota(c, r, nuevo, g, t); c.globalAlpha = 1 } });
+    const pon = d => R.forEach(({r, g, k: n, c: s}) => { if (g.d !== d) return; brota(c, r, s, g, t); if (n === kn) { c.globalAlpha = k; brota(c, r, nuevo, g, t); c.globalAlpha = 1 } });
     pon(0); c.drawImage(yo, X3, Y3, 720 * E3, 900 * E3); pon(1);
     Fr.forEach(f => { const v = viento(f.X, t), h = 42, w = h * f.c.width / f.c.height; c.save(); c.translate(f.X + v * 7, f.Y - v * 2); c.rotate(v * .18); c.drawImage(f.c, -w / 2, -h / 2, w, h); c.restore() });
     c.drawImage(frente, 0, 0); if (llega) { c.globalAlpha = k; c.drawImage(llega, 0, 0); c.globalAlpha = 1 }
@@ -668,7 +666,7 @@ const V = {
     <div class="pie"><button class="b" data-ve="especie">Conocer mi especie</button><button class="b3" data-ve="hola">Volver</button></div>${cen}` },
   especie() {
     const p = PASOS[paso], v = lst(S.av?.[p.k]);
-    return `${marca(3)}<div class="duo armar"><div class="planta"><canvas id="av" role="img" aria-label="Tu avatar, según lo que has escogido"></canvas><p class="nota" style="text-align:center">Empieza sencilla y se va llenando con tus días.</p></div>
+    return `${marca(3)}<div class="duo armar"><div class="planta"><canvas id="av" role="img" aria-label="Tu avatar, según lo que has escogido"></canvas></div>
     <div><p class="nota" style="font-weight:600">¿Qué características tiene esta especie? ${paso + 1} de ${PASOS.length}</p><h1 style="font-size:28px;margin:4px 0 6px">${p.t}</h1><p style="margin-bottom:14px">${p.d}${p.max ? ' <b>Puedes escoger hasta dos.</b>' : ''}</p>
     ${p.dib || p.rz ? `<div class="frus">${p.o.map(o => `<button data-o="${o[0]}" aria-pressed="${v.includes(o[0])}">${im('u_' + o[0], '')}<b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div>` : p.o ? `<div class="ops">${p.o.map(o => `<button data-o="${o[0]}" aria-pressed="${v.includes(o[0])}"><b>${o[1]}</b>${o[2]}</button>`).join('')}</div>` : `<div class="tonos">${p.tono.map(o => `<button data-o="${o[0]}" aria-pressed="${v.includes(o[0])}"><i style="background:${o[0]}"></i>${o[1]}</button>`).join('')}</div>`}
     <div class="pie" style="margin-top:18px"><button class="b" data-a="otroPaso" ${v.length ? '' : 'disabled'}>${paso < PASOS.length - 1 ? 'Seguir' : 'Llenar mi ficha'}</button><button class="b3" data-a="antes">Volver</button></div></div></div>${cen}` },
@@ -688,7 +686,7 @@ const V = {
     const sem = [...Array(7)].map((_, i) => { const x = S.dias.find(q => q.d === dia(i - 6)); return `<i style="${x ? `background:${colDe(x)};opacity:${x.est ? 1 : .5}` : ''}"></i>` }).join('');
     const fin = e === 'fin' && (!h || h.visto);
     return `${marca()}<div class="duo hoy"><div class="planta" id="pla"><canvas id="pl" role="img" aria-label="Tu planta: ${n} de 31 ramos con color"></canvas>${vuelan(S.av?.h)}<button class="regar" data-ir2="abonos">${im('lata', '')}Abonar</button></div><div class="centro">
-    <h1>${S.per ? 'Hola, ' + E(S.per) : E(S.nom || 'Tu planta')}</h1>${S.fra ? `<p class="frase">${E(S.fra)}</p>` : ''}<p>${n ? `${n} de 31 ramos ya ${n > 1 ? 'tienen' : 'tiene'} color` : 'Tu planta empieza sencilla. Cada tarjeta le trae algo nuevo'}${br ? `. Hay ${br} ${br > 1 ? 'brotes' : 'brote'} por poner en práctica` : ''}.</p>
+    <h1>${S.per ? 'Hola, ' + E(S.per) : E(S.nom || 'Tu planta')}</h1>${S.fra ? `<p class="frase">${E(S.fra)}</p>` : ''}<p>${n ? `${n} de 31 ramos ya ${n > 1 ? 'tienen' : 'tiene'} color` : 'Tu follaje espera su primer color'}${br ? `. Hay ${br} ${br > 1 ? 'brotes' : 'brote'} por poner en práctica` : ''}.</p>
     ${fin ? '<button class="b" data-a="ciclo">Sembrar otra temporada</button>' : !h ? `<button class="b" data-a="sacar">${!e ? 'Sacar mi tarjeta de hoy' : e[0] === 'r' ? 'Hoy toca respirar' : 'Abrir la frase de hoy'}</button>` : !h.visto ? '<button class="b" data-a="carta">Seguir donde iba</button>' : `<p style="font-weight:700">Por hoy es suficiente. Mañana seguimos.</p><button class="b2" data-a="carta">${h.est ? 'Volver a lo de hoy' : 'Ya la puse en práctica'}</button><button class="b3" data-a="colorea">${conColor(h) ? 'Seguir coloreando la tarjeta de hoy' : 'Colorear la tarjeta de hoy'}</button><button class="b3" data-a="respiro">Respirar un minuto</button>`}
     ${prueba()}${tiraAlbum()}${faltan().length ? `<div class="falto"><p>A la ficha de tu especie le ${faltan().length > 1 ? `faltan ${faltan().length} datos` : 'falta un dato'}.</p><button class="b2" data-ve="ficha">Llenar mi ficha</button></div>` : ''}<div class="sem7" role="img" aria-label="Tus últimos siete días">${sem}</div></div></div>${pruebas()}${cen}` },
   mazo() { return `${marca()}<div class="centro" style="margin-top:26px"><h1>¿Qué quieres cultivar hoy?</h1><p>El amarillo es la mente, el azul es la respiración, el naranja es la alimentación consciente y el verde es la palabra que acompaña. La tarjeta la escoge el azar.</p></div>
