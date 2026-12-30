@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-borrador><head><meta charset="utf-8">
+<title>SaraLi Photography</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sara Patiño, fotógrafa, editora y retocadora en Medellín. Producto, moda, bodas, retrato, eventos y construcción de escenarios.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SaraLi Photography">
+<meta property="og:description" content="Producto, moda, bodas, retrato, eventos y construcción de escenarios. Medellín.">
+<meta property="og:url" content="https://www.experienciasimone.com/sarali-photography/">
+<meta property="og:image" content="https://www.experienciasimone.com/sarali-photography/fotos/compartir.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@200;300;500&family=Ysabeau:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='con-entrada'</script>
+</head><body>
+<div id="entrada" aria-hidden="true"><img src="fotos/portada-b1.jpg" alt=""><img src="fotos/portada-b2.jpg" alt=""><img src="fotos/portada.jpg" alt=""><canvas></canvas><i></i><button type="button" tabindex="-1">Saltar</button></div>
+<div id="sitio">
+<header><a class="marca" href="#inicio">SaraLi Photography</a>
+<nav class="menu" aria-label="Principal"><a href="#inicio" data-sec="inicio">Álbum</a><a href="#paquetes" data-sec="paquetes">Servicios</a><a href="#sara" data-sec="sara">Sobre Sara</a><a href="#briefing" data-briefing>Briefing</a><a href="#solicitud" data-sec="solicitud">Contacto</a><span class="redes"><a class="red" href="https://www.instagram.com/saraliphotography" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a class="red" href="https://wa.me/573192485738" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6a8.6 8.6 0 1 1 3.3 3.2z"/><path d="M9 7.8c-1.300 1-.9 3.200 1.400 5.500s4.600 2.800 5.600 1.400c.3-.5.200-.9-.2-1.100l-1.600-.8-.9 1c-1.300-.5-2.400-1.600-2.900-2.900l.9-.9-.8-1.700c-.3-.6-.9-.9-1.500-.5z"/></svg></a></span></nav><button type="button" id="abrir-menu" aria-label="Abrir el menú"><i></i><i></i><i></i></button></header>
+<main>
+<section class="album" id="inicio" aria-label="Álbum de trabajos"><canvas id="ambiente" width="24" height="15" aria-hidden="true"></canvas>
+<div id="libro" tabindex="0" aria-roledescription="álbum" aria-label="Álbum de fotografías. Usa las flechas para pasar la página."></div>
+<div class="mandos"><button type="button" class="redondo" id="antes" aria-label="Página anterior">←</button>
+<div class="servicios" id="servicios" role="group" aria-label="Ir a un servicio"></div>
+<span id="pag" aria-live="polite"></span><button type="button" class="redondo" id="sigue" aria-label="Página siguiente">→</button></div>
+</section>
+<section class="oferta" id="paquetes"></section>
+<section class="sara" id="sara"><img src="fotos/sara.jpg" loading="lazy" alt="Retrato en blanco y negro de Sara Patiño, con gafas redondas, chaqueta de jean y camiseta de rayas">
+<div><h2>¡Hola!</h2>
+<p>Me llamo Sara Patiño, soy fotógrafa, editora y retocadora de fotos. También project manager de equipos y proyectos creativos. Creadora de SaraLi Photography.</p>
+<p>Con +15 años en la industria, he pasado por muchos campos y he obtenido conocimiento de muchas formas y propósitos para los que se usa la fotografía. Los últimos años me he especializado en fotografía de producto para moda y retoque, así como en la dirección de flujos de trabajo junto con otros profesionales de la industria en proyectos de alto impacto y rápido desarrollo como lo es el e-commerce.</p>
+<p>Nací en Bogotá, pero vivo en Medellín, amo a los gatos, el café, la lectura y los videojuegos. También soy estudiante de Sociología de la Universidad de Antioquia.</p></div></section>
+<section class="pedido" id="solicitud"><div class="pedido-in">
+<div><h2>Pedir una sesión</h2><div class="invita"><p><b>¿Ya sabes lo que quieres?</b> El briefing es un cuestionario corto que ahorra tiempo el día de la toma.</p><a class="boton negro" href="#briefing" data-briefing>Hacer el briefing</a></div><p>Cuéntale a Sara qué necesitas. Al continuar se abre WhatsApp con tu mensaje ya escrito, solo tienes que enviarlo.</p>
+<p><a class="linea oscura" href="https://wa.me/573192485738" target="_blank" rel="noopener">Prefiero escribirle directo: +57 319 248 5738</a></p></div>
+<form id="form" novalidate>
+<label for="nombre">Tu nombre<input id="nombre" autocomplete="name" required></label>
+<label for="telefono">Tu WhatsApp<input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 300 555 0100" required></label>
+<label for="servicio" class="ancho">Qué necesitas<select id="servicio" required></select></label>
+<label for="fecha">Fecha tentativa (opcional)<input id="fecha" type="date"></label>
+<label for="lugar">Ciudad o lugar (opcional)<input id="lugar"></label>
+<label for="idea" class="ancho">Cuéntale tu idea<textarea id="idea" rows="4" required></textarea></label>
+<p id="aviso" class="ancho" role="alert"></p>
+<a id="enviar" class="boton negro ancho" href="#solicitud" target="_blank" rel="noopener">Continuar en WhatsApp</a>
+<div id="listo" class="ancho" hidden><p><b>Tu mensaje quedó escrito en WhatsApp.</b> Envíalo desde allí para que Sara lo reciba. Si no se abrió, copia el texto y escríbele al +57 319 248 5738.</p><button type="button" id="copiar" class="boton contorno">Copiar el mensaje</button></div>
+</form></div></section>
+</main>
+<footer><a class="insta" href="https://www.instagram.com/saraliphotography" target="_blank" rel="noopener"><span>Instagram</span>@saraliphotography</a>
+<div><a href="https://wa.me/573192485738" target="_blank" rel="noopener">WhatsApp +57 319 248 5738</a><a href="mailto:saraliphotography@gmail.com">saraliphotography@gmail.com</a><a href="https://www.behance.net/SaraliPhotography" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/sara-pati%C3%B1o-b6a1785b/" target="_blank" rel="noopener">LinkedIn</a><a id="ir-panel" href="#panel" hidden>Panel de solicitudes</a></div></footer>
+</div>
+
+<div id="panel" hidden>
+<header><a class="marca" href="#inicio">SaraLi Photography</a><nav><a href="#inicio">Ver la página</a></nav></header>
+<main class="gestor"><div class="cab"><h1>Solicitudes</h1><button type="button" class="boton" id="nueva">Agregar solicitud</button></div>
+<p id="estado-panel">Abriendo las solicitudes…</p>
+<div id="zona" hidden>
+<div class="estados" id="estados" role="group" aria-label="Filtrar por estado"></div>
+<label for="buscar" class="buscar">Buscar por nombre, servicio o lugar<input id="buscar" type="search"></label>
+<div id="lista"></div></div></main>
+</div>
+
+<dialog id="menu-m" aria-label="Menú"><button type="button" id="cerrar-menu" aria-label="Cerrar el menú">✕</button><nav class="menu"><a href="#inicio" data-sec="inicio">Álbum</a><a href="#paquetes" data-sec="paquetes">Servicios</a><a href="#sara" data-sec="sara">Sobre Sara</a><a href="#briefing" data-briefing>Briefing</a><a href="#solicitud" data-sec="solicitud">Contacto</a><span class="redes"><a class="red" href="https://www.instagram.com/saraliphotography" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a class="red" href="https://wa.me/573192485738" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6a8.6 8.6 0 1 1 3.3 3.2z"/><path d="M9 7.8c-1.300 1-.9 3.200 1.400 5.500s4.600 2.800 5.600 1.400c.3-.5.200-.9-.2-1.100l-1.600-.8-.9 1c-1.300-.5-2.400-1.600-2.900-2.900l.9-.9-.8-1.700c-.3-.6-.9-.9-1.500-.5z"/></svg></a></span></nav></dialog>
+
+<dialog id="galeria" aria-labelledby="g-t"><div class="g-cab"><div><h2 id="g-t"></h2><p id="g-n"></p></div><button type="button" class="redondo" id="g-x" aria-label="Cerrar">✕</button></div>
+<div id="g-s" tabindex="0"></div>
+<div class="g-pie"><button type="button" class="redondo" id="g-a" aria-label="Foto anterior">←</button><button type="button" class="redondo" id="g-d" aria-label="Foto siguiente">→</button><span id="g-c"></span><a class="linea" id="g-u" target="_blank" rel="noopener">Proyecto completo</a><a class="boton" id="g-p" href="#solicitud">Quiero algo así</a></div></dialog>
+
+<dialog id="briefing" aria-labelledby="b-titulo"><form id="b-form" novalidate>
+<div class="b-cab"><b>Briefing</b><span id="b-cuenta"></span><button type="button" id="b-x" class="redondo" aria-label="Cerrar, tus respuestas quedan guardadas">✕</button><div class="b-pista"><i id="b-barra"></i></div></div>
+<ol id="b-pasos"></ol>
+<div class="b-cuerpo"><h2 id="b-titulo" tabindex="-1"></h2><p id="b-intro"></p><div id="b-campos"></div>
+<p id="b-aviso" role="alert"></p>
+<div id="b-listo" hidden><p id="b-recibido" role="status"></p><button type="button" class="boton contorno" id="b-copiar">Copiar el briefing</button></div></div>
+<div class="b-pie"><button type="button" class="boton contorno" id="b-atras">Atrás</button><button type="button" class="txt" id="b-borrar">Empezar de nuevo</button><button class="boton negro" id="b-sigue">Siguiente</button><a class="boton negro" id="b-enviar" href="#briefing" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+</form></dialog>
+
+<dialog id="agregar" aria-labelledby="ag-t"><form id="form-ag" novalidate><h2 id="ag-t">Agregar solicitud</h2>
+<label for="ag-pegar" class="ancho">Pega aquí el mensaje que llegó por WhatsApp y los campos se llenan solos<textarea id="ag-pegar" rows="4"></textarea></label>
+<label for="ag-nombre">Nombre<input id="ag-nombre"></label><label for="ag-telefono">WhatsApp<input id="ag-telefono" type="tel"></label>
+<label for="ag-servicio">Servicio<select id="ag-servicio"></select></label><label for="ag-fecha">Fecha<input id="ag-fecha" type="date"></label>
+<label for="ag-lugar" class="ancho">Lugar<input id="ag-lugar"></label><label for="ag-idea" class="ancho">Idea<textarea id="ag-idea" rows="3"></textarea></label>
+<p id="ag-brief" class="ancho"></p>
+<p id="ag-aviso" class="ancho" role="alert"></p>
+<div class="ancho fila"><button class="boton negro">Guardar</button><button type="button" class="boton contorno" id="ag-x">Cancelar</button></div></form></dialog>
+<script src="entrada.js"></script>
+<script src="contenido.js"></script>
+<script src="briefing.js"></script>
+<script src="sitio.js"></script>
+</body></html>
