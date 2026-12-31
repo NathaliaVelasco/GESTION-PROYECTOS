@@ -51,3 +51,8 @@ const Magia = (() => {
   new ResizeObserver(mide).observe(c); document.addEventListener('visibilitychange', sigue); calma.addEventListener?.('change', () => { g.clearRect(0, 0, W, H); sigue(); }); mide(); sigue();
   return { lugar: l => { lugar = l; }, ventana: v => { ventana = v; if (!v) { ult = performance.now(); sigue(); } }, estalla, rastro: (x, y) => { if (vive() && Math.random() < .3) nace(x, y, 'e', { s: rnd(3, 8), vx: rnd(-30, 0), T: rnd(1, 2) }); }, vivas: () => P.length };
 })();
+
+// Si un dibujo no carga por la conexión, se vuelve a pedir hasta tres veces
+document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG' || /^data:/.test(i.src)) return; const n = +(i.dataset.otra || 0); if (n < 3) { i.dataset.otra = n + 1; setTimeout(() => { i.src = i.src.split('?')[0] + '?otra=' + (n + 1); }, 1200 * (n + 1)); } }, true);
+// Los dibujos de las primeras ventanas se traen antes de abrirlas
+addEventListener('load', () => setTimeout(() => ['maleta', 'frasco-gracias', 'mente-corazon'].forEach(n => { new Image().src = `img/${n}.webp`; }), 2500));

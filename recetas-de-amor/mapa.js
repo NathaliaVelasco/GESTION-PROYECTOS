@@ -21,8 +21,10 @@ const LUGARES = [
 const Mapa = (() => {
   const viaje = $('#viaje'), pista = $('#pista'), tab = $('#escena'), ruta = $('#ruta'), M = .055, R = 4 / 3;
   const tope = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), suave = t => t * t * (3 - 2 * t), va = (a, b, t) => a + (b - a) * t;
-  let y0 = 0; LUGARES.forEach((l, i) => { if (i) y0 += l.paso ||= .7; l.a = y0; l.b = y0 += l.tramo; });
-  const FIN = LUGARES.at(-1).b; let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
+  // en pantallas anchas estas escenas se ven completas de una vez, así que su tramo es más corto
+  const COMPLETAS = ['comedor', 'cocina', 'mesa', 'libro']; LUGARES.forEach(l => { l.largo = l.tramo; });
+  let FIN = 0, ancha; const reparte = () => { let y = 0; LUGARES.forEach((l, i) => { l.tramo = ancha && COMPLETAS.includes(l.id) ? 1.3 : l.largo; if (i) y += l.paso ||= .7; l.a = y; l.b = y += l.tramo; }); FIN = y; }; reparte();
+  let W = 1, H = 1, ahora = -1, pide = 0, llegada = calma.matches ? 1 : 0;
 
   tab.innerHTML = LUGARES.map((l, i) => `<section class="lugar" id="l-${l.id}" aria-label="${l.nombre}"><div class="capa"><img src="img/${l.id === 'noche' ? 'n-noche' : l.id}.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} draggable="false">${l.id === 'fachada' ? '<div class="puerta" aria-hidden="true"><i class="dentro"></i><i class="hoja iz"></i><i class="hoja de"></i></div>' : ''}${l.id === 'cocina' ? '<i class="vapor" style="left:19.5%;top:46%"></i><i class="vapor" style="left:31%;top:44%"></i>' : ''}${l.id === 'mesa' ? '<i class="vapor" style="left:52%;top:50%"></i>' : ''}${l.puntos.map(p => { const t = p[1] || PAGINAS.find(q => q[0] === p[0])[1]; return `<button class="punto ${p[6] || ''}" data-ir="${p[0]}" style="left:${p[2] - p[4] / 2}%;top:${p[3] - p[5] / 2}%;width:${p[4]}%;height:${p[5]}%"><span><i></i><b>${t}</b></span></button>`; }).join('')}</div>${l.id === 'noche' ? '<div class="calle-n" aria-hidden="true"></div><div id="vuelve" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt="">' + PLACA + '<i class="rin"></i><i class="rin"></i></div>' : ''}</section>`).join('')
     + `<div id="puesto" aria-hidden="true"><i></i><img src="img/f-puesto.webp" alt=""></div><div id="calle" aria-hidden="true"></div><div id="carro" aria-hidden="true"><i class="luz"></i><img src="img/carro.webp" alt="">${PLACA}<i class="rin"></i><i class="rin"></i></div><img id="esquina" src="img/nathalia-esquina.webp" alt="Nathalia Velasco, directora de Simoné, sentada en la esquina de la ciudad" width="760" height="1067">
@@ -35,13 +37,15 @@ const Mapa = (() => {
 
   function mide() {
     const p = viaje.scrollTop / H; W = viaje.clientWidth; H = viaje.clientHeight; if (!H) return;
-    pista.style.height = (FIN + 1) * H + 'px'; if (Number.isFinite(p)) viaje.scrollTop = p * H; pinta();
+    const era = ancha, en = ahora; ancha = W / H >= 1.1; if (era !== ancha) reparte();
+    pista.style.height = (FIN + 1) * H + 'px'; if (Number.isFinite(p)) viaje.scrollTop = (era !== ancha && en > 0 ? LUGARES[en].a + .02 : p) * H; pinta();
   }
   // Cámara: en pantallas altas pasea de izquierda a derecha, en las anchas baja un poco. Nunca muestra el borde de la acuarela.
   function camara(l, t) {
     const t0 = t, alto = W / H < 1.1, util = 1 - 2 * M; if (l.cielo) t = alto ? tope((t - .5) / .5) : tope(t * 1.3); const cab = l.cielo || l.id === 'noche' || l.id === 'fachada' ? 0 : 64; let w = Math.max(W, (H - cab) * R) / util, x = alto ? va(0, 1, suave(tope(t * 1.12 - .06))) : .5, y = alto ? .55 : va(.12, .92, suave(tope(t * 1.1 - .05))), z = 1;
    
     if (l.id === 'fachada') { const e = suave(tope((t - .42) / .58)); if (alto) x = t < .26 ? suave(t / .26) : va(1, .5, suave(tope((t - .26) / .18))); const w0 = w; if (!alto) w = (H - 84) / .82 * R; z = va(1, (W / H > 1 ? 4.6 : 3.2) * w0 / w, e * e); y = va(y, .62, e); }
+    if (!alto && COMPLETAS.includes(l.id)) { w = Math.min((H - 84) / .9 * R, W / .94); return { w, z: 1, x: (W - w) / 2, y: 84 + (H - 84 - w / R) / 2 }; } // la escena completa, bajo la barra
     if (l.id === 'libro') z = 1; const h = w / R, W2 = w * z, H2 = h * z;
     let cx = va(M * W2 + W / 2, (1 - M) * W2 - W / 2, x), cy = va(M * H2 + H / 2 - cab, (1 - M) * H2 - H / 2, y);
     if (H2 * util < H - cab) cy = H2 / 2 - cab / 2; if (l.id === 'fachada' && !alto) { cx = W2 / 2; cy = .545 * H2 - 42; } // la tienda completa, bajo la barra
@@ -74,7 +78,7 @@ const Mapa = (() => {
     const sube = tope(p / (LUGARES[0].b * .6)); const baja = tope((sube - .45) / .5); calle.style.transform = `translateY(${baja * 105}%)`; for (const k of ['width', 'transform']) sobreCapa.style[k] = capas[0].style[k]; sobre.style.transform = lug[0].style.transform; for (const k of ['width', 'transform']) sobreTC.style[k] = capas[1].style[k]; sobreT.style.transform = lug[1].style.transform; sobreT.classList.toggle('lista', lug[1].classList.contains('lista') && lug[1].style.visibility !== 'hidden'); sobre.classList.toggle('lista', baja > .7 && lug[0].classList.contains('lista') && lug[0].style.visibility !== 'hidden'); esquina.style.transform = `translateY(${baja * 115}%)`; esquina.style.visibility = baja < 1 ? 'visible' : 'hidden'; titulo.style.opacity = 1 - tope(p / .45); titulo.style.visibility = p < .45 ? 'visible' : 'hidden'; astro.style.opacity = titulo.style.opacity; astro.style.visibility = titulo.style.visibility;
     // el carro persigue al dedo sin correr: 0 a 1 sale de la ciudad, 1 a 2 cruza camino de la tienda
     meta = p > LUGARES[0].b - .1 ? 1 + tope((p - LUGARES[0].b + .1) / (LUGARES[1].paso + .1)) : tope((p - .15) / (LUGARES[0].b * .62)); if (cual > 1 || calma.matches) va01 = meta; carro.style.opacity = 1 - tope((p - LUGARES[1].a - LUGARES[1].tramo * .4) / .2); mueve();
-    const f = (p - LUGARES[cual].a) / LUGARES[cual].tramo; frase.style.opacity = cual ? 1 - tope((f - .14) / .12) : tope((p - .5) / .2) * (1 - tope((f - .8) / .15));
+    const f = (p - LUGARES[cual].a) / LUGARES[cual].largo; frase.style.opacity = cual ? 1 - tope((f - .14) / .12) : tope((p - .5) / .2) * (1 - tope((f - .8) / .15));
     if (cual !== ahora) { ahora = cual; document.body.dataset.lugar = LUGARES[cual].id; $('.lugar-n').textContent = LUGARES[cual].nombre.replace('La ciudad de noche', 'De noche'); frase.innerHTML = `<small>Parada ${cual + 1} de ${LUGARES.length}</small>${LUGARES[cual].frase}`; if (S.x.bienvenida && S.x.parada !== cual) { S.x.parada = cual; guarda(); } bot.forEach((b, i) => i === cual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); Musica.lugar(LUGARES[cual].id); Magia.lugar(LUGARES[cual].id); if (typeof Libro === 'object') RayosX.pinta(); }
     const q = avance(p); $('#carrito').style.left = q + '%'; $('.hecha', ruta).style.width = q + '%';
   }

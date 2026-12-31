@@ -307,3 +307,8 @@ body:not(.noche)[data-lugar=noche]{--vidrio:rgb(255 255 255/.7);--barro:#6f2a0c}
 @media(max-width:760px){.punto[data-ir=replica]{margin-top:-64px}}
 
 #oye{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin:16px 0 0;padding:12px 24px;font-size:18px;font-weight:600;border:2px solid #a3471a}#oye svg{width:24px;flex:none}@media(max-width:760px){#oye{width:100%}}
+
+/* v14: comedor, cocina, mesa y recetario completos en pantallas anchas; el borde de la acuarela se funde con el papel */
+@media(min-aspect-ratio:11/10){:is(#l-comedor,#l-cocina,#l-mesa,#l-libro) .capa>img{-webkit-mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 4%,#000 96%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 4%,#000 96%,#0000);mask-composite:intersect}body:is([data-lugar=comedor],[data-lugar=cocina],[data-lugar=mesa],[data-lugar=libro]) #frase{max-width:320px}}
+/* de noche la acuarela de día sigue debajo: se recorta más adentro para que no asome por el borde */
+@media(min-aspect-ratio:11/10){.noche :is(#l-comedor,#l-cocina,#l-mesa,#l-libro) .capa>img:not(.nocturna){-webkit-mask:linear-gradient(90deg,#0000 5%,#000 9%,#000 91%,#0000 95%),linear-gradient(#0000 5%,#000 9%,#000 91%,#0000 95%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 5%,#000 9%,#000 91%,#0000 95%),linear-gradient(#0000 5%,#000 9%,#000 91%,#0000 95%);mask-composite:intersect}}
