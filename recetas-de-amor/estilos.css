@@ -305,3 +305,5 @@ body:not(.noche)[data-lugar=noche]{--vidrio:rgb(255 255 255/.7);--barro:#6f2a0c}
 @media(max-width:760px){#sigue-p{left:16px;right:16px;bottom:16px}#senal b{font-size:18px}#b-cierra .vx{font-size:14px}.cab-v #v-titulo{font-size:14px}}
 @media(max-width:760px){.punto[data-ir=maleta]{margin-top:-88px}}
 @media(max-width:760px){.punto[data-ir=replica]{margin-top:-64px}}
+
+#oye{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin:16px 0 0;padding:12px 24px;font-size:18px;font-weight:600;border:2px solid #a3471a}#oye svg{width:24px;flex:none}@media(max-width:760px){#oye{width:100%}}

@@ -3,10 +3,10 @@
 const Musica = (() => {
   // cuánto suena la capa brillante (caja de música y kalimba) en cada lugar; la base acompaña siempre
   const BRILLO = { ciudad: .15, fachada: .7, cocina: 1, comedor: .85, mesa: .45, libro: .75, noche: .5 }, VUELTA = 32 * 4 * 60 / 112;
-  let ac, sal, gb, lugar = 'ciudad', pide, baja = false; const b = $('#b-musica'), quiere = () => HAY_MUSICA && S.musica !== false; b.hidden = !HAY_MUSICA;
+  let ac, sal, gb, lugar = 'ciudad', pide, baja = false, habla = false; const b = $('#b-musica'), quiere = () => HAY_MUSICA && S.musica !== false; b.hidden = !HAY_MUSICA;
   const di = () => { b.setAttribute('aria-pressed', quiere()); $('span', b).textContent = quiere() ? 'Silenciar' : 'Música'; b.setAttribute('aria-label', quiere() ? 'Silenciar la música' : 'Poner música'); };
   const nivel = (g, v, s = 2) => { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(v, ac.currentTime, s / 3); };
-  const ajusta = () => { if (ac && sal) { nivel(sal, quiere() ? (baja ? .32 : .62) : 0, quiere() ? 2.4 : .5); nivel(gb, BRILLO[lugar] ?? .6, 3); } };
+  const ajusta = () => { if (ac && sal) { nivel(sal, quiere() ? (habla ? .1 : baja ? .32 : .62) : 0, !quiere() ? .5 : habla ? .6 : 2.4); nivel(gb, BRILLO[lugar] ?? .6, 3); } };
   function suena() {
     if (!quiere() || document.hidden) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac ||= new A(); ac.resume?.();
     pide ||= Promise.all((CANCION ? [CANCION] : ['base.mp3', 'brillo.mp3']).map(n => fetch('son/' + n).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(x => ac.decodeAudioData(x)))).then(l => {
@@ -20,7 +20,7 @@ const Musica = (() => {
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : quiere() && ac.resume(); }); di();
   // toque de campanita para los ingredientes, en la misma tonalidad
   const nota = i => { if (!ac || !quiere() || ac.state !== 'running') return; const f = [523.25, 587.33, 698.46, 783.99, 880, 1046.5][i % 6], t = ac.currentTime; [[1, .1], [3.01, .025]].forEach(([k, v]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8 / k); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 2); }); };
-  return { lugar: l => { lugar = l; ajusta(); }, ventana: v => { baja = v; ajusta(); }, nota, estado: () => ({ on: quiere(), corre: ac?.state, lista: !!sal, vol: sal?.gain.value, brillo: gb?.gain.value }) };
+  return { lugar: l => { lugar = l; ajusta(); }, ventana: v => { baja = v; ajusta(); }, voz: v => { habla = v; ajusta(); }, nota, estado: () => ({ on: quiere(), corre: ac?.state, lista: !!sal, vol: sal?.gain.value, brillo: gb?.gain.value }) };
 })();
 
 const Magia = (() => {

@@ -5,16 +5,28 @@ const DEDO = matchMedia('(pointer:coarse)').matches;
 const PARADA = S.x.parada; // se lee antes de que el mapa arranque
 const Carta = (() => {
   const d = $('#bienvenida');
+  // La carta leída por Nani (ElevenLabs). Una grabación para celular y otra para computador, porque cambian las instrucciones.
+  const VOZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>', PARA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  let voz;
+  const rotulo = t => { const b = $('#oye', d); if (b) b.innerHTML = t; };
+  function calla() { if (voz) { voz.pause(); voz = null; Musica.voz(false); } rotulo(VOZ + 'Escuchar la carta'); }
+  function lee() {
+    if (voz) return calla();
+    const a = voz = new Audio(`son/carta-${DEDO ? 'celular' : 'computador'}.mp3`); a.onended = calla; Musica.voz(true); rotulo(PARA + 'Detener la lectura');
+    const falla = () => { if (voz === a) { calla(); rotulo('No se pudo escuchar. Toca para intentar de nuevo'); } }; a.onerror = falla; a.play().catch(falla);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && voz) calla(); });
   function abre() {
     const n = (S.t.nombre || '').trim(), i = S.x.bienvenida ? S.x.parada || 0 : 0;
     d.innerHTML = `<div class="sobre-b" aria-hidden="true"><i></i><b></b></div><div class="marco-b"><div class="carta-b"><div class="saluda"><img src="img/nathalia-taza.webp" alt="Nathalia Velasco, directora de Simoné, con una taza en las manos" width="440" height="440"><div><p class="paso">Una carta antes de viajar</p><h2 id="bien-t" tabindex="-1">${n ? `Hola, ${limpio(n)}` : 'Hola, qué bueno que llegaste'}</h2></div></div>
+      <button class="ct" id="oye"></button>
       <p class="big"><strong>Este viaje se hace poco a poco.</strong> No tienes que terminarlo en un día. Son siete paradas y puedes dedicarle una semana a cada una.</p>
       <ol class="pasos-b"><li><b>Avanza</b><span>${DEDO ? 'Desliza el dedo hacia arriba y el camino avanza' : 'Baja con la rueda del ratón y el camino avanza'}. También puedes tocar el botón que está abajo.</span></li><li><b>Toca un círculo</b><span>Se abre algo para leer, pintar o escribir. Escoge uno por día; no hace falta hacerlos todos.</span></li><li><b>Vuelve cuando quieras</b><span>Lo que haces queda guardado en este ${DEDO ? 'celular' : 'computador'}. Al volver a entrar, sigues en la parada donde ibas.</span></li></ol>
       <h3>Tus siete semanas</h3><ol class="semanas">${LUGARES.map((l, k) => `<li${k === i ? ' class="va"' : ''}><small>Semana ${k + 1}</small><b>${l.nombre}</b><span>${SEMANAS[k]}</span></li>`).join('')}</ol>
       <p>Si una semana no puedes, no pasa nada. El camino te espera.</p><p class="firma-b">Con cariño,<b>Nathalia</b></p><p class="chica">Esta carta queda en el Índice, por si quieres volver a leerla.</p></div><div class="pie-b"><button class="ll" data-x>${S.x.bienvenida ? 'Seguir el viaje' : 'Empezar el viaje'}</button></div></div>`;
-    d.showModal(); $('#bien-t').focus({ preventScroll: true });
+    calla(); $('#oye', d).onclick = lee; d.showModal(); $('#bien-t').focus({ preventScroll: true });
   }
-  d.addEventListener('close', () => { S.x.bienvenida = 1; escribe(); Senales.mira(); d.innerHTML = ''; $('#viaje').focus({ preventScroll: true }); });
+  d.addEventListener('close', () => { calla(); S.x.bienvenida = 1; escribe(); Senales.mira(); d.innerHTML = ''; $('#viaje').focus({ preventScroll: true }); });
   // al volver se sigue en la parada donde se iba
   function retoma() {
     const i = S.x.parada; if (!i || !LUGARES[i] || PAGINAS.some(p => p[0] === location.hash.slice(1))) return;
