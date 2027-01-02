@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caso de éxito: Ecoeficiencia 360 · Simoné</title>
-<meta name="description" content="Formación ambiental para 255 colaboradores de la Imprenta Nacional de Colombia: una conferencia, un juego en el puesto de trabajo y una plataforma digital que mide el aprendizaje de principio a fin.">
+<title>Caso de Éxito: Capacitación Ambiental Gamificada | Simoné</title>
+<meta name="description" content="Descubre cómo capacitamos a 255 colaboradores de la Imprenta Nacional en ecoeficiencia mediante gamificación, ranking e informe de impacto para la gerencia.">
 <link rel="canonical" href="https://www.experienciasimone.com/casos/ecoeficiencia-360/">
-<meta property="og:title" content="Caso de éxito: Ecoeficiencia 360 · Simoné">
+<meta property="og:title" content="Caso de Éxito: Capacitación Ambiental Gamificada | Simoné">
 <meta property="og:description" content="Formación ambiental que se vive, se juega y se mide. 255 colaboradores de la Imprenta Nacional de Colombia.">
 <meta property="og:image" content="https://www.experienciasimone.com/img/digital/ecoeficiencia-360.webp">
 <link rel="icon" type="image/png" href="../../img/favicon.png">
@@ -45,7 +45,7 @@ nav .scroll a:hover{opacity:1;text-decoration:underline}
 .hero p{font-size:clamp(18px,1.9vw,21px);opacity:.95}
 .hero .txt{padding-bottom:clamp(40px,6vw,88px)}
 .chip{display:inline-flex;gap:10px;align-items:center;background:#ffffff1f;border-radius:999px;padding:6px 14px 6px 6px;font-size:15px;margin-bottom:22px}
-.chip i{white-space:nowrap;background:var(--a);color:#1b1203;font-style:normal;font-weight:800;border-radius:999px;padding:2px 10px}
+.chip i{white-space:nowrap;flex-shrink:0;background:var(--a);color:#1b1203;font-style:normal;font-weight:800;border-radius:999px;padding:2px 10px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 #mtn{width:100%;height:auto;display:block}
 #mtn text{font:700 15px Figtree,sans-serif;fill:#fff}
@@ -195,8 +195,8 @@ footer h2{margin:0}
 <header class="band hero">
   <div class="in">
     <div class="txt">
-      <div class="chip"><i>Caso de éxito</i> Imprenta Nacional de Colombia · noviembre de 2026</div>
-      <h1>Ecoeficiencia 360<small>Escalando al conocimiento</small></h1>
+      <div class="chip"><i>Escalando al conocimiento</i> Imprenta Nacional · 2026</div>
+      <h1>Caso de éxito Ecoeficiencia 360<small>Formación ambiental gamificada para 255 colaboradores</small></h1>
       <p>Formación ambiental para empresas que se vive en una conferencia, se juega en el puesto de trabajo y se mide de principio a fin. Cada persona sube su propia montaña; la organización recibe un informe con lo que su gente sabe y lo que falta reforzar.</p>
       <div class="btns"><a class="cta" href="#ruta">Ver la ruta del participante</a><a class="cta ghost" href="#paquetes">Paquetes</a></div>
     </div>
@@ -397,7 +397,7 @@ const route=[
  ['Ranking','Cierre el último día de actividades','Un ranking individual con reglas claras de cierre y desempate. Las 20 personas con mejor puntaje ganan un taller de bienestar: un reconocimiento que cuida a quien cuida el planeta.',['Top 20','Taller de bienestar']],
  ['Informe de resultados','Entrega a la gerencia','La organización recibe un informe con la participación por área, los aciertos y errores por tema, la comparación entre la puerta de entrada y la evaluación final, y los temas críticos que conviene reforzar.',['Evidencia para auditoría','Decisiones por dependencia']]
 ];
-document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>x=='Instructivo digital'?`<button type="button" class="jgo">Ver el instructivo digital</button>`:`<span>${x}</span>`).join('')}</div></div>${im?`<figure class="${i==2?'dual':''}"><img src="img/${im}.jpg" alt="${alt}" loading="lazy">${i==2?`<button type="button" class="ph jgo" aria-label="Ver las pantallas del instructivo digital"><img src="img/juego/portada.jpg" alt=""><span>Ver juego digital</span></button>`:''}</figure>`:''}</li>`).join('');
+document.getElementById('routeList').innerHTML=route.map(([t,w,d,tg,im,alt],i)=>`<li class="${i==5?'top':''}"><div class="dot">${i+1}</div><div><div class="when">${w}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>x=='Instructivo digital'?`<button type="button" class="jgo">Ver el instructivo digital</button>`:`<span>${x}</span>`).join('')}</div></div>${im?`<figure class="${i==2?'dual':''}"><img src="img/${im}.jpg" alt="${alt}" loading="lazy">${i==2?`<button type="button" class="ph jgo" aria-label="Ver las pantallas del instructivo digital"><img src="img/juego/portada.jpg" alt="Portada del juego de ecoeficiencia diseñado para la Imprenta Nacional" loading="lazy"><span>Ver juego digital</span></button>`:''}</figure>`:''}</li>`).join('');
 
 const gal=[['g1','La conferencia «En deuda con el planeta»'],['g2','Pausa activa en equipo'],['g14','Cada pieza es un compromiso'],['g7','Mediación en los puestos de trabajo'],['g11','Visita a las oficinas de producción'],['g3','La tarjeta que acompaña el kit'],['planta','Jornada en la planta'],['g17','Armar y colorear el kit'],['g13','La conferencista frente al grupo'],['g5','Kit, tarjeta y colores sobre la mesa'],['g12','Pausa activa en la bodega'],['g6','El instructivo digital del rompecabezas'],['g16','Colorear también es aprender'],['g4','Visita a las oficinas'],['g15','Concentración y color'],['g9','Concentración en el puesto de trabajo'],['g10','Armar, colorear y conversar'],['g8','Las palabras que se quedan']];
 document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');

@@ -5,9 +5,9 @@
 <meta name="google-site-verification" content="dh87CsfwnxOOsa4zOJw6PJiPb1sAh3uU6hLAzhF6Acs" />
 <link rel="canonical" href="https://www.experienciasimone.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capacitación empresarial y bienestar laboral en Colombia | Simoné</title>
-<meta name="description" content="Transforma la cultura de tu equipo con capacitación empresarial, talleres de liderazgo y bienestar laboral a través del arte y la gamificación. ¡Cotiza!">
-<meta property="og:title" content="Capacitación en liderazgo, habilidades blandas y bienestar laboral · Simoné">
+<title>Capacitación Empresarial y Bienestar Laboral | Simoné</title>
+<meta name="description" content="Transforma la comunicación, liderazgo y bienestar de tus equipos con capacitación empresarial basada en arte, gamificación y medición real en Colombia.">
+<meta property="og:title" content="Capacitación Empresarial y Bienestar Laboral | Simoné">
 <meta property="og:description" content="Talleres y programas de habilidades blandas, liderazgo y bienestar laboral para empresas en Bogotá. Aprendizaje experiencial que tu equipo sí recuerda. Medimos el cambio.">
 <meta property="og:image" content="https://www.experienciasimone.com/img/hero-taller.jpg">
 <meta property="og:url" content="https://www.experienciasimone.com/">
@@ -378,6 +378,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
 .dig-faq summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 1.4rem; color: var(--heart); }
 .dig-faq details[open] summary::after { content: "–"; }
 .dig-faq p { margin: 0 0 16px; color: color-mix(in srgb, var(--on-band) 82%, transparent); max-width: 64ch; }
+/* Micro-interacciones y botón fijo de diagnóstico */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .door, .voice, .sector, .dig-poss li { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .door:hover, .voice:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -22px rgba(54,58,18,.45); }
+  .dig-poss li:hover { transform: translateY(-3px); }
+}
+.float-diag { display: none; position: fixed; left: 16px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 9; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--paper); color: var(--olive); border: 1px solid var(--line); box-shadow: 0 10px 24px -12px rgba(54,58,18,.5); font: 700 .875rem var(--display); text-decoration: none; opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.float-diag.on { opacity: 1; transform: none; pointer-events: auto; }
+.float-diag svg { width: 18px; height: 18px; }
+@media (max-width: 860px) { .float-diag { display: inline-flex; } }
 /* Navegación móvil */
 html, body { overflow-x: clip; }
 .menu-btn { display: none; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; font: 600 .9375rem var(--display); color: inherit; cursor: pointer; }
@@ -449,7 +459,7 @@ html, body { overflow-x: clip; }
 <script data-goatcounter="https://experienciasimone.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>function gcEvento(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t,event:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gcEvento("clic-whatsapp","Clic en WhatsApp")});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la gamificación empresarial?", "acceptedAnswer": {"@type": "Answer", "text": "Es usar la lógica del juego, como retos, niveles, puntos, rankings e historias, para que un equipo aprenda, se integre o cambie un hábito en el trabajo. En Simoné la combinamos con experiencias presenciales y arte, para que lo que se juega también se converse."}}, {"@type": "Question", "name": "¿Para qué sirve la gamificación en una empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Para capacitar en temas técnicos o normativos sin que sean aburridos, para inducciones, semanas de la salud y la sostenibilidad, cultura organizacional, lanzamientos y campañas internas. Sirve sobre todo cuando hay que llegar a muchas personas y mostrar evidencia de lo que aprendieron."}}, {"@type": "Question", "name": "¿Qué es un escape room híbrido?", "acceptedAnswer": {"@type": "Answer", "text": "Es un reto por equipos con candados, cubos, rompecabezas y pistas físicas, cuyos códigos se resuelven y validan desde el celular. Se puede montar en la sede de tu empresa y combinar con un tablero en vivo que muestra el avance de cada equipo."}}, {"@type": "Question", "name": "¿Se puede hacer en línea o con varias sedes a la vez?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Diseñamos juegos que funcionan en persona, en línea o mezclando las dos cosas, para que participen cientos de colaboradores de varias sedes o ciudades al mismo tiempo, sin detener la operación."}}, {"@type": "Question", "name": "¿Cómo se mide lo que aprendió el equipo?", "acceptedAnswer": {"@type": "Answer", "text": "Cada juego incluye preguntas al entrar y al salir. Cada respuesta es un dato: al final la gerencia recibe un informe con lo que su gente sabe, por tema y por área, y lo que falta reforzar."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Simoné", "legalName": "SIMONÉ, CREACIÓN ARTE Y NATURALEZA S.A.S.", "description": "Capacitación empresarial en liderazgo, habilidades blandas, bienestar laboral y semanas de la salud y la sostenibilidad, con aprendizaje experiencial y arte. Bogotá, Colombia.", "url": "https://www.experienciasimone.com/", "logo": "https://www.experienciasimone.com/img/logo.png", "image": "https://www.experienciasimone.com/img/hero-taller.jpg", "telephone": "+57 321 773 8039", "email": "nathalia@experienciasimone.com", "foundingDate": "2013", "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO", "streetAddress": "Calle 150 #48-61", "addressRegion": "Bogotá D.C."}, "areaServed": ["Colombia", "Perú", "Ecuador", "México", "República Dominicana", "Costa Rica"], "founder": {"@type": "Person", "name": "Nathalia Andrea Velasco Duarte", "jobTitle": "Fundadora y directora"}, "sameAs": ["https://www.instagram.com/experienciasimone/", "https://www.linkedin.com/company/experienciasimone/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios de Simoné", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Liderazgo y habilidades blandas", "description": "Escuela de Liderazgo humanista, Escuela de Habilidades Blandas y talleres de Power Skills para empresas.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/liderazgo-y-habilidades-blandas/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bienestar laboral y clima", "description": "Planes de bienestar laboral, prevención del agotamiento laboral y consultoría en clima y cultura organizacional.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/bienestar-laboral/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Semanas de la salud y la sostenibilidad", "description": "Semanas de la salud y de la sostenibilidad, juegos corporativos personalizados y campañas de promoción y prevención.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/semana-de-la-salud-y-sostenibilidad/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gamificación empresarial", "description": "Escape rooms híbridos, juegos corporativos, retos con ranking, tableros en vivo y encuestas gamificadas para capacitar y medir el aprendizaje de los equipos.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/#gamificacion"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Activaciones de marca y eventos", "description": "Congresos, lanzamientos y activaciones de marca con arte para clientes, colaboradores y proveedores, y aliados de agencias BTL.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/activaciones-de-marca/"}}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "name": "Simoné", "legalName": "SIMONÉ, CREACIÓN ARTE Y NATURALEZA S.A.S.", "description": "Empresa de capacitación empresarial y bienestar laboral en Colombia. Diseña talleres de liderazgo, habilidades blandas, bienestar laboral, semanas de la salud y la sostenibilidad, activaciones de marca y gamificación empresarial con arte y aprendizaje experiencial, y mide el cambio.", "url": "https://www.experienciasimone.com/", "logo": "https://www.experienciasimone.com/img/logo.png", "image": "https://www.experienciasimone.com/img/hero-taller.jpg", "telephone": "+57 321 773 8039", "email": "nathalia@experienciasimone.com", "foundingDate": "2013", "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO", "streetAddress": "Calle 150 #48-61", "addressRegion": "Bogotá D.C."}, "areaServed": ["Colombia", "Perú", "Ecuador", "México", "República Dominicana", "Costa Rica"], "founder": {"@type": "Person", "name": "Nathalia Andrea Velasco Duarte", "jobTitle": "Fundadora y directora"}, "sameAs": ["https://www.instagram.com/experienciasimone/", "https://www.linkedin.com/company/experienciasimone/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios de Simoné", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Liderazgo y habilidades blandas", "description": "Escuela de Liderazgo humanista, Escuela de Habilidades Blandas y talleres de Power Skills para empresas.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/liderazgo-y-habilidades-blandas/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bienestar laboral y clima", "description": "Planes de bienestar laboral, prevención del agotamiento laboral y consultoría en clima y cultura organizacional.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/bienestar-laboral/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Semanas de la salud y la sostenibilidad", "description": "Semanas de la salud y de la sostenibilidad, juegos corporativos personalizados y campañas de promoción y prevención.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/semana-de-la-salud-y-sostenibilidad/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gamificación empresarial", "description": "Escape rooms híbridos, juegos corporativos, retos con ranking, tableros en vivo y encuestas gamificadas para capacitar y medir el aprendizaje de los equipos.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/#gamificacion"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Activaciones de marca y eventos", "description": "Congresos, lanzamientos y activaciones de marca con arte para clientes, colaboradores y proveedores, y aliados de agencias BTL.", "areaServed": "Colombia", "url": "https://www.experienciasimone.com/activaciones-de-marca/"}}]}, "@id": "https://www.experienciasimone.com/#simone", "slogan": "Desarrollo humano a través del arte", "knowsAbout": ["Capacitación empresarial", "Bienestar laboral", "Prevención del burnout", "Liderazgo", "Habilidades blandas", "Team building", "Gamificación empresarial", "Escape rooms corporativos", "Semana de la salud", "Semana de la sostenibilidad", "Activaciones de marca", "Aprendizaje experiencial"]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -490,7 +500,7 @@ html, body { overflow-x: clip; }
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Capacitación empresarial · Liderazgo · Habilidades blandas · Bienestar laboral</p>
-        <h1>Capacitación empresarial y experiencias de aprendizaje con arte para que tus equipos cambien cómo <em>se comunican, lideran y se cuidan</em>.</h1>
+        <h1>Capacitación empresarial con arte y gamificación que <em>transforma y mide el cambio</em> en tus equipos.</h1>
         <p class="measure"><svg class="heart" aria-hidden="true"><use href="#hrt"/></svg>Y medimos ese cambio.</p>
         <p class="lead">Para áreas de Gestión Humana y Mercadeo que necesitan que la formación se note en el trabajo, no solo en la encuesta de satisfacción.</p>
         <div class="cta-row">
@@ -501,7 +511,7 @@ html, body { overflow-x: clip; }
         </div>
       </div>
       <figure class="hero-photo" style="margin:0">
-        <img src="img/hero-taller.jpg" alt="Un equipo se ríe mientras una participante dibuja durante una sesión de Simoné" width="1800" height="1200">
+        <img src="img/hero-taller.jpg" alt="Un equipo se ríe mientras una participante dibuja durante un taller de capacitación empresarial con arte de Simoné" width="1800" height="1200" fetchpriority="high">
         <figcaption class="tag"><span style="font-family:var(--display);font-weight:600;font-size:0.9375rem">¡Así se ve aprender haciendo!</span></figcaption>
       </figure>
     </div>
@@ -620,7 +630,7 @@ html, body { overflow-x: clip; }
     <div class="wrap">
       <div class="digital-head">
         <p class="eyebrow">Experiencias gamificadas</p>
-        <h2>Jugar para llegar a más personas.</h2>
+        <h2>Gamificación empresarial: aprende jugando con resultados medibles para la gerencia.</h2>
         <p class="lead">El juego es la puerta y la tecnología es el puente. Lo que vive en el taller se lleva al celular, a otras sedes y a las semanas siguientes, sin perder lo humano y con la marca de cada empresa.</p>
       </div>
       <ul class="dig-reach">
@@ -630,14 +640,14 @@ html, body { overflow-x: clip; }
       </ul>
       <h3 class="dig-sub">Lo que podemos crear para tu equipo</h3>
       <ul class="dig-poss">
-        <li><span class="dig-ico"><img src="img/gamificacion/escape-rooms.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Escape rooms híbridos</h3><p>Retos con candados, cubos y pistas reales cuyos códigos se resuelven y validan desde el celular.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/mundos.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Mundos y recorridos</h3><p>Una historia con estaciones, avatares y niveles que convierte un tema técnico en un viaje.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/tablero.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Tablero en vivo</h3><p>Una pantalla grande que muestra el avance de los equipos mientras juegan y enciende la sala.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/insignias.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Retos, puntos e insignias</h3><p>Rankings con reglas claras y reconocimientos que invitan a volver y a terminar.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/diagnostico.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Diagnóstico antes y después</h3><p>Preguntas al entrar y al salir para mostrar cuánto se aprendió, por tema y por área.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/guias.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Guías interactivas</h3><p>Cultura, inducción o marca en una guía que se recorre a su ritmo, desde cualquier pantalla.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/seguimiento.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Seguimiento de proyectos y talento</h3><p>Un ecosistema privado para seguir cada etapa y avance de un proyecto, o para acompañar la inducción, el desarrollo y el reconocimiento del talento.</p></li>
-        <li><span class="dig-ico"><img src="img/gamificacion/encuestas.webp" alt="" width="320" height="320" loading="lazy"></span><h3>Encuestas gamificadas</h3><p>Preguntas que se responden como un juego antes del encuentro. Los resultados del equipo se revelan en vivo y abren la conversación en la plenaria.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/escape-rooms.webp" alt="Ilustración de candado y cubo para escape rooms híbridos corporativos" width="320" height="320" loading="lazy"></span><h3>Escape rooms híbridos</h3><p>Retos con candados, cubos y pistas reales cuyos códigos se resuelven y validan desde el celular.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/mundos.webp" alt="Ilustración de mapa para recorridos gamificados de capacitación" width="320" height="320" loading="lazy"></span><h3>Mundos y recorridos</h3><p>Una historia con estaciones, avatares y niveles que convierte un tema técnico en un viaje.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/tablero.webp" alt="Ilustración de tablero en vivo con el avance de los equipos" width="320" height="320" loading="lazy"></span><h3>Tablero en vivo</h3><p>Una pantalla grande que muestra el avance de los equipos mientras juegan y enciende la sala.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/insignias.webp" alt="Ilustración de insignias y puntos para gamificación empresarial" width="320" height="320" loading="lazy"></span><h3>Retos, puntos e insignias</h3><p>Rankings con reglas claras y reconocimientos que invitan a volver y a terminar.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/diagnostico.webp" alt="Ilustración de diagnóstico de aprendizaje antes y después" width="320" height="320" loading="lazy"></span><h3>Diagnóstico antes y después</h3><p>Preguntas al entrar y al salir para mostrar cuánto se aprendió, por tema y por área.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/guias.webp" alt="Ilustración de guía interactiva de inducción y cultura" width="320" height="320" loading="lazy"></span><h3>Guías interactivas</h3><p>Cultura, inducción o marca en una guía que se recorre a su ritmo, desde cualquier pantalla.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/seguimiento.webp" alt="Ilustración de seguimiento de proyectos y talento" width="320" height="320" loading="lazy"></span><h3>Seguimiento de proyectos y talento</h3><p>Un ecosistema privado para seguir cada etapa y avance de un proyecto, o para acompañar la inducción, el desarrollo y el reconocimiento del talento.</p></li>
+        <li><span class="dig-ico"><img src="img/gamificacion/encuestas.webp" alt="Ilustración de encuesta gamificada para equipos" width="320" height="320" loading="lazy"></span><h3>Encuestas gamificadas</h3><p>Preguntas que se responden como un juego antes del encuentro. Los resultados del equipo se revelan en vivo y abren la conversación en la plenaria.</p></li>
       </ul>
       <h3 class="dig-sub">Así se ve en la práctica</h3>
       <div class="dig-case"><article class="dig-card dig-feature"><div class="dig-screen"><div class="dig-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/digital/ecoeficiencia-360.webp" alt="Plataforma de entrega de conocimiento de Ecoeficiencia 360 con una pregunta de la evaluación respondida correctamente" width="1600" height="1000" loading="lazy"></div><div class="dig-body"><p class="dig-client">Caso de éxito · Imprenta Nacional de Colombia</p><h3>Ecoeficiencia 360</h3><p>Formación ambiental para 255 colaboradores que se vivió en una conferencia, se jugó en el puesto de trabajo y se midió de principio a fin, con un ranking y un informe para la gerencia.</p><div class="dig-tags"><span>Puerta de entrada</span><span>Rompecabezas</span><span>Ranking Top 20</span><span>Informe</span></div><a class="dig-link" href="casos/ecoeficiencia-360/">Ver el caso completo <span aria-hidden="true">→</span></a></div></article></div>
@@ -855,15 +865,53 @@ html, body { overflow-x: clip; }
   </div>
 </footer>
 
+<a class="float-diag" href="diagnostico/?origen=boton-fijo-movil"><svg aria-hidden="true"><use href="#hrt"/></svg>Haz el diagnóstico gratis</a>
 <a class="float-wa wa-link" href="https://wa.me/573217738039" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg aria-hidden="true"><use href="#wa"/></svg>
 </a>
 
 <script>
   // Mensaje prellenado para WhatsApp
+  // El mensaje cambia según la sección desde donde la persona hace clic (o la que está viendo, para el botón flotante y el del menú)
   (function () {
-    var msg = encodeURIComponent("Hola Simoné, vi su página y quiero agendar una conversación sobre una experiencia para mi equipo.");
-    document.querySelectorAll(".wa-link").forEach(function (a) { a.href = "https://wa.me/573217738039?text=" + msg; });
+    var base = "https://wa.me/573217738039?text=";
+    var msgs = {
+      "inicio": "Hola Simoné, vengo de la web y quiero agendar una conversación sobre una experiencia para mi equipo.",
+      "por-que": "Hola Simoné, vengo de la web y quiero conocer cómo trabajan el aprendizaje con arte para mi equipo.",
+      "que-hacemos": "Hola Simoné, vengo de la web y quiero contarles el reto de mi organización para ver por dónde empezar.",
+      "servicios": "Hola Simoné, vengo de la web y me interesa cotizar uno de sus servicios para mi equipo.",
+      "gamificacion": "Hola Simoné, vengo de la web y me interesa una demostración de sus experiencias de gamificación para mi equipo.",
+      "como-trabajamos": "Hola Simoné, vengo de la web y quiero saber cómo sería el proceso con mi equipo.",
+      "como-medimos": "Hola Simoné, vengo de la web y me interesa saber cómo miden el impacto de la capacitación.",
+      "galeria": "Hola Simoné, vengo de la web, vi las fotos de sus sesiones y quiero una experiencia así para mi equipo.",
+      "clientes": "Hola Simoné, vengo de la web y quiero cotizar una experiencia para mi empresa.",
+      "testimonios": "Hola Simoné, vengo de la web, leí los testimonios y quiero conversar sobre una experiencia para mi equipo.",
+      "nathalia": "Hola Nathalia, vengo de la web y quiero conversar sobre una experiencia para mi equipo.",
+      "equipo": "Hola Simoné, vengo de la web y quiero conversar sobre una experiencia para mi equipo.",
+      "contacto": "Hola Simoné, vengo de la web y quiero agendar una conversación de 30 minutos sobre el reto de mi equipo."
+    };
+    var door = { "Liderazgo": "Hola Simoné, vengo de la web y me interesa cotizar un taller de liderazgo y habilidades blandas para mi equipo.",
+      "Bienestar": "Hola Simoné, vengo de la web y me interesa un programa de bienestar laboral para mi equipo.",
+      "Mercadeo": "Hola Simoné, vengo de la web y me interesa una activación de marca o un evento corporativo.",
+      "Sostenibilidad": "Hola Simoné, vengo de la web y me interesa una semana de la salud o de la sostenibilidad para mi empresa." };
+    function visible() {
+      var best = "inicio", y = innerHeight * 0.35;
+      document.querySelectorAll("main section[id]").forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) best = sec.id; });
+      return best;
+    }
+    function msgFor(a) {
+      var d = a.closest(".door"), w = d && d.querySelector(".who");
+      if (w) for (var k in door) if (w.textContent.indexOf(k) > -1) return door[k];
+      var sec = a.closest("main section[id]");
+      var id = sec ? sec.id : visible();
+      return msgs[id] || msgs.inicio;
+    }
+    function set(a) { a.href = base + encodeURIComponent(msgFor(a)); }
+    document.querySelectorAll(".wa-link").forEach(function (a) {
+      set(a);
+      a.addEventListener("pointerdown", function () { set(a); });
+      a.addEventListener("focus", function () { set(a); });
+    });
   })();
 </script>
 
@@ -871,6 +919,9 @@ html, body { overflow-x: clip; }
 <script>
 (function(){var t=document.querySelector('.top'),b=t&&t.querySelector('.menu-btn');if(b){b.addEventListener('click',function(){var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});t.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');b.setAttribute('aria-expanded','false')})})}
 document.querySelectorAll('.doors,.dig-poss,.voices,.dig-reach').forEach(function(c){var n=c.children.length,h=document.createElement('p');h.className='swipe-hint';h.setAttribute('aria-hidden','true');var d='';for(var i=0;i<n;i++)d+='<i'+(i?'':' class="on"')+'></i>';h.innerHTML='Desliza para ver más <b>'+d+'</b>';c.after(h);var dots=h.querySelectorAll('i');c.addEventListener('scroll',function(){var w=c.children[0].getBoundingClientRect().width+12,k=Math.round(c.scrollLeft/w);dots.forEach(function(x,j){x.classList.toggle('on',j===Math.min(k,n-1))})},{passive:true})})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.float-diag'),h=document.querySelector('.hero'),c=document.getElementById('contacto');if(!b||!h)return;function u(){var past=h.getBoundingClientRect().bottom<0,near=c&&c.getBoundingClientRect().top<innerHeight;b.classList.toggle('on',past&&!near)}addEventListener('scroll',u,{passive:true});u()})();
 </script>
 </body>
 </html>
