@@ -9,4 +9,27 @@ Disallow: /megalabs-circuito-del-reconocimiento/
 Disallow: /megalabs-ruta-de-experiencia/
 Disallow: /ninos/
 Disallow: /cultivando/
+
+# Buscadores e inteligencias artificiales: bienvenidos a las páginas públicas
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /equilibrio/
+Disallow: /arbol/
+Disallow: /eco-eficiencia-360/
+Disallow: /gestion-comercial/
+Disallow: /el-expreso-de-la-salud/
+Disallow: /megalabs-circuito-del-reconocimiento/
+Disallow: /megalabs-ruta-de-experiencia/
+Disallow: /ninos/
+Disallow: /cultivando/
+
 Sitemap: https://www.experienciasimone.com/sitemap.xml
